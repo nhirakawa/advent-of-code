@@ -1,44 +1,42 @@
-use anyhow::anyhow;
 use itertools::Itertools;
 use std::collections::HashMap;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let integers = integers(input)?;
 
-    let mut counts = HashMap::new();
-
-    for integer in integers {
-        counts.entry(integer).and_modify(|v| *v += 1).or_insert(1);
-    }
-
-    let product: u64 = counts
-        .into_iter()
-        .sorted_by_key(|(_, count)| *count)
-        .rev()
-        .take(3)
-        .map(|(key, _)| key)
-        .product();
-
-    Ok(product)
+    Ok(find_ids(integers, Order::Descending))
 }
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let integers = integers(input)?;
+    Ok(find_ids(integers, Order::Ascending))
+}
 
+#[derive(Debug, PartialEq, Eq)]
+enum Order {
+    Ascending,
+    Descending,
+}
+
+fn find_ids(integers: Vec<u64>, order: Order) -> u64 {
     let mut counts = HashMap::new();
 
     for integer in integers {
         counts.entry(integer).and_modify(|v| *v += 1).or_insert(1);
     }
 
-    let product: u64 = counts
+    counts
         .into_iter()
-        .sorted_by_key(|(_, count)| *count)
+        .sorted_by_key(|(_, count)| {
+            if order == Order::Ascending {
+                *count
+            } else {
+                -*count
+            }
+        })
         .take(3)
         .map(|(key, _)| key)
-        .product();
-
-    Ok(product)
+        .product()
 }
 
 fn integers(s: &str) -> anyhow::Result<Vec<u64>> {
