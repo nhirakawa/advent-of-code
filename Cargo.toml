@@ -24,6 +24,7 @@ year_2022.workspace = true
 year_2023.workspace = true
 year_2024.workspace = true
 year_2025.workspace = true
+year_2026.workspace = true
 
 [workspace]
 members = ["crates/*"]
@@ -47,6 +48,7 @@ year_2022 = { path = "crates/year_2022" }
 year_2023 = { path = "crates/year_2023" }
 year_2024 = { path = "crates/year_2024" }
 year_2025 = { path = "crates/year_2025" }
+year_2026 = { path = "crates/year_2026" }
 
 ansi_term = "0.12.1"
 anyhow = "1.0.89"
