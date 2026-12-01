@@ -96,7 +96,7 @@ def generate_year_module(year):
 
 def main():
     # Add new years here as needed
-    years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
     
     for year in years:
         src_path = f'crates/year_{year}/src'
