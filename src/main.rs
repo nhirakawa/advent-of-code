@@ -196,6 +196,7 @@ fn run_day(year: Year, day: Day) -> DayRunner {
         Year::Year2023 => year_2023::solution(day, Part::PartOne),
         Year::Year2024 => year_2024::solution(day, Part::PartOne),
         Year::Year2025 => year_2025::solution(day, Part::PartOne),
+        Year::Year2026 => year_2026::solution(day, Part::PartOne),
     };
 
     let part_two = match year {
@@ -210,6 +211,7 @@ fn run_day(year: Year, day: Day) -> DayRunner {
         Year::Year2023 => year_2023::solution(day, Part::PartTwo),
         Year::Year2024 => year_2024::solution(day, Part::PartTwo),
         Year::Year2025 => year_2025::solution(day, Part::PartTwo),
+        Year::Year2026 => year_2026::solution(day, Part::PartTwo),
     };
 
     DayRunner {

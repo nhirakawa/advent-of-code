@@ -13,6 +13,7 @@ pub enum Year {
     Year2023,
     Year2024,
     Year2025,
+    Year2026,
 }
 
 impl Year {
@@ -29,6 +30,7 @@ impl Year {
             Year::Year2023,
             Year::Year2024,
             Year::Year2025,
+            Year::Year2026,
         ]
         .iter()
         .copied()
@@ -47,6 +49,7 @@ impl Year {
             Year::Year2023 => 2023,
             Year::Year2024 => 2024,
             Year::Year2025 => 2025,
+            Year::Year2026 => 2026,
         }
     }
 
@@ -63,6 +66,7 @@ impl Year {
             Year::Year2023 => "2023",
             Year::Year2024 => "2024",
             Year::Year2025 => "2025",
+            Year::Year2026 => "2026",
         }
     }
 }
@@ -83,6 +87,7 @@ impl FromStr for Year {
             "2023" => Ok(Year::Year2023),
             "2024" => Ok(Year::Year2024),
             "2025" => Ok(Year::Year2025),
+            "2026" => Ok(Year::Year2026),
             _ => Err(anyhow::anyhow!("Invalid year {s}")),
         }
     }
