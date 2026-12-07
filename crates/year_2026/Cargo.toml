@@ -8,3 +8,4 @@ version.workspace = true
 anyhow.workspace = true
 common.workspace = true
 itertools.workspace = true
+log = "0.4.34"

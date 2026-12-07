@@ -1,4 +1,8 @@
 use anyhow::anyhow;
+use itertools::Itertools;
+use log::info;
+use std::collections::HashMap;
+use std::fmt::{Display, Formatter};
 use std::str::FromStr;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -6,14 +10,16 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     Ok(colors.distance())
 }
 
-pub fn part_two(_input: &str) -> anyhow::Result<impl ToString> {
-    Err::<usize, _>(anyhow!("Not implemented"))
+pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
+    let colors = Colors::from_str(input)?.rearrange();
+    info!("{colors}");
+    Ok(colors.distance())
 }
 
 #[derive(Debug, Clone)]
 struct Colors(Vec<Color>);
 
-#[derive(Debug, Copy, Clone, PartialEq, Eq)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 enum Color {
     Red,
     Orange,
@@ -33,6 +39,32 @@ impl Colors {
         }
         distance
     }
+
+    fn rearrange(&self) -> Self {
+        let mut counts = HashMap::new();
+
+        for color in &self.0 {
+            counts.entry(color).and_modify(|c| *c += 1).or_insert(1);
+        }
+
+        let mut updated = Vec::new();
+
+        for color in [
+            Color::Red,
+            Color::Violet,
+            Color::Blue,
+            Color::Green,
+            Color::Yellow,
+            Color::Orange,
+        ] {
+            let count = *counts.get(&color).unwrap_or(&0);
+            for _ in 0..count {
+                updated.push(color);
+            }
+        }
+
+        Self(updated)
+    }
 }
 
 impl FromStr for Colors {
@@ -46,6 +78,13 @@ impl FromStr for Colors {
         }
 
         Ok(Colors(colors))
+    }
+}
+
+impl Display for Colors {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        let s = self.0.iter().map(|c| format!("{c}")).join("");
+        write!(f, "{s}")
     }
 }
 
@@ -103,6 +142,21 @@ impl TryFrom<char> for Color {
             'v' => Ok(Color::Violet),
             _ => Err(anyhow!("Invalid color: {}", value)),
         }
+    }
+}
+
+impl Display for Color {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        let c = match self {
+            Color::Red => 'r',
+            Color::Orange => 'o',
+            Color::Yellow => 'y',
+            Color::Green => 'g',
+            Color::Blue => 'b',
+            Color::Violet => 'v',
+        };
+
+        write!(f, "{c}")
     }
 }
 
