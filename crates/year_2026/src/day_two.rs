@@ -35,7 +35,7 @@ impl Colors {
         let mut current = Color::Red;
         for color in &self.0 {
             distance += current.distance(color) as u64;
-            current = color.clone();
+            current = *color;
         }
         distance
     }
