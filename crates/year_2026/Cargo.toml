@@ -9,3 +9,6 @@ anyhow.workspace = true
 common.workspace = true
 itertools.workspace = true
 log = "0.4.34"
+
+[dev-dependencies]
+indoc.workspace = true
