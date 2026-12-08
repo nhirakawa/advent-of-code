@@ -9,7 +9,9 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let grid: Grid = griderator(input).collect();
-    Ok(grid.squares())
+    // Each square is counted 4 times - once per vertex
+    // TODO(optimization) - represent a square as a normalized set of positions, and count unique sets
+    Ok(grid.squares() / 4)
 }
 
 #[derive(Debug, PartialEq, Eq, Hash, Copy, Clone)]
