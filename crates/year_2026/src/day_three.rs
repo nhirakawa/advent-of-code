@@ -46,7 +46,6 @@ impl Grid {
             .filter(|(top_left_corner, top_right_corner)| {
                 self.is_square(*top_left_corner, *top_right_corner)
             })
-            .map(|(top_left_corner, _)| top_left_corner)
             .count()
     }
 
