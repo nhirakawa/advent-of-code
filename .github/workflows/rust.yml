@@ -8,6 +8,7 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
+  CARGO_TERM_VERBOSE: true
 
 jobs:
   build:
@@ -18,14 +19,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@1.98.1
         with:
           components: clippy, rustfmt
-      - name: Format check
-        run: cargo fmt --all -- --check
-      - name: Clippy
-        run: cargo clippy --all-features -- -D warnings
-      - name: Build
-        run: cargo build --verbose
+      - uses: taiki-e/install-action@just
       - uses: taiki-e/install-action@nextest
+      - name: Format check
+        run: just fmt-check
+      - name: Clippy
+        run: just lint
+      - name: Build
+        run: just build-debug
       - name: Test
-        run: cargo nextest run --verbose
+        run: just test
       - name: Doctests
-        run: cargo test --workspace --doc --verbose
+        run: just doctest
