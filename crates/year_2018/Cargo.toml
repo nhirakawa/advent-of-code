@@ -15,3 +15,6 @@ nom.workspace = true
 rayon.workspace = true
 regex.workspace = true
 strum.workspace = true
+
+[dev-dependencies]
+asserting.workspace = true

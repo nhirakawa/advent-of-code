@@ -1,11 +1,11 @@
 use common::parse::finish;
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     combinator::{into, value},
     multi::separated_list1,
     sequence::separated_pair,
-    IResult, Parser,
 };
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -154,6 +154,7 @@ fn scissors(i: &str) -> IResult<&str, Choice> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use asserting::prelude::*;
 
     #[test]
     fn test_get_choice_for_outcome() {
@@ -206,9 +207,9 @@ mod tests {
     #[test]
     fn test_is_win() {
         let choice = Choice::Scissors;
-        assert_eq!(choice.is_win(&Choice::Paper), true);
-        assert_eq!(choice.is_win(&Choice::Rock), false);
-        assert_eq!(choice.is_win(&choice), false);
+        assert_that!(choice.is_win(&Choice::Paper)).is_true();
+        assert_that!(choice.is_win(&Choice::Rock)).is_false();
+        assert_that!(choice.is_win(&choice)).is_false();
     }
 
     #[test]

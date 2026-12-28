@@ -52,6 +52,7 @@ year_2026 = { path = "crates/year_2026" }
 
 ansi_term = "0.12.1"
 anyhow = "1.0.89"
+asserting = "0.18.0"
 bitvec = "1.0.1"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 clap = { version = "4.5.20", features = ["cargo"] }

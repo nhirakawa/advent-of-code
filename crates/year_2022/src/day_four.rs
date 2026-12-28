@@ -1,7 +1,7 @@
 use common::parse::{finish, unsigned_number};
 use nom::{
-    bytes::complete::tag, combinator::into, multi::separated_list1, sequence::separated_pair,
-    IResult, Parser,
+    IResult, Parser, bytes::complete::tag, combinator::into, multi::separated_list1,
+    sequence::separated_pair,
 };
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -76,15 +76,13 @@ fn assignment(i: &str) -> IResult<&str, Assignment> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use asserting::prelude::*;
 
     #[test]
     fn test_has_any_overlap() {
         let first: Assignment = (2, 6).into();
         let second: Assignment = (4, 8).into();
 
-        assert_eq!(
-            first.has_any_overlap(&second) || second.has_any_overlap(&first),
-            true
-        );
+        assert_that!(first.has_any_overlap(&second) || second.has_any_overlap(&first)).is_true();
     }
 }

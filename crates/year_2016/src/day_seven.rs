@@ -173,15 +173,17 @@ fn find_bracket_indexes(s: &str) -> Vec<RangeInclusive<usize>> {
 }
 
 #[cfg(test)]
+#[allow(clippy::single_range_in_vec_init)]
 mod tests {
     use super::*;
+    use asserting::prelude::*;
 
     #[test]
     fn test_supports_tls() {
-        assert_eq!(supports_tls("abba[mnop]qrst"), true);
-        assert_eq!(supports_tls("abcd[bddb]xyyx"), false);
-        assert_eq!(supports_tls("aaaa[qwer]tyui"), false);
-        assert_eq!(supports_tls("ioxxoj[asdfgh]zxcvbn"), true);
+        assert_that!(supports_tls("abba[mnop]qrst")).is_true();
+        assert_that!(supports_tls("abcd[bddb]xyyx")).is_false();
+        assert_that!(supports_tls("aaaa[qwer]tyui")).is_false();
+        assert_that!(supports_tls("ioxxoj[asdfgh]zxcvbn")).is_true();
     }
 
     #[test]
@@ -194,6 +196,6 @@ mod tests {
 
     #[test]
     fn test_has_bab_sequence() {
-        assert!(has_bab_sequence("aba[bab]xyz", 'a', 'b', &[3..=7]));
+        assert_that!(has_bab_sequence("aba[bab]xyz", 'a', 'b', &[3..=7])).is_true();
     }
 }

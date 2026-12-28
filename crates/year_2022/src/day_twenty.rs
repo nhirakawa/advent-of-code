@@ -1,6 +1,6 @@
 use common::parse::{finish, number};
 use log::{debug, info};
-use nom::{bytes::complete::tag, multi::separated_list1, IResult, Parser};
+use nom::{IResult, Parser, bytes::complete::tag, multi::separated_list1};
 use std::{
     collections::VecDeque,
     fmt::{Debug, Display},
@@ -486,7 +486,7 @@ mod tests {
 
     #[test]
     fn test_groove_numbers() {
-        assert_eq!(groove_numbers(&vec![1, 2, -3, 4, 0, 3, -2]), vec![4, -3, 2]);
+        assert_eq!(groove_numbers(&[1, 2, -3, 4, 0, 3, -2]), vec![4, -3, 2]);
     }
 
     #[test]

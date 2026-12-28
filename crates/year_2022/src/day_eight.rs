@@ -1,11 +1,11 @@
-use common::parse::finish;
 use anyhow::anyhow;
+use common::parse::finish;
 use log::debug;
 use nom::{
+    IResult, Parser,
     bytes::complete::{tag, take},
     combinator::{into, map_res},
     multi::{many1, separated_list1},
-    IResult, Parser,
 };
 use std::collections::{HashMap, HashSet};
 
@@ -250,6 +250,7 @@ fn height(i: &str) -> IResult<&str, usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use asserting::prelude::*;
 
     fn build_grid() -> Grid {
         parse("30373\n25512\n65332\n33549\n35390")
@@ -259,14 +260,14 @@ mod tests {
     fn test_is_visible() {
         let grid = build_grid();
 
-        assert_eq!(grid.is_visible(&(1, 1)), true); // top-left 5
-        assert_eq!(grid.is_visible(&(2, 1)), true); // top-middle 5
-        assert_eq!(grid.is_visible(&(2, 2)), false); // center 3
-        assert_eq!(grid.is_visible(&(3, 1)), false); // top-right 1
-        assert_eq!(grid.is_visible(&(3, 2)), true); // right-middle 3
+        assert_that!(grid.is_visible(&(1, 1))).is_true(); // top-left 5
+        assert_that!(grid.is_visible(&(2, 1))).is_true(); // top-middle 5
+        assert_that!(grid.is_visible(&(2, 2))).is_false(); // center 3
+        assert_that!(grid.is_visible(&(3, 1))).is_false(); // top-right 1
+        assert_that!(grid.is_visible(&(3, 2))).is_true(); // right-middle 3
 
-        assert_eq!(grid.is_visible(&(0, 1)), true); // edge
-        assert_eq!(grid.is_visible(&(2, 4)), true); // edge
+        assert_that!(grid.is_visible(&(0, 1))).is_true(); // edge
+        assert_that!(grid.is_visible(&(2, 4))).is_true(); // edge
     }
 
     #[test]

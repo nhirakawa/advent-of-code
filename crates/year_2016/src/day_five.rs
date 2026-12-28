@@ -4,7 +4,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let password = (0..)
         .map(|u| format!("{input}{u}"))
         .map(|content| md5::compute(content).0)
-        .filter(|hash| hash_starts_with_zeroes(hash))
+        .filter(hash_starts_with_zeroes)
         .take(8)
         .map(|hash| extract_sixth_hex_digit(&hash))
         .fold(String::new(), |acc, digit| acc + &format!("{digit:x}"));
@@ -40,7 +40,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     Ok(password)
 }
 
-fn hash_starts_with_zeroes(hash: &[u8]) -> bool {
+fn hash_starts_with_zeroes(hash: &[u8; 16]) -> bool {
     hash.starts_with(&[0, 0]) && hash[2] < 16
 }
 
@@ -50,20 +50,19 @@ fn extract_sixth_hex_digit(hash: &[u8; 16]) -> u8 {
 
 #[cfg(test)]
 mod tests {
-
     use super::*;
 
     #[test]
     fn test_hash_starts_with_zeroes() {
-        assert!(hash_starts_with_zeroes(&*md5::compute("abc3231929")));
-        assert!(hash_starts_with_zeroes(&*md5::compute("abc5017308")));
-        assert!(hash_starts_with_zeroes(&*md5::compute("abc5278568")));
+        assert!(hash_starts_with_zeroes(&md5::compute("abc3231929")));
+        assert!(hash_starts_with_zeroes(&md5::compute("abc5017308")));
+        assert!(hash_starts_with_zeroes(&md5::compute("abc5278568")));
     }
 
     #[test]
     fn test_extract_sixth_hex_digit() {
-        assert_eq!(extract_sixth_hex_digit(&*md5::compute("abc3231929")), 1);
-        assert_eq!(extract_sixth_hex_digit(&*md5::compute("abc5017308")), 8);
-        assert_eq!(extract_sixth_hex_digit(&*md5::compute("abc5278568")), 0xf);
+        assert_eq!(extract_sixth_hex_digit(&md5::compute("abc3231929")), 1);
+        assert_eq!(extract_sixth_hex_digit(&md5::compute("abc5017308")), 8);
+        assert_eq!(extract_sixth_hex_digit(&md5::compute("abc5278568")), 0xf);
     }
 }
