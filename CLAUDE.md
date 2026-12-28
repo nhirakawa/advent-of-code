@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Run specific year**: `./target/release/advent-of-code 2024 all`
 - **Run specific day**: `./target/release/advent-of-code 2024 1`
 - **Unit tests**: `cargo nextest run` (one year: `cargo nextest run -p year_2024`; tests named `*_slow` are skipped; include them with `--ignore-default-filter`)
+- **CI checks**: `just check` (runs the same recipes as `.github/workflows/rust.yml`: `lint`, `build-debug`, `test`, `doctest`; applies formatting with `fmt` where CI runs `fmt-check`)
 - **Test mode**: `./target/release/advent-of-code --test all` (compares against expected outputs in `output/` directory)
 
 ## Project Architecture
