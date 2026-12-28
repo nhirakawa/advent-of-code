@@ -26,7 +26,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
 fn parse(i: &str) -> anyhow::Result<Vec<Barcode>> {
     i.lines()
-        .map(|line| Barcode::from_str(line))
+        .map(Barcode::from_str)
         .collect::<Result<Vec<_>, _>>()
 }
 
@@ -107,7 +107,7 @@ impl Barcode {
 
         let mut current = chunks.next().ok_or(anyhow!("No first chunk"))?;
 
-        while let Some(next) = chunks.next() {
+        for next in chunks {
             let match_result = current.matches(&next);
             match match_result {
                 MatchResult::Match => {}
