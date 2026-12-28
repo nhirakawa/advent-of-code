@@ -4,6 +4,9 @@ edition.workspace = true
 name = "advent-of-code"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 ansi_term.workspace = true
 anyhow.workspace = true
@@ -34,6 +37,9 @@ default-members = [".", "crates/*"]
 authors = ["Nick Hirakawa <nickhirakawa@gmail.com>"]
 edition = "2024"
 version = "0.1.0"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
 
 [workspace.dependencies]
 common = { path = "crates/common" }
