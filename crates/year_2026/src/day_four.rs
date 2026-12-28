@@ -16,8 +16,12 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     Ok(sum)
 }
 
-pub fn part_two(_input: &str) -> anyhow::Result<impl ToString> {
-    Err::<usize, _>(anyhow!("Not implemented"))
+pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
+    let barcodes = parse(input)?;
+
+    let barcode = barcodes.into_iter().flatten().collect::<Barcode>();
+
+    barcode.min_instructions()
 }
 
 fn parse(i: &str) -> anyhow::Result<Vec<Barcode>> {
@@ -171,6 +175,24 @@ impl Display for Barcode {
 impl FromIterator<BarcodeColor> for Barcode {
     fn from_iter<I: IntoIterator<Item = BarcodeColor>>(iter: I) -> Self {
         Barcode(iter.into_iter().collect())
+    }
+}
+
+impl IntoIterator for Barcode {
+    type Item = BarcodeColor;
+    type IntoIter = std::vec::IntoIter<BarcodeColor>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.0.into_iter()
+    }
+}
+
+impl<'a> IntoIterator for &'a Barcode {
+    type Item = BarcodeColor;
+    type IntoIter = std::iter::Copied<std::slice::Iter<'a, BarcodeColor>>;
+
+    fn into_iter(self) -> Self::IntoIter {
+        self.0.iter().copied()
     }
 }
 
