@@ -86,29 +86,30 @@ fn parse_ranges(input: &str) -> anyhow::Result<Vec<RangeInclusive<u64>>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use asserting::prelude::*;
 
     #[test]
     fn test_is_repeated_sequence() {
-        assert_eq!(is_repeated_sequence(55), true);
-        assert_eq!(is_repeated_sequence(6464), true);
-        assert_eq!(is_repeated_sequence(123123), true);
-        assert_eq!(is_repeated_sequence(101), false);
+        assert_that!(is_repeated_sequence(55)).is_true();
+        assert_that!(is_repeated_sequence(6464)).is_true();
+        assert_that!(is_repeated_sequence(123123)).is_true();
+        assert_that!(is_repeated_sequence(101)).is_false();
 
-        assert_eq!(is_repeated_sequence(11), true);
-        assert_eq!(is_repeated_sequence(22), true);
-        assert_eq!(is_repeated_sequence(99), true);
-        assert_eq!(is_repeated_sequence(1010), true);
+        assert_that!(is_repeated_sequence(11)).is_true();
+        assert_that!(is_repeated_sequence(22)).is_true();
+        assert_that!(is_repeated_sequence(99)).is_true();
+        assert_that!(is_repeated_sequence(1010)).is_true();
     }
 
     #[test]
     fn test_has_repeated_sequence() {
-        assert_eq!(has_repeating_sequence(12341234), true);
-        assert_eq!(has_repeating_sequence(123123123), true);
-        assert_eq!(has_repeating_sequence(1212121212), true);
-        assert_eq!(has_repeating_sequence(1111111), true);
-        assert_eq!(has_repeating_sequence(11), true);
+        assert_that!(has_repeating_sequence(12341234)).is_true();
+        assert_that!(has_repeating_sequence(123123123)).is_true();
+        assert_that!(has_repeating_sequence(1212121212)).is_true();
+        assert_that!(has_repeating_sequence(1111111)).is_true();
+        assert_that!(has_repeating_sequence(11)).is_true();
 
-        assert_eq!(has_repeating_sequence(999), true);
-        assert_eq!(has_repeating_sequence(1010), true);
+        assert_that!(has_repeating_sequence(999)).is_true();
+        assert_that!(has_repeating_sequence(1010)).is_true();
     }
 }

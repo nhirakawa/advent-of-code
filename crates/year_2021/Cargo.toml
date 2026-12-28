@@ -11,3 +11,6 @@ itertools.workspace = true
 log.workspace = true
 nom.workspace = true
 uuid.workspace = true
+
+[dev-dependencies]
+asserting.workspace = true

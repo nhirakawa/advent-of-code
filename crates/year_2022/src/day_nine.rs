@@ -212,33 +212,22 @@ fn left(i: &str) -> IResult<&str, HeadMoveDirection> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use asserting::prelude::*;
 
     #[test]
     fn test_are_head_and_tail_touching() {
         let mut rope = Rope::new(2);
-        assert_eq!(
-            are_head_and_tail_touching(&rope.knots[0], &rope.knots[1]),
-            true
-        );
+        assert_that!(are_head_and_tail_touching(&rope.knots[0], &rope.knots[1])).is_true();
 
         rope.knots[0] = (1, 0);
-        assert_eq!(
-            are_head_and_tail_touching(&rope.knots[0], &rope.knots[1]),
-            true
-        );
+        assert_that!(are_head_and_tail_touching(&rope.knots[0], &rope.knots[1])).is_true();
 
         rope.knots[0] = (1, 1);
-        assert_eq!(
-            are_head_and_tail_touching(&rope.knots[0], &rope.knots[1]),
-            true
-        );
+        assert_that!(are_head_and_tail_touching(&rope.knots[0], &rope.knots[1])).is_true();
 
         rope.knots[0] = (3, 4);
         rope.knots[1] = (1, 2);
-        assert_eq!(
-            are_head_and_tail_touching(&rope.knots[0], &rope.knots[1]),
-            false
-        );
+        assert_that!(are_head_and_tail_touching(&rope.knots[0], &rope.knots[1])).is_false();
     }
 
     #[test]

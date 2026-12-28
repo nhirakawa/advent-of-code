@@ -169,22 +169,23 @@ fn is_odd_square(possible_square: usize) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use asserting::prelude::*;
 
     #[test]
     fn test_distance_to_center() {
-        assert_eq!(distance_to_center(&1), 0);
-        assert_eq!(distance_to_center(&12), 3);
-        assert_eq!(distance_to_center(&23), 2);
-        assert_eq!(distance_to_center(&1024), 31);
+        assert_that!(distance_to_center(&1)).is_equal_to(0);
+        assert_that!(distance_to_center(&12)).is_equal_to(3);
+        assert_that!(distance_to_center(&23)).is_equal_to(2);
+        assert_that!(distance_to_center(&1024)).is_equal_to(31);
     }
 
     #[test]
     fn test_corners() {
         let corners = Corners::from(2);
-        assert_eq!(corners.is_on_bottom_edge(8), true);
-        assert_eq!(corners.is_on_bottom_edge(4), false);
-        assert_eq!(corners.is_on_bottom_edge(2), false);
-        assert_eq!(corners.is_on_left_edge(2), false);
-        assert_eq!(corners.is_on_top_edge(2), false);
+        assert_that!(corners.is_on_bottom_edge(8)).is_true();
+        assert_that!(corners.is_on_bottom_edge(4)).is_false();
+        assert_that!(corners.is_on_bottom_edge(2)).is_false();
+        assert_that!(corners.is_on_left_edge(2)).is_false();
+        assert_that!(corners.is_on_top_edge(2)).is_false();
     }
 }

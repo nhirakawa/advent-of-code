@@ -12,3 +12,6 @@ log.workspace = true
 md5.workspace = true
 nom.workspace = true
 nom-language.workspace = true
+
+[dev-dependencies]
+asserting.workspace = true

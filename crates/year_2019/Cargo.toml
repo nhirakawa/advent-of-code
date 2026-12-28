@@ -14,3 +14,6 @@ log.workspace = true
 multimap.workspace = true
 multiset.workspace = true
 nom.workspace = true
+
+[dev-dependencies]
+asserting.workspace = true

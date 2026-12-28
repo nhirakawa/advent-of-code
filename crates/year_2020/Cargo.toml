@@ -9,3 +9,6 @@ anyhow.workspace = true
 common.workspace = true
 nom.workspace = true
 regex.workspace = true
+
+[dev-dependencies]
+asserting.workspace = true

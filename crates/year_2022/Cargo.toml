@@ -11,3 +11,6 @@ env_logger.workspace = true
 itertools.workspace = true
 log.workspace = true
 nom.workspace = true
+
+[dev-dependencies]
+asserting.workspace = true
