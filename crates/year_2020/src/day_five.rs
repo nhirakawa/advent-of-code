@@ -189,8 +189,8 @@ fn to_seat_pointer(directions: Vec<Direction>) -> SeatPointer {
         }
     }
 
-    assert!(row.0 == row.1);
-    assert!(column.0 == column.1);
+    assert_eq!(row.0, row.1);
+    assert_eq!(column.0, column.1);
 
     (row.0, column.0).into()
 }
