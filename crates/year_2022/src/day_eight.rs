@@ -52,7 +52,7 @@ impl Grid {
         all_coordinates
     }
 
-    fn get_coordinates_up(&self, coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
+    fn get_coordinates_up(coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
         let (x, y) = *coordinate;
 
         (0..y).rev().map(|check_y| (x, check_y)).collect()
@@ -69,7 +69,7 @@ impl Grid {
         (y + 1..=self.max_y).map(|check_y| (x, check_y)).collect()
     }
 
-    fn get_coordinates_left(&self, coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
+    fn get_coordinates_left(coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
         let (x, y) = *coordinate;
 
         (0..x).rev().map(|check_x| (check_x, y)).collect()
@@ -89,8 +89,7 @@ impl Grid {
             return true;
         }
 
-        let max_to_left = self
-            .get_coordinates_left(coordinate)
+        let max_to_left = Self::get_coordinates_left(coordinate)
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
@@ -117,8 +116,7 @@ impl Grid {
             return true;
         }
 
-        let max_above = self
-            .get_coordinates_up(coordinate)
+        let max_above = Self::get_coordinates_up(coordinate)
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
@@ -158,7 +156,7 @@ impl Grid {
         }
 
         let visible_trees_up =
-            self.get_visible_tree_count(&self.get_coordinates_up(coordinate), current_height);
+            self.get_visible_tree_count(&Self::get_coordinates_up(coordinate), current_height);
 
         debug!("visible_trees_up {visible_trees_up}");
 
@@ -173,7 +171,7 @@ impl Grid {
         debug!("visible_trees_down {visible_trees_down}");
 
         let visible_trees_left =
-            self.get_visible_tree_count(&self.get_coordinates_left(coordinate), current_height);
+            self.get_visible_tree_count(&Self::get_coordinates_left(coordinate), current_height);
 
         debug!("visible_trees_left {visible_trees_left}");
 
@@ -280,10 +278,8 @@ mod tests {
 
     #[test]
     fn test_get_coordinates_up() {
-        let grid = build_grid();
-
         assert_eq!(
-            grid.get_coordinates_up(&(2, 3)),
+            Grid::get_coordinates_up(&(2, 3)),
             vec![(2, 2), (2, 1), (2, 0)]
         );
     }
@@ -310,10 +306,8 @@ mod tests {
 
     #[test]
     fn test_get_coordinates_left() {
-        let grid = build_grid();
-
         assert_eq!(
-            grid.get_coordinates_left(&(4, 4)),
+            Grid::get_coordinates_left(&(4, 4)),
             vec![(3, 4), (2, 4), (1, 4), (0, 4)]
         );
     }

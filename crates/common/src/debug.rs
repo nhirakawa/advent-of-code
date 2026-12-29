@@ -78,7 +78,7 @@ impl OutputWriter {
 
         let dot_path = self.output_directory().join(filename.to_owned() + ".dot");
 
-        self.write_internal(&dot_path, dot)?;
+        Self::write_internal(&dot_path, dot)?;
 
         let file_path = self
             .output_directory()
@@ -106,10 +106,10 @@ impl OutputWriter {
 
     pub fn write<B: AsRef<[u8]>>(&self, filename: &str, bytes: B) -> anyhow::Result<()> {
         let file_path = self.output_directory().join(filename);
-        self.write_internal(&file_path, bytes)
+        Self::write_internal(&file_path, bytes)
     }
 
-    fn write_internal<B: AsRef<[u8]>>(&self, path: &Path, bytes: B) -> anyhow::Result<()> {
+    fn write_internal<B: AsRef<[u8]>>(path: &Path, bytes: B) -> anyhow::Result<()> {
         let directory = path
             .parent()
             .ok_or(anyhow!("Could not get parent directory"))?;

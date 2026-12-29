@@ -62,6 +62,7 @@ str_split_at_newline = "warn"
 unnecessary_debug_formatting = "warn"
 unnecessary_join = "warn"
 unnested_or_patterns = "warn"
+unused_self = "warn"
 zero_sized_map_values = "warn"
 
 [workspace.dependencies]
