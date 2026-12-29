@@ -14,9 +14,8 @@ fn run_computer(i: &str, input: computer::Data) -> computer::Data {
     computer.step_until_halt();
     let outputs = computer.get_outputs();
     for i in 0..outputs.len() - 1 {
-        if outputs[i] != 0 {
-            panic!("found abnormal output in {:?}", outputs);
-        }
+        // TODO(debt) - return a Result and use ensure!
+        assert_eq!(outputs[i], 0, "found abnormal output in {outputs:?}");
     }
 
     outputs.last().cloned().unwrap()

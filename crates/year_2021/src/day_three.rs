@@ -138,9 +138,8 @@ struct BinaryNumbers {
 impl BinaryNumbers {
     fn new(numbers: Vec<BinaryNumber>) -> Self {
         let lengths: HashSet<usize> = numbers.iter().map(BinaryNumber::len).collect();
-        if lengths.len() != 1 {
-            panic!("{:?}", lengths)
-        }
+        // TODO(debt) - return a Result (map_res in the parser) and use ensure!
+        assert_eq!(lengths.len(), 1, "{lengths:?}");
 
         let cardinality = lengths.into_iter().next().unwrap();
 

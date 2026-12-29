@@ -71,9 +71,11 @@ fn index_reactions_by_output_name(reactions: &[Reaction]) -> HashMap<String, Rea
     let mut reactions_by_output_name = HashMap::new();
 
     for reaction in reactions {
-        if reactions_by_output_name.contains_key(&reaction.output.name) {
-            panic!("index already contains {:?}", reaction);
-        }
+        // TODO(debt) - return a Result (through Reactor::with_initial_ore and its callers) and use ensure!
+        assert!(
+            !reactions_by_output_name.contains_key(&reaction.output.name),
+            "index already contains {reaction:?}"
+        );
 
         reactions_by_output_name.insert(reaction.output.name.clone(), reaction.clone());
     }

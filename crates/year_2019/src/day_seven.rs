@@ -70,9 +70,8 @@ fn run_sequence_part_two(program: &str, sequence: Vec<computer::Data>) -> comput
 
         let all_are_blocked_on_input = computers.iter_mut().all(|c| c.is_blocked_on_input());
 
-        if all_are_blocked_on_input {
-            panic!("all are blocked on input");
-        }
+        // TODO(debt) - return a Result and use ensure!
+        assert!(!all_are_blocked_on_input, "all are blocked on input");
 
         for index in 0..computers.len() {
             let computer = computers.get_mut(index).unwrap();

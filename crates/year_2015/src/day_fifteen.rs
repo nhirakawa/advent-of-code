@@ -82,9 +82,8 @@ fn calculate_score(
 ) -> i32 {
     let total_count = counts.iter().sum::<usize>();
 
-    if total_count != 100 {
-        panic!("Expected 100, got {}", total_count);
-    }
+    // TODO(debt) - return a Result (through mix_ingredients) and use ensure!
+    assert_eq!(total_count, 100);
 
     trace!("Counts: {:?}", counts);
 

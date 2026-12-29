@@ -1,11 +1,10 @@
-use core::panic;
 use std::{
     collections::{HashSet, VecDeque},
     iter::FromIterator,
     ops::RangeInclusive,
 };
 
-use anyhow::bail;
+use anyhow::{bail, ensure};
 use itertools::Itertools;
 use log::debug;
 
@@ -43,9 +42,10 @@ fn move_robot(warehouse_map: WarehouseMap, direction: &Direction) -> anyhow::Res
 
     let (x, y) = warehouse_map.robot;
 
-    if !warehouse_map.walls.x_range.contains(&x) || !warehouse_map.walls.y_range.contains(&y) {
-        panic!("Robot out of bounds at {},{}", x, y);
-    }
+    ensure!(
+        warehouse_map.walls.x_range.contains(&x) && warehouse_map.walls.y_range.contains(&y),
+        "Robot out of bounds at {x},{y}"
+    );
 
     let new_robot = next_coordinate(&(x, y), direction);
 
@@ -306,9 +306,8 @@ struct Walls {
 
 impl Walls {
     pub fn new(walls: HashSet<Wall>) -> Self {
-        if walls.is_empty() {
-            panic!("Cannot construct Walls from empty set");
-        }
+        // TODO(debt) - return a Result (TryFrom instead of From) and use ensure!
+        assert!(!walls.is_empty(), "Cannot construct Walls from empty set");
 
         let max_x = walls.iter().flat_map(Wall::get_x_components).max().unwrap();
         let x_range = 0..=max_x;

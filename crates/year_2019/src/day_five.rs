@@ -23,9 +23,8 @@ fn run_computer(computer: &mut Computer) -> computer::Data {
 
     for i in 0..outputs.len() - 2 {
         let output = outputs[i];
-        if output != 0 {
-            panic!("found non-zero output {} ({:?})", output, outputs);
-        }
+        // TODO(debt) - return a Result and use ensure!
+        assert_eq!(output, 0, "found non-zero output ({outputs:?})");
     }
 
     outputs[outputs.len() - 1]

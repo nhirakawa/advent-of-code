@@ -1,5 +1,7 @@
 use std::collections::HashSet;
 
+use anyhow::ensure;
+
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let rucksack = split_into_rucksacks(input);
 
@@ -12,12 +14,11 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let rucksacks = split_into_rucksacks(input);
-    if !rucksacks.len().is_multiple_of(3) {
-        panic!(
-            "number of rucksacks ({}) not divisible by 3",
-            rucksacks.len()
-        )
-    }
+    ensure!(
+        rucksacks.len().is_multiple_of(3),
+        "number of rucksacks ({}) not divisible by 3",
+        rucksacks.len()
+    );
 
     Ok(rucksacks
         .chunks(3)
@@ -60,9 +61,8 @@ impl From<&str> for Rucksack {
     fn from(raw: &str) -> Rucksack {
         let length = raw.len();
 
-        if !length.is_multiple_of(2) {
-            panic!()
-        }
+        // TODO(debt) - implement TryFrom instead of From and use ensure!
+        assert!(length.is_multiple_of(2));
 
         let first = raw.chars().take(length / 2).collect();
         let second = raw.chars().skip(length / 2).collect();

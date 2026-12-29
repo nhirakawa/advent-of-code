@@ -249,14 +249,13 @@ fn get_tile_layout(top_left: &Tile, tiles: &Tiles) -> HashMap<(usize, usize), Ti
 
             let next_tile_id =
                 get_other_tile_with_border(&previous_tile.id, &border_to_find, tiles);
-            if next_tile_id.is_none() {
+            // TODO(debt) - return a Result and use ok_or_else/ensure!
+            let next_tile_id = next_tile_id.unwrap_or_else(|| {
                 panic!(
-                    "Could not get next tile for tile {} (row {}, column {}, border {})",
-                    previous_tile.id, row, column, border_to_find
-                );
-            }
-
-            let next_tile_id = next_tile_id.unwrap();
+                    "Could not get next tile for tile {} (row {row}, column {column}, border {border_to_find})",
+                    previous_tile.id
+                )
+            });
 
             let mut next_tile = tiles.get(&next_tile_id).clone();
 
