@@ -1,4 +1,4 @@
-use common::answer::*;
+use common::answer::PixelatedString;
 use common::constants::{empty_square, solid_square};
 use common::parse::{finish, number};
 use nom::Parser;

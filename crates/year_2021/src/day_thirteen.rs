@@ -1,4 +1,4 @@
-use common::{answer::*, parse::unsigned_number};
+use common::{answer::PixelatedString, parse::unsigned_number};
 use log::debug;
 use nom::{
     branch::alt,

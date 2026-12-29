@@ -68,6 +68,7 @@ unnecessary_trailing_comma = "warn"
 unnested_or_patterns = "warn"
 unused_self = "warn"
 used_underscore_binding = "warn"
+wildcard_imports = "warn"
 zero_sized_map_values = "warn"
 
 [workspace.dependencies]

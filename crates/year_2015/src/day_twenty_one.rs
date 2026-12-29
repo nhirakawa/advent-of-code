@@ -1,5 +1,5 @@
 use anyhow::bail;
-use model::*;
+use model::{Armor, Boss, Player, Ring, Weapon, Winner};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let boss = input.parse::<Boss>()?;

@@ -1,7 +1,7 @@
 use anyhow::bail;
 use itertools::Itertools;
 use log::debug;
-use model::*;
+use model::{Expression, Gate, Value, Wire};
 use std::collections::{HashMap, HashSet};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -518,7 +518,7 @@ mod model {
 mod parse {
     use common::parse::finish;
 
-    use super::*;
+    use super::{Expression, Gate, Value, Wire};
     use nom::{
         IResult, Parser,
         branch::alt,
