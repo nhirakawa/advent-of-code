@@ -52,6 +52,7 @@ needless_raw_string_hashes = "warn"
 nonminimal_bool = "warn"
 redundant_clone = "warn"
 ref_option = "warn"
+unnested_or_patterns = "warn"
 
 [workspace.dependencies]
 common = { path = "crates/common" }

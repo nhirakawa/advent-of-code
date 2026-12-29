@@ -113,10 +113,8 @@ fn is_compact(blocks: &Blocks) -> bool {
     blocks.iter().tuple_windows().all(|(first, second, third)| {
         matches!(
             (first, second, third),
-            (Block::File { .. }, Block::File { .. }, Block::File { .. })
-                | (Block::File { .. }, Block::File { .. }, Block::Free)
-                | (Block::File { .. }, Block::Free, Block::Free)
-                | (Block::Free, Block::Free, Block::Free)
+            (Block::File { .. }, Block::File { .. }, Block::File { .. } | Block::Free)
+                | (Block::File { .. } | Block::Free, Block::Free, Block::Free)
         )
     })
 }
