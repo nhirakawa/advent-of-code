@@ -49,7 +49,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .iter()
         .map(|(_, pots)| pots)
         .tuple_windows()
-        .filter_map(|(first, second, third, fourth, fifth)| {
+        .find_map(|(first, second, third, fourth, fifth)| {
             let first_first_order_difference = second.sum() - first.sum();
             let second_first_order_difference = third.sum() - second.sum();
             let third_first_order_difference = fourth.sum() - third.sum();
@@ -64,7 +64,6 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 None
             }
         })
-        .next()
         .ok_or(anyhow!("No cycle found"))?;
 
     let sum_after_1000 = pots
@@ -176,8 +175,8 @@ mod parse {
         sequence::{preceded, separated_pair},
     };
 
-    use common::parse::finish;
     use crate::day_twelve::{Pot, Pots, Rule};
+    use common::parse::finish;
 
     pub fn parse(input: &str) -> Result<(Pots, Vec<Rule>)> {
         finish(
