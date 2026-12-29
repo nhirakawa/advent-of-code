@@ -100,7 +100,7 @@ fn life_support_rating_base(
         match number.get(index).unwrap() {
             Bit::One => ones += 1,
             Bit::Zero => zeros += 1,
-        };
+        }
     }
 
     let bit_to_keep = match (ones.cmp(&zeros), life_support_mode) {

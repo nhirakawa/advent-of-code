@@ -39,7 +39,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 x += unit;
                 y += unit * aim;
             }
-        };
+        }
     }
 
     Ok(x * y)

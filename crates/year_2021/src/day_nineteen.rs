@@ -178,7 +178,7 @@ impl Coordinate {
                 y *= -1;
                 z *= -1;
             }
-        };
+        }
 
         match rotation.coordinate_order {
             CoordinateOrder::XYZ => (x, y, z),

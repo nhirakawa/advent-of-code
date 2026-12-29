@@ -102,7 +102,7 @@ impl BotSystem {
                 Target::Output(Output { id: low_id }) => {
                     self.outputs.insert(low_id, low);
                 }
-            };
+            }
 
             match bot.high {
                 Target::Bot(high_id) => {
@@ -111,7 +111,7 @@ impl BotSystem {
                 Target::Output(Output { id: low_id }) => {
                     self.outputs.insert(low_id, high);
                 }
-            };
+            }
         }
 
         Ok(())
@@ -256,7 +256,7 @@ mod parse {
             match instruction {
                 Instruction::Input(input) => inputs.push(input),
                 Instruction::Bot(bot) => bots.push(bot),
-            };
+            }
         }
 
         Ok((inputs, bots))

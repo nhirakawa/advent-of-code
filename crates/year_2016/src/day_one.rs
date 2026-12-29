@@ -42,7 +42,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 CardinalDirection::East => current_location.0 += 1,
                 CardinalDirection::South => current_location.1 -= 1,
                 CardinalDirection::West => current_location.0 -= 1,
-            };
+            }
 
             if !seen_locations.insert(current_location) {
                 return Ok(current_location.0.abs() + current_location.1.abs());

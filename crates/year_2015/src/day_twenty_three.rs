@@ -55,21 +55,21 @@ impl Computer {
                 match register {
                     Register::A => self.register_a /= 2,
                     Register::B => self.register_b /= 2,
-                };
+                }
                 self.program_counter += 1;
             }
             Instruction::Triple(register) => {
                 match register {
                     Register::A => self.register_a *= 3,
                     Register::B => self.register_b *= 3,
-                };
+                }
                 self.program_counter += 1;
             }
             Instruction::Increment(register) => {
                 match register {
                     Register::A => self.register_a += 1,
                     Register::B => self.register_b += 1,
-                };
+                }
                 self.program_counter += 1;
             }
             Instruction::JumpOffset(offset) => {
@@ -109,7 +109,7 @@ impl Computer {
                     self.program_counter += 1;
                 }
             }
-        };
+        }
 
         false
     }

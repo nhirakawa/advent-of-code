@@ -479,7 +479,7 @@ impl Computer {
             Instruction::Halt => {
                 self.is_halted = true;
             }
-        };
+        }
     }
 
     pub fn step_until_blocked(&mut self) {

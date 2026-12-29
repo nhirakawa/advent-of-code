@@ -131,7 +131,7 @@ impl TileFloorArtExhibit {
                 if black_adjacent_tiles == 2 {
                     new_black_tiles.insert(*tile_to_consider);
                 }
-            };
+            }
         }
 
         self.black_tiles = new_black_tiles;

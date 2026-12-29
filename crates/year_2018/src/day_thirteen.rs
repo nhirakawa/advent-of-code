@@ -274,7 +274,7 @@ impl AddAssign<CartDirection> for Position {
             CartDirection::Right => {
                 self.x += 1;
             }
-        };
+        }
     }
 }
 
@@ -369,7 +369,7 @@ impl Cart {
                 self.direction = self.direction + self.intersection_choice;
                 self.intersection_choice = self.intersection_choice.next();
             }
-        };
+        }
     }
 }
 

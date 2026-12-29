@@ -101,7 +101,7 @@ impl AssembunnyInterpreter {
                     let output = self.resolve(argument);
                     self.outputs.push(output);
                 }
-            };
+            }
             self.program_counter += 1;
         }
 

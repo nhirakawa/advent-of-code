@@ -178,7 +178,7 @@ impl Position {
             Direction::Right => self.x += 1,
             Direction::Down => self.y -= 1,
             Direction::Left => self.x -= 1,
-        };
+        }
     }
 }
 

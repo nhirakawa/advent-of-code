@@ -238,7 +238,7 @@ fn magnitude(number: &Number) -> u64 {
             Symbol::CloseBracket => symbol_multiplier /= 2,
             Symbol::Comma => symbol_multiplier = (symbol_multiplier * 2) / 3,
             Symbol::Number(number) => magnitude += *number as u64 * symbol_multiplier as u64,
-        };
+        }
     }
 
     magnitude

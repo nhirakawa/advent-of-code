@@ -19,7 +19,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
                 }
             }
             Slope::Diagonal { .. } => {}
-        };
+        }
     }
 
     Ok(counter.values().filter(|count| **count >= 2).count())

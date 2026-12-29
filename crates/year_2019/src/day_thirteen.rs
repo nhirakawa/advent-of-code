@@ -60,7 +60,7 @@ impl ArcadeCabinet {
                             self.last_paddle_position = (x, y);
                         }
                         _ => {}
-                    };
+                    }
                 }
             }
 
