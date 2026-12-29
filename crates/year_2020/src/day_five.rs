@@ -1,11 +1,11 @@
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::char,
     combinator::{all_consuming, map, value},
     multi::many1,
     sequence::terminated,
-    IResult, Parser,
 };
 use std::cmp::Ordering;
 use std::collections::HashSet;
@@ -33,11 +33,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .map(|pointer| pointer.get_seat_id())
         .unwrap_or(0);
 
-    let seat_ids: HashSet<u32> = seat_pointers
-        .clone()
-        .into_iter()
-        .map(|s| s.get_seat_id())
-        .collect();
+    let seat_ids: HashSet<u32> = seat_pointers.into_iter().map(|s| s.get_seat_id()).collect();
 
     let mut possible_solutions = Vec::new();
 

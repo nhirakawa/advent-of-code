@@ -77,7 +77,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let mut render = String::new();
 
-    for y in y_range.clone() {
+    for y in y_range {
         for x in x_range.clone() {
             let coordinate = (x, y).into();
             if start == coordinate {

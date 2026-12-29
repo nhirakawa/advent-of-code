@@ -51,7 +51,7 @@ fn count_containers(
     ));
 
     if container_sizes[index] <= target {
-        let mut chosen_containers = chosen_containers.clone();
+        let mut chosen_containers = chosen_containers;
         chosen_containers.push(index);
 
         filled_containers.extend(count_containers(

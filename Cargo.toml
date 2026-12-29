@@ -42,6 +42,7 @@ version = "0.1.0"
 allow_attributes = "warn"
 allow_attributes_without_reason = "warn"
 dbg_macro = "warn"
+redundant_clone = "warn"
 
 [workspace.dependencies]
 common = { path = "crates/common" }

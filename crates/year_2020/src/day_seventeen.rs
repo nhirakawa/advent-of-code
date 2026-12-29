@@ -2,9 +2,7 @@ use std::collections::HashSet;
 use std::iter::IntoIterator;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
-    let cubes = parse_input(input);
-
-    let mut cubes = cubes.clone();
+    let mut cubes = parse_input(input);
 
     for _ in 1..=6 {
         cubes.next_iteration();
@@ -113,7 +111,6 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let cubes = parse_input(input);
 
     let cubes: HashSet<Coordinates> = cubes
-        .clone()
         .cubes
         .into_iter()
         .map(|coordinates| match coordinates {
