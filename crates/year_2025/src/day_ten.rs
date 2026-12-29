@@ -452,7 +452,7 @@ mod theorem {
         for (index, button) in machine_entry.buttons().iter().enumerate() {
             theorem_lines.push(format!("(declare-const x{index} Int)"));
             theorem_lines.push(format!("(assert (>= x{index} 0))"));
-            theorem_lines.push("".to_string());
+            theorem_lines.push(String::new());
 
             for position in button.positions() {
                 buttons_by_index
@@ -475,7 +475,7 @@ mod theorem {
             theorem_lines.push(assertion);
         }
 
-        theorem_lines.push("".to_string());
+        theorem_lines.push(String::new());
 
         let minimize = machine_entry
             .buttons()
@@ -486,7 +486,7 @@ mod theorem {
         let minimize = format!("(minimize (+ {minimize}))");
         theorem_lines.push(minimize);
 
-        theorem_lines.push("".to_string());
+        theorem_lines.push(String::new());
 
         theorem_lines.push("(check-sat)".to_string());
         theorem_lines.push("(get-objectives)".to_string());
