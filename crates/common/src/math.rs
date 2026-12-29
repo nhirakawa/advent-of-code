@@ -228,17 +228,14 @@ pub mod geom {
     where
         T: Copy,
     {
-        #[inline(always)]
         pub const fn new(x: T, y: T) -> Self {
             Self { coords: [x, y] }
         }
 
-        #[inline(always)]
         pub const fn x(&self) -> T {
             self.coords[0]
         }
 
-        #[inline(always)]
         pub const fn y(&self) -> T {
             self.coords[1]
         }
@@ -248,22 +245,18 @@ pub mod geom {
     where
         T: Copy,
     {
-        #[inline(always)]
         pub const fn new(x: T, y: T, z: T) -> Self {
             Self { coords: [x, y, z] }
         }
 
-        #[inline(always)]
         pub const fn x(&self) -> T {
             self.coords[0]
         }
 
-        #[inline(always)]
         pub const fn y(&self) -> T {
             self.coords[1]
         }
 
-        #[inline(always)]
         pub const fn z(&self) -> T {
             self.coords[2]
         }

@@ -44,6 +44,7 @@ allow_attributes_without_reason = "warn"
 dbg_macro = "warn"
 doc_markdown = "warn"
 if_not_else = "warn"
+inline_always = "warn"
 redundant_clone = "warn"
 
 [workspace.dependencies]
