@@ -467,7 +467,7 @@ fn parse(input: &str) -> anyhow::Result<Vec<DoorCode>> {
     let mut door_codes = Vec::new();
 
     for line in input.lines() {
-        if !line.ends_with("A") {
+        if !line.ends_with('A') {
             bail!("Line '{line}' does not end with 'A'");
         }
 

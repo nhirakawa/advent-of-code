@@ -152,7 +152,7 @@ impl FromStr for Sample {
     type Err = anyhow::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let lines = s.split("\n").collect_vec();
+        let lines = s.split('\n').collect_vec();
 
         if lines.len() != 3 {
             bail!("Expected 3 lines, found {} - {lines:?}", lines.len());
@@ -163,7 +163,7 @@ impl FromStr for Sample {
             .map(str::trim_start)
             .and_then(|s| s.strip_circumfix("[", "]"))
             .ok_or_else(|| anyhow!("Invalid before registers - '{}'", lines[0]))?;
-        let before = before.replace(",", "");
+        let before = before.replace(',', "");
         let before = parse_integer_array(&before)?;
         let before = Registers(before);
 
@@ -174,7 +174,7 @@ impl FromStr for Sample {
             .map(str::trim_start)
             .and_then(|s| s.strip_circumfix("[", "]"))
             .ok_or_else(|| anyhow!("Invalid after registers - '{}'", lines[2]))?;
-        let after = after.replace(",", "");
+        let after = after.replace(',', "");
         let after = parse_integer_array(&after)?;
         let after = Registers(after);
 

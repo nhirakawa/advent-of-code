@@ -99,7 +99,7 @@ fn parse(input: &str) -> anyhow::Result<Vec<Coordinate>> {
 
     for line in input.lines() {
         let (x, y) = line
-            .split_once(",")
+            .split_once(',')
             .ok_or(anyhow!("Could not split '{line}' on comma"))?;
 
         let x = x.parse()?;

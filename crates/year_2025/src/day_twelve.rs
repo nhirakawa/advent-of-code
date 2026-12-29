@@ -91,7 +91,7 @@ impl FromStr for Shape {
         let first = lines.next().ok_or_else(|| anyhow!("Empty shape"))?;
         let first = first.trim();
 
-        if !first.ends_with(":") {
+        if !first.ends_with(':') {
             bail!("Could not parse ID line: {}", first);
         }
 

@@ -68,7 +68,7 @@ impl OutputWriter {
         dot: B,
         config: DotConfig,
     ) -> anyhow::Result<()> {
-        if filename.contains(".") {
+        if filename.contains('.') {
             bail!("Filename should not contain a file extension");
         }
 

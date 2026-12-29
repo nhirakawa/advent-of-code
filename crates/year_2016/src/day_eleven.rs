@@ -114,13 +114,13 @@ impl FromStr for TestingFacility {
 }
 
 fn parse_floor(s: &str) -> Vec<Component> {
-    s.split(" ")
+    s.split(' ')
         .tuple_windows()
         .filter_map(|(first, second)| {
             if second.contains("generator") {
                 Some(Component::Generator(first.to_owned()))
             } else if second.contains("microchip") {
-                let (microchip, _) = first.split_once("-")?;
+                let (microchip, _) = first.split_once('-')?;
                 Some(Component::Microchip(microchip.to_owned()))
             } else {
                 None

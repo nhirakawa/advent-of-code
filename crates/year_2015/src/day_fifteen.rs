@@ -176,13 +176,13 @@ mod parse {
             }
 
             let capacity = properties[0]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract capacity from {}", properties[0]))?
                 .1
                 .parse::<i32>()?;
 
             let durability = properties[1]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!(
                     "Could not extract durability from {}",
                     properties[1]
@@ -191,19 +191,19 @@ mod parse {
                 .parse::<i32>()?;
 
             let flavor = properties[2]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract flavor from {}", properties[2]))?
                 .1
                 .parse::<i32>()?;
 
             let texture = properties[3]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract texture from {}", properties[3]))?
                 .1
                 .parse::<i32>()?;
 
             let calories = properties[4]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract calories from {}", properties[4]))?
                 .1
                 .parse::<i32>()?;

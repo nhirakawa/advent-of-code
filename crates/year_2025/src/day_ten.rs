@@ -144,7 +144,7 @@ mod model {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> Result<Self, Self::Err> {
-            if !s.starts_with("[") {
+            if !s.starts_with('[') {
                 bail!("{s} must start with [");
             }
 
@@ -246,11 +246,11 @@ mod model {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> Result<Self, Self::Err> {
-            if !s.starts_with("(") {
+            if !s.starts_with('(') {
                 bail!("{s} must begin with (");
             }
 
-            if !s.ends_with(")") {
+            if !s.ends_with(')') {
                 bail!("{s} must end with (");
             }
 

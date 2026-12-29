@@ -69,9 +69,9 @@ fn has_repeating_sequence(u: u64) -> bool {
 fn parse_ranges(input: &str) -> anyhow::Result<Vec<RangeInclusive<u64>>> {
     let mut ranges = Vec::new();
 
-    for id_range in input.trim().split(",") {
+    for id_range in input.trim().split(',') {
         let (prefix, suffix) = id_range
-            .split_once("-")
+            .split_once('-')
             .ok_or(anyhow::anyhow!("Could not split on '-'"))?;
 
         let low = prefix.parse()?;

@@ -89,7 +89,7 @@ fn split(n: u32) -> Vec<u32> {
 }
 
 fn parse(input: &str) -> anyhow::Result<(u32, u32)> {
-    if let Some((low, high)) = input.split("-").collect_tuple() {
+    if let Some((low, high)) = input.split('-').collect_tuple() {
         let low = low
             .parse()
             .with_context(|| format!("Could not parse {low} as u32"))?;

@@ -247,7 +247,7 @@ impl FromStr for Instruction {
             bail!("Cannot parse instruction from empty string");
         }
 
-        let tokens = s.split(" ").collect_vec();
+        let tokens = s.split(' ').collect_vec();
 
         if tokens.len() < 2 {
             bail!("Expected at least 2 tokens, found {}", tokens.len());

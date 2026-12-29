@@ -220,7 +220,7 @@ mod parse {
             .ok_or(anyhow!("Invalid input: '{}'", line))?;
 
         let id = sue
-            .split_once(" ")
+            .split_once(' ')
             .ok_or(anyhow!("Invalid input: '{}'", line))?
             .1;
 

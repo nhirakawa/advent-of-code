@@ -207,7 +207,7 @@ impl FromStr for Node {
             .ok_or(anyhow!("Could not strip device path prefix"))?;
 
         let (x, y) = node_name
-            .split_once("-")
+            .split_once('-')
             .ok_or(anyhow!("Could not split x and y"))?;
 
         let x = x

@@ -179,7 +179,7 @@ impl Cuboid {
 impl FromStr for Cuboid {
     type Err = anyhow::Error;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let (state, rest) = s.split_once(" ").ok_or(anyhow!("Invalid input - no ' '"))?;
+        let (state, rest) = s.split_once(' ').ok_or(anyhow!("Invalid input - no ' '"))?;
         let state = State::from_str(state)?;
         let volume = parse_volume(rest)?;
 
@@ -235,13 +235,13 @@ impl SignedVolume {
 
 fn parse_volume(s: &str) -> anyhow::Result<Volume> {
     let (first, rest) = s
-        .split_once(",")
+        .split_once(',')
         .ok_or(anyhow!("Input does not contain ','"))?;
     let (second, third) = rest
-        .split_once(",")
+        .split_once(',')
         .ok_or(anyhow!("Input does not contain second ','"))?;
 
-    if third.contains(",") {
+    if third.contains(',') {
         bail!("Invalid input - remaining input contains ','");
     }
 
