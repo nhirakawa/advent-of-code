@@ -73,7 +73,7 @@ struct Expression {
     operator: Operator,
     /// The terms when parsed as horizontal strings (left-to-right, top-to-bottom)
     horizontal_terms: Vec<Term>,
-    /// The terms when parsed as vertical strings (right_to_left, top_to_bottom)
+    /// The terms when parsed as vertical strings (right-to-left, top-to-bottom)
     vertical_terms: Vec<Term>,
 }
 

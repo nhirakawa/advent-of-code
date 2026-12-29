@@ -42,6 +42,7 @@ version = "0.1.0"
 allow_attributes = "warn"
 allow_attributes_without_reason = "warn"
 dbg_macro = "warn"
+doc_markdown = "warn"
 if_not_else = "warn"
 redundant_clone = "warn"
 

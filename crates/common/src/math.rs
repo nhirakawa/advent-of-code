@@ -93,8 +93,9 @@ pub fn squared_euclidean_distance<
         .sum()
 }
 
-/// Taken from https://rustp.org/number-theory/modular-exponentiation/#program-for-modular-exponentiation-in-rust
 /// Computes n^x % p
+///
+/// Taken from [here](https://rustp.org/number-theory/modular-exponentiation/#program-for-modular-exponentiation-in-rust)
 pub fn mod_pow(n: i128, x: i128, p: i128) -> i128 {
     let mut n = n;
     let mut x = x;
