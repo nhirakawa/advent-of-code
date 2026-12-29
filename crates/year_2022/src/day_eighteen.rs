@@ -140,39 +140,6 @@ impl Coordinate {
     }
 }
 
-#[allow(unused)]
-#[derive(Debug, PartialEq, Eq, Copy, Clone)]
-struct Neighbors {
-    positive_x: Coordinate,
-    negative_x: Coordinate,
-    positive_y: Coordinate,
-    negative_y: Coordinate,
-    positive_z: Coordinate,
-    negative_z: Coordinate,
-}
-
-impl From<&Coordinate> for Neighbors {
-    fn from(coordinate: &Coordinate) -> Neighbors {
-        let positive_x = Coordinate::new(coordinate.x + 1, coordinate.y, coordinate.z);
-        let negative_x = Coordinate::new(coordinate.x - 1, coordinate.y, coordinate.z);
-
-        let positive_y = Coordinate::new(coordinate.x, coordinate.y + 1, coordinate.z);
-        let negative_y = Coordinate::new(coordinate.x, coordinate.y - 1, coordinate.z);
-
-        let positive_z = Coordinate::new(coordinate.x, coordinate.y, coordinate.z + 1);
-        let negative_z = Coordinate::new(coordinate.x, coordinate.y, coordinate.z - 1);
-
-        Neighbors {
-            positive_x,
-            negative_x,
-            positive_y,
-            negative_y,
-            positive_z,
-            negative_z,
-        }
-    }
-}
-
 fn parse(i: &str) -> HashSet<Coordinate> {
     finish(coordinates, i).unwrap()
 }

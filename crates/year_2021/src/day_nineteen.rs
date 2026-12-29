@@ -1,12 +1,12 @@
 use common::parse::{number, unsigned_number};
 use log::debug;
 use nom::{
+    IResult, Parser,
     bytes::complete::tag,
     character::complete::multispace0,
     combinator::{all_consuming, into, map, value},
     multi::separated_list1,
     sequence::{delimited, separated_pair, terminated},
-    IResult, Parser,
 };
 use std::{
     collections::{HashMap, HashSet},
@@ -119,25 +119,6 @@ impl ScannerView {
         ScannerView { id, beacons }
     }
 
-    #[allow(dead_code)]
-    fn fingerprints(&self) -> Vec<SegmentAndFingerprint> {
-        let mut fingerprints = Vec::new();
-
-        for (outer_index, outer) in self.beacons.iter().enumerate() {
-            for (inner_index, inner) in self.beacons.iter().enumerate() {
-                if inner_index <= outer_index {
-                    continue;
-                }
-
-                let fingerprint =
-                    SegmentAndFingerprint::new(*outer, *inner, Fingerprint::new(outer, inner));
-                fingerprints.push(fingerprint);
-            }
-        }
-
-        fingerprints
-    }
-
     fn rotate(&self, rotation: &Rotation) -> ScannerView {
         let beacons = self
             .beacons
@@ -149,42 +130,6 @@ impl ScannerView {
             id: self.id,
             beacons,
         }
-    }
-}
-
-#[derive(Debug, PartialEq)]
-struct SegmentAndFingerprint {
-    c1: Coordinate,
-    c2: Coordinate,
-    fingerprint: Fingerprint,
-}
-
-impl SegmentAndFingerprint {
-    fn new(c1: Coordinate, c2: Coordinate, fingerprint: Fingerprint) -> SegmentAndFingerprint {
-        SegmentAndFingerprint {
-            c1,
-            c2,
-            fingerprint,
-        }
-    }
-}
-
-#[derive(Debug, PartialEq)]
-struct Fingerprint {
-    l1_norm: i32,
-    l1_max: i32,
-}
-
-impl Fingerprint {
-    fn new(c1: &Coordinate, c2: &Coordinate) -> Fingerprint {
-        let l1_x = (c1.x - c2.x).abs();
-        let l1_y = (c1.y - c2.y).abs();
-        let l1_z = (c1.z - c2.z).abs();
-
-        let l1_norm = l1_x + l1_y + l1_z;
-        let l1_max = l1_x.max(l1_y).max(l1_z);
-
-        Fingerprint { l1_norm, l1_max }
     }
 }
 
@@ -299,7 +244,7 @@ impl Rotation {
     }
 }
 
-#[allow(clippy::upper_case_acronyms)]
+#[allow(clippy::upper_case_acronyms, reason = "Coordinate axes are conventionally uppercase")]
 #[derive(Debug, PartialEq, Clone, Copy)]
 enum Negation {
     XYZ,
@@ -327,7 +272,10 @@ impl Negation {
     }
 }
 
-#[allow(clippy::upper_case_acronyms)]
+#[allow(
+    clippy::upper_case_acronyms,
+    reason = "Coordinate axes are conventionally uppercase"
+)]
 #[derive(Debug, PartialEq, Clone, Copy)]
 enum CoordinateOrder {
     XYZ,

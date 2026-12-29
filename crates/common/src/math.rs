@@ -1,5 +1,3 @@
-#![allow(unused)]
-
 use std::{
     iter::Sum,
     ops::{Add, Div, Mul, Sub},

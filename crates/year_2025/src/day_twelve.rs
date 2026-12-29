@@ -72,7 +72,7 @@ struct Shape {
 }
 
 impl Shape {
-    #[allow(unused)]
+    #[cfg(test)]
     fn new(id: usize, shape: [bool; 9]) -> Self {
         Self { id, shape }
     }
@@ -151,7 +151,7 @@ struct Region {
 }
 
 impl Region {
-    #[allow(unused)]
+    #[cfg(test)]
     fn new(wide: usize, long: usize, counts: Vec<usize>) -> Self {
         Self { wide, long, counts }
     }

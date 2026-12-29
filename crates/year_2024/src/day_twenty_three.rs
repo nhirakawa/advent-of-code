@@ -133,7 +133,7 @@ impl Computer {
         Ok(Self::new(first, second))
     }
 
-    #[allow(dead_code)]
+    #[cfg(test)]
     fn as_index(&self) -> usize {
         (self.first as usize - 'a' as usize) * 26 + (self.second as usize - 'a' as usize)
     }

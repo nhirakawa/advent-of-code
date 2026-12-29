@@ -48,7 +48,7 @@ mod model {
     }
 
     impl MachineEntry {
-        #[allow(unused)]
+        #[cfg(test)]
         pub fn new(
             lights: Lights,
             buttons: Buttons,

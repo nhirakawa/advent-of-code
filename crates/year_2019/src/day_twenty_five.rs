@@ -155,12 +155,6 @@ impl AsciiComputer {
             self.step();
         }
     }
-
-    #[allow(dead_code)]
-    fn flush(&mut self) {
-        println!("{}", self.buffer);
-        self.buffer.clear();
-    }
 }
 
 fn to_data(command: &str) -> Vec<Data> {

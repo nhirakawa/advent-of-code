@@ -4,11 +4,11 @@ use anyhow::anyhow;
 use image::{ImageFormat, Rgba, RgbaImage};
 
 use nom::{
+    IResult, Parser,
     bytes::complete::tag,
     combinator::into,
     multi::separated_list1,
     sequence::{preceded, separated_pair},
-    IResult, Parser,
 };
 
 use common::{
@@ -171,7 +171,7 @@ impl Robots {
             * lower_right_quadrant_count
     }
 
-    #[allow(dead_code)]
+    #[allow(dead_code, reason = "May be useful for debugging")]
     pub fn render(&self) -> String {
         let mut grid =
             vec![vec![constants::empty_square(); self.width as usize]; self.height as usize];

@@ -79,7 +79,11 @@ struct Passport {
 }
 
 impl Passport {
-    #[allow(clippy::needless_bool, clippy::if_same_then_else)]
+    #[allow(
+        clippy::needless_bool,
+        clippy::if_same_then_else,
+        reason = "This structure is more readable than an equivalent condensed structure"
+    )]
     pub fn is_valid(&self) -> bool {
         if self.birth_year == Value::Invalid {
             false

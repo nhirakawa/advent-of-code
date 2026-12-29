@@ -3,9 +3,9 @@ use std::collections::HashMap;
 use std::collections::HashSet;
 use std::ops::RangeInclusive;
 
+use anyhow::Ok;
 use anyhow::anyhow;
 use anyhow::bail;
-use anyhow::Ok;
 use log::debug;
 
 use common::base::Day;
@@ -13,7 +13,13 @@ use common::base::Year;
 use common::debug;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
-    let (start, end, tiles, _x_range, _y_range) = parse_map(input)?;
+    let Map {
+        start,
+        end,
+        tiles,
+        x_range: _x_range,
+        y_range: _y_range,
+    } = parse_map(input)?;
 
     let scores = dijkstra(start, vec![Direction::East], end, tiles)?;
 
@@ -26,7 +32,13 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 }
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
-    let (start, end, tiles, x_range, y_range) = parse_map(input)?;
+    let Map {
+        start,
+        end,
+        tiles,
+        x_range,
+        y_range,
+    } = parse_map(input)?;
 
     let forward_scores = dijkstra(start, vec![Direction::East], end, tiles.clone())?;
 
@@ -171,13 +183,11 @@ fn dijkstra(
                 continue;
             }
 
-            #[allow(clippy::expect_fun_call)]
-            let current_score = scores.get_mut(&(new_coordinate, new_direction)).expect(
-                format!(
+            let Some(current_score) = scores.get_mut(&(new_coordinate, new_direction)) else {
+                bail!(
                     "No score found for coordinate={new_coordinate:?}, direction={new_direction:?}"
-                )
-                .as_str(),
-            );
+                );
+            };
 
             if new_score < *current_score {
                 debug!(
@@ -323,16 +333,16 @@ impl From<Start> for End {
     }
 }
 
-#[allow(clippy::type_complexity)]
-fn parse_map(
-    input: &str,
-) -> anyhow::Result<(
-    Start,
-    End,
-    HashSet<Coordinate>,
-    RangeInclusive<isize>,
-    RangeInclusive<isize>,
-)> {
+struct Map {
+    start: Start,
+    end: End,
+    tiles: HashSet<Coordinate>,
+    x_range: RangeInclusive<isize>,
+    y_range: RangeInclusive<isize>,
+}
+
+#[allow(clippy::type_complexity, reason = "The type is local to the file")]
+fn parse_map(input: &str) -> anyhow::Result<Map> {
     let mut start = None;
     let mut end = None;
     let mut tiles = HashSet::new();
@@ -371,5 +381,14 @@ fn parse_map(
     let start = start.ok_or(anyhow!("No start found"))?;
     let end = end.ok_or(anyhow!("No end found"))?;
 
-    Ok((start, end, tiles, 0..=max_x, 0..=max_y))
+    let x_range = 0..=max_x;
+    let y_range = 0..=max_y;
+
+    Ok(Map {
+        start,
+        end,
+        tiles,
+        x_range,
+        y_range,
+    })
 }

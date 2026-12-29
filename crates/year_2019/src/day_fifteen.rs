@@ -79,10 +79,10 @@ fn breadth_first_search(
     distances
 }
 
-#[allow(dead_code)]
 #[derive(Debug)]
 enum Navigator {
     Computer(Computer),
+    #[allow(dead_code, reason = "Might use for testing someday")]
     Debug(DebugNavigator),
 }
 
@@ -98,7 +98,7 @@ impl Navigator {
         }
     }
 
-    #[allow(dead_code)]
+    #[allow(dead_code, reason = "Might use for testing someday")]
     fn set_current_position(&mut self, position: (isize, isize)) {
         if let Navigator::Debug(debug) = self {
             debug.current = position;
@@ -116,7 +116,7 @@ struct Robot {
 }
 
 impl Robot {
-    #[allow(dead_code)]
+    #[cfg(test)]
     fn new(navigator: Navigator) -> Robot {
         let area_map = HashMap::new();
         let current_position = (0, 0);
@@ -243,7 +243,7 @@ struct DebugNavigator {
 }
 
 impl DebugNavigator {
-    #[allow(dead_code)]
+    #[allow(dead_code, reason = "Might use for testing someday")]
     fn new() -> Self {
         let current = (0, 0);
         Self { current }
@@ -336,7 +336,10 @@ impl From<u8> for Direction {
     }
 }
 
-#[allow(clippy::from_over_into)]
+#[allow(
+    clippy::from_over_into,
+    reason = "Direction is local to the file; computer::Data is not"
+)]
 impl Into<crate::computer::Data> for Direction {
     fn into(self) -> crate::computer::Data {
         match self {
@@ -377,10 +380,9 @@ impl From<i128> for Status {
     }
 }
 
-#[allow(clippy::from_over_into)]
-impl Into<u8> for Status {
-    fn into(self) -> u8 {
-        match self {
+impl From<Status> for u8 {
+    fn from(value: Status) -> Self {
+        match value {
             Status::Wall => 0,
             Status::Open => 1,
             Status::OxygenSystem => 2,

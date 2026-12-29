@@ -442,7 +442,7 @@ fn reverse(s: &str) -> String {
     s.chars().rev().collect()
 }
 
-#[allow(unused)]
+#[allow(unused, reason = "May be useful for debugging")]
 #[derive(Debug, PartialEq)]
 struct Image {
     pixels: HashMap<(usize, usize), String>,

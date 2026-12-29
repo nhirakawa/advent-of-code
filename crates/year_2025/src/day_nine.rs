@@ -83,7 +83,7 @@ struct Segment {
 }
 
 impl Segment {
-    #[allow(unused)]
+    #[cfg(test)]
     fn new(c0: Coord2D, c1: Coord2D) -> Self {
         if c0 == c1 {
             panic!("Cannot construct Segment from 2 identical points ({c0})");
@@ -124,14 +124,6 @@ impl Segment {
                 coord.y() == self.c0.y() && self.range().contains(&coord.x())
             }
             Orientation::Vertical => coord.x() == self.c0.x() && self.range().contains(&coord.y()),
-        }
-    }
-
-    #[allow(unused)]
-    fn len(&self) -> usize {
-        match self.orientation() {
-            Orientation::Horizontal => self.c0.x().abs_diff(self.c1.x()),
-            Orientation::Vertical => self.c0.y().abs_diff(self.c1.y()),
         }
     }
 }
@@ -368,38 +360,6 @@ impl Rectangle {
         let delta_y = max_y - min_y + 1;
 
         delta_x * delta_y
-    }
-
-    #[allow(unused)]
-    fn perimeter_coords(&self) -> HashSet<Coord2D> {
-        self.corners()
-            .iter()
-            .circular_tuple_windows()
-            .filter_map(|(c0, c1)| {
-                if c0 == c1 {
-                    None
-                } else {
-                    Some(Segment::new(*c0, *c1))
-                }
-            })
-            .flat_map(Into::<Vec<Coord2D>>::into)
-            .collect()
-    }
-
-    #[allow(unused)]
-    fn perimeter(&self) -> usize {
-        self.corners()
-            .iter()
-            .circular_tuple_windows()
-            .filter_map(|(c0, c1)| {
-                if c0 == c1 {
-                    None
-                } else {
-                    Some(Segment::new(*c0, *c1))
-                }
-            })
-            .map(|segment| segment.len())
-            .sum()
     }
 }
 

@@ -354,7 +354,7 @@ impl WarehouseMap {
         self.obstacles.gps_coordinate_sum()
     }
 
-    #[allow(dead_code)]
+    #[allow(dead_code, reason = "May be useful for debugging")]
     pub fn render_to_string(&self) -> String {
         let mut result = String::new();
 

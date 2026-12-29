@@ -125,12 +125,11 @@ impl From<computer::Data> for Color {
     }
 }
 
-#[allow(clippy::from_over_into)]
-impl Into<computer::Data> for Color {
-    fn into(self) -> computer::Data {
-        match self {
-            Color::White => 1,
+impl From<Color> for computer::Data {
+    fn from(value: Color) -> Self {
+        match value {
             Color::Black => 0,
+            Color::White => 1,
         }
     }
 }

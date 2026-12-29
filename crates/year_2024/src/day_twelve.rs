@@ -254,18 +254,6 @@ impl Region {
     pub fn contains(&self, other_coordinate: &Coordinate) -> bool {
         self.coordinates.contains(other_coordinate)
     }
-
-    #[allow(dead_code)]
-    pub fn intersection(&self, other: &Region) -> HashSet<Coordinate> {
-        if self.plot != other.plot {
-            return HashSet::new();
-        }
-
-        self.coordinates
-            .intersection(&other.coordinates)
-            .copied()
-            .collect()
-    }
 }
 
 fn bfs_edges(
@@ -293,10 +281,10 @@ fn bfs_edges(
 
         if visited.insert(current) {
             let potential_neighbor_coordinates = [
-                (current.0 .0 + 1, current.0 .1),
-                (current.0 .0 - 1, current.0 .1),
-                (current.0 .0, current.0 .1 + 1),
-                (current.0 .0, current.0 .1 - 1),
+                (current.0.0 + 1, current.0.1),
+                (current.0.0 - 1, current.0.1),
+                (current.0.0, current.0.1 + 1),
+                (current.0.0, current.0.1 - 1),
             ];
 
             for neighbor in potential_neighbor_coordinates {
