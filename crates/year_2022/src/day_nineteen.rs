@@ -456,7 +456,7 @@ fn costs(i: &str) -> IResult<&str, Vec<Cost>> {
 fn cost(i: &str) -> IResult<&str, Cost> {
     map(
         separated_pair(unsigned_number, tag(" "), resource),
-        |(amount, resource)| Cost { amount, resource },
+        |(amount, resource)| Cost { resource, amount },
     )
     .parse(i)
 }

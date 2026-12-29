@@ -1,7 +1,7 @@
-use common::parse::finish;
 use anyhow::anyhow;
+use common::parse::finish;
 use log::{debug, trace};
-use nom::{branch::alt, bytes::complete::tag, combinator::value, multi::many1, IResult, Parser};
+use nom::{IResult, Parser, branch::alt, bytes::complete::tag, combinator::value, multi::many1};
 use std::collections::{HashMap, HashSet};
 
 // NOTES
@@ -298,8 +298,8 @@ impl Shape {
 
         Shape {
             offsets,
-            height,
             bottom_edge,
+            height,
         }
     }
 

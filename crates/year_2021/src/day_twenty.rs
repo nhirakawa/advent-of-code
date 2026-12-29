@@ -1,12 +1,12 @@
 use log::{debug, trace};
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::multispace0,
     combinator::{all_consuming, map, value},
     multi::{many1, separated_list1},
     sequence::{separated_pair, terminated},
-    IResult, Parser,
 };
 use std::{
     collections::{HashMap, HashSet},
@@ -192,8 +192,8 @@ fn parse_scanner_output(i: &str) -> ScannerOutput {
         map(
             separated_pair(image_enhancement_algorithm, tag("\n\n"), image_input),
             |(enhancement_algorithm, image_input)| ScannerOutput {
-                enhancement_algorithm,
                 image_input,
+                enhancement_algorithm,
             },
         ),
         multispace0,
