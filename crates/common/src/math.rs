@@ -143,10 +143,10 @@ fn extended_gcd<T: PrimInt + Signed>(a: T, b: T) -> (T, T, T) {
 
 pub fn mod_inverse<T: PrimInt + Signed + Euclid>(a: T, m: T) -> Option<T> {
     let (g, x, _) = extended_gcd(a, m);
-    if !g.is_one() {
-        None // Inverse does not exist
-    } else {
+    if g.is_one() {
         Some(x.rem_euclid(&m))
+    } else {
+        None // Inverse does not exist
     }
 }
 

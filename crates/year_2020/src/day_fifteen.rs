@@ -55,13 +55,13 @@ impl SpokenNumbers {
     }
 
     pub fn get_next_number(&self) -> u32 {
-        if !self.has_been_spoken_more_than_once(&self.last_spoken) {
-            0
-        } else {
+        if self.has_been_spoken_more_than_once(&self.last_spoken) {
             let most_recent = self.most_recent.get(&self.last_spoken).unwrap();
             let second_most_recent = self.second_most_recent.get(&self.last_spoken).unwrap();
 
             *most_recent - *second_most_recent
+        } else {
+            0
         }
     }
 

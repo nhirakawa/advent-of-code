@@ -165,10 +165,10 @@ fn birth_year(i: &str) -> IResult<&str, KeyValue> {
     let value = value
         .parse::<u32>()
         .map(|year| {
-            if !(1920..=2002).contains(&year) {
-                Value::Invalid
-            } else {
+            if (1920..=2002).contains(&year) {
                 Value::Valid
+            } else {
+                Value::Invalid
             }
         })
         .unwrap_or(Value::Invalid);
@@ -188,10 +188,10 @@ fn issue_year(i: &str) -> IResult<&str, KeyValue> {
     let value = value
         .parse::<u32>()
         .map(|year| {
-            if !(2010..=2020).contains(&year) {
-                Value::Invalid
-            } else {
+            if (2010..=2020).contains(&year) {
                 Value::Valid
+            } else {
+                Value::Invalid
             }
         })
         .unwrap_or(Value::Invalid);
@@ -209,10 +209,10 @@ fn expiration_year(i: &str) -> IResult<&str, KeyValue> {
     let value = value
         .parse::<u32>()
         .map(|year| {
-            if !(2020..=2030).contains(&year) {
-                Value::Invalid
-            } else {
+            if (2020..=2030).contains(&year) {
                 Value::Valid
+            } else {
+                Value::Invalid
             }
         })
         .unwrap_or(Value::Invalid);
@@ -233,10 +233,10 @@ fn height(i: &str) -> IResult<&str, KeyValue> {
     let centimeters = map(centimeters, |result| {
         result
             .map(|cm| {
-                if !(150..=193).contains(&cm) {
-                    Value::Invalid
-                } else {
+                if (150..=193).contains(&cm) {
                     Value::Valid
+                } else {
+                    Value::Invalid
                 }
             })
             .unwrap_or(Value::Invalid)
@@ -246,10 +246,10 @@ fn height(i: &str) -> IResult<&str, KeyValue> {
     let inches = map(inches, |result| {
         result
             .map(|height| {
-                if !(59..=76).contains(&height) {
-                    Value::Invalid
-                } else {
+                if (59..=76).contains(&height) {
                     Value::Valid
+                } else {
+                    Value::Invalid
                 }
             })
             .unwrap_or(Value::Invalid)
