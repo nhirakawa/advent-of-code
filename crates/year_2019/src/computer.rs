@@ -84,8 +84,8 @@ impl Display for Instruction {
                     third.get_address()
                 )
             }
-            _s => {
-                write!(f, "{:?}", _s)
+            other => {
+                write!(f, "{other:?}")
             }
         }
     }
@@ -257,13 +257,13 @@ impl Computer {
         let op_code = raw % 100;
         let first_parameter_mode = (raw / 100) % 10;
         let second_parameter_mode = (raw / 1_000) % 10;
-        let _third_parameter_mode = (raw / 10_000) % 10;
+        let third_parameter_mode = (raw / 10_000) % 10;
 
         match op_code {
             1 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::Add {
                     first,
@@ -274,7 +274,7 @@ impl Computer {
             2 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::Multiply {
                     first,
@@ -305,7 +305,7 @@ impl Computer {
             7 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::LessThan {
                     first,
@@ -316,7 +316,7 @@ impl Computer {
             8 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::Equal {
                     first,
