@@ -37,11 +37,11 @@ fn get_number_of_active_cubes(coordinates: &Coordinates, cubes: &Cubes) -> usize
     let mut active_counter = 0;
 
     for neighbor in neighbors {
-        let active_state = cubes
-            .cubes
-            .get(&neighbor)
-            .map(|_| ActiveState::Active)
-            .unwrap_or(ActiveState::Inactive);
+        let active_state = if cubes.cubes.contains(&neighbor) {
+            ActiveState::Active
+        } else {
+            ActiveState::Inactive
+        };
 
         if active_state == ActiveState::Active {
             active_counter += 1;
@@ -154,11 +154,11 @@ impl Cubes {
         }
 
         for coordinates in cubes_to_consider {
-            let state = self
-                .cubes
-                .get(&coordinates)
-                .map(|_| ActiveState::Active)
-                .unwrap_or(ActiveState::Inactive);
+            let state = if self.cubes.contains(&coordinates) {
+                ActiveState::Active
+            } else {
+                ActiveState::Inactive
+            };
 
             let number_of_active_neighbors = get_number_of_active_cubes(&coordinates, self);
 

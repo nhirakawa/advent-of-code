@@ -83,8 +83,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                     let pixel = image_tile
                         .pixels
                         .get(&coordinates)
-                        .map(|s| s.as_str())
-                        .unwrap_or("");
+                        .map_or("", String::as_str);
 
                     if pixel == "#" {
                         monster_hits.insert(coordinates);

@@ -22,15 +22,15 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let min_seat_pointer = seat_pointers
         .clone()
         .into_iter()
-        .min_by_key(SeatPointer::get_seat_id)
         .map(|pointer| pointer.get_seat_id())
+        .min()
         .unwrap_or(0);
 
     let max_seat_pointer = seat_pointers
         .clone()
         .into_iter()
-        .max_by_key(SeatPointer::get_seat_id)
         .map(|pointer| pointer.get_seat_id())
+        .max()
         .unwrap_or(0);
 
     let seat_ids: HashSet<u32> = seat_pointers.into_iter().map(|s| s.get_seat_id()).collect();

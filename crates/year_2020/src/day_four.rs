@@ -164,14 +164,13 @@ fn birth_year(i: &str) -> IResult<&str, KeyValue> {
 
     let value = value
         .parse::<u32>()
-        .map(|year| {
+        .map_or(Value::Invalid, |year| {
             if (1920..=2002).contains(&year) {
                 Value::Valid
             } else {
                 Value::Invalid
             }
-        })
-        .unwrap_or(Value::Invalid);
+        });
 
     Ok((
         remaining,
@@ -187,14 +186,13 @@ fn issue_year(i: &str) -> IResult<&str, KeyValue> {
 
     let value = value
         .parse::<u32>()
-        .map(|year| {
+        .map_or(Value::Invalid, |year| {
             if (2010..=2020).contains(&year) {
                 Value::Valid
             } else {
                 Value::Invalid
             }
-        })
-        .unwrap_or(Value::Invalid);
+        });
 
     let key_value = KeyValue {
         key_type: KeyType::IssueYear,
@@ -208,14 +206,13 @@ fn expiration_year(i: &str) -> IResult<&str, KeyValue> {
 
     let value = value
         .parse::<u32>()
-        .map(|year| {
+        .map_or(Value::Invalid, |year| {
             if (2020..=2030).contains(&year) {
                 Value::Valid
             } else {
                 Value::Invalid
             }
-        })
-        .unwrap_or(Value::Invalid);
+        });
 
     let key_value = KeyValue {
         key_type: KeyType::ExpirationYear,
@@ -232,27 +229,25 @@ fn height(i: &str) -> IResult<&str, KeyValue> {
     let centimeters = map(centimeters, |s: &str| s.parse::<u32>());
     let centimeters = map(centimeters, |result| {
         result
-            .map(|cm| {
+            .map_or(Value::Invalid, |cm| {
                 if (150..=193).contains(&cm) {
                     Value::Valid
                 } else {
                     Value::Invalid
                 }
             })
-            .unwrap_or(Value::Invalid)
     });
     let inches = terminated(digit1, tag("in"));
     let inches = map(inches, |s: &str| s.parse::<u32>());
     let inches = map(inches, |result| {
         result
-            .map(|height| {
+            .map_or(Value::Invalid, |height| {
                 if (59..=76).contains(&height) {
                     Value::Valid
                 } else {
                     Value::Invalid
                 }
             })
-            .unwrap_or(Value::Invalid)
     });
 
     let (_, kv) = map(
@@ -317,7 +312,7 @@ fn passport_id(i: &str) -> IResult<&str, KeyValue> {
     let mut digits = value(Value::Valid, digits);
     let result: IResult<&str, Value> = digits.parse(raw);
 
-    let value = result.map(|(_, v)| v).unwrap_or(Value::Invalid);
+    let value = result.map_or(Value::Invalid, |(_, v)| v);
 
     let key_value = KeyValue {
         key_type: KeyType::PassportId,
