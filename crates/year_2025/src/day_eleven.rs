@@ -29,7 +29,7 @@ struct Graph {
 
 impl Graph {
     fn new() -> Self {
-        Default::default()
+        Self::default()
     }
 
     fn add_edge(&mut self, a: &str, b: &str) {
