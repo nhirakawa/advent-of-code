@@ -128,7 +128,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     Ok(rocks)
 }
 
-// #[allow(dead_code)]
+// #[expect(dead_code)]
 // fn print_layout(tile_layout: &HashMap<(usize, usize), Tile>, tiles: &Tiles) {
 //     pr0intln!();
 
@@ -153,7 +153,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 //     }
 // }
 
-// #[allow(dead_code)]
+// #[expect(dead_code)]
 // fn print_layout_without_borders(tile_layout: &HashMap<(usize, usize), Tile>, tiles: &Tiles) {
 //     pr0intln!();
 
@@ -178,7 +178,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 //     }
 // }
 
-// #[allow(dead_code)]
+// #[expect(dead_code)]
 // fn print_layout_without_borders_and_gaps(
 //     tile_layout: &HashMap<(usize, usize), Tile>,
 //     tiles: &Tiles,
@@ -442,7 +442,7 @@ fn reverse(s: &str) -> String {
     s.chars().rev().collect()
 }
 
-#[allow(unused, reason = "May be useful for debugging")]
+#[expect(unused, reason = "May be useful for debugging")]
 #[derive(Debug, PartialEq)]
 struct Image {
     pixels: HashMap<(usize, usize), String>,

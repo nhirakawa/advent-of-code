@@ -45,7 +45,7 @@ fn evaluate_expression(expression: &[Token], addition_has_higher_precedence: boo
     evaluate_reverse_polish_expression(shunting_yard(expression, addition_has_higher_precedence))
 }
 
-#[allow(
+#[expect(
     clippy::branches_sharing_code,
     reason = "Add and Multiply are similar enough to share implementations"
 )]

@@ -244,7 +244,7 @@ impl Rotation {
     }
 }
 
-#[allow(clippy::upper_case_acronyms, reason = "Coordinate axes are conventionally uppercase")]
+#[expect(clippy::upper_case_acronyms, reason = "Coordinate axes are conventionally uppercase")]
 #[derive(Debug, PartialEq, Clone, Copy)]
 enum Negation {
     XYZ,
@@ -272,7 +272,7 @@ impl Negation {
     }
 }
 
-#[allow(
+#[expect(
     clippy::upper_case_acronyms,
     reason = "Coordinate axes are conventionally uppercase"
 )]

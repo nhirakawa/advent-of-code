@@ -9,20 +9,17 @@ use log::info;
 
 use super::base::{Day, Year};
 
-#[allow(dead_code, reason = "Debugging tools may be used sporadically")]
 pub struct DotConfig {
     pub output_format: OutputFormat,
     pub layout_engine: LayoutEngine,
 }
 
-#[allow(dead_code, reason = "Debugging tools may be used sporadically")]
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
 pub enum OutputFormat {
     Png,
     Svg,
 }
 
-#[allow(dead_code, reason = "Debugging tools may be used sporadically")]
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
 pub enum LayoutEngine {
     Dot,
@@ -47,7 +44,6 @@ pub fn write<B: AsRef<[u8]>>(year: Year, day: Day, filename: &str, b: B) -> anyh
     output_writer.write(filename, b)
 }
 
-#[allow(dead_code, reason = "Debugging tools may be used sporadically")]
 #[derive(Debug, Clone, Copy)]
 pub struct OutputWriter {
     year: Year,

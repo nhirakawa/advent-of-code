@@ -535,12 +535,12 @@ mod parse {
         sequence::separated_pair,
     };
 
-    #[allow(clippy::type_complexity, reason = "Type is local to the file")]
+    #[expect(clippy::type_complexity, reason = "Type is local to the file")]
     pub fn parse(i: &str) -> anyhow::Result<(Vec<(Wire, Value)>, Vec<Expression>)> {
         finish(inputs_and_expressions, i)
     }
 
-    #[allow(clippy::type_complexity, reason = "Type is local to the file")]
+    #[expect(clippy::type_complexity, reason = "Type is local to the file")]
     fn inputs_and_expressions(i: &str) -> IResult<&str, (Vec<(Wire, Value)>, Vec<Expression>)> {
         separated_pair(inputs, tag("\n\n"), expressions).parse(i)
     }

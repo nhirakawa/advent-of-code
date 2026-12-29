@@ -171,7 +171,7 @@ impl Robots {
             * lower_right_quadrant_count
     }
 
-    #[allow(dead_code, reason = "May be useful for debugging")]
+    #[expect(dead_code, reason = "May be useful for debugging")]
     pub fn render(&self) -> String {
         let mut grid =
             vec![vec![constants::empty_square(); self.width as usize]; self.height as usize];

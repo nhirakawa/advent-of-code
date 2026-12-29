@@ -226,7 +226,7 @@ fn parse_starting_positions(s: &str) -> anyhow::Result<(usize, usize)> {
         bail!("Expected two lines, got {}", lines.len());
     }
 
-    #[allow(
+    #[expect(
         clippy::get_first,
         reason = "get(0) is more readable when combined with get(1)"
     )]

@@ -57,7 +57,7 @@ enum KeyAlgorithm {
 struct Hash {
     index: usize,
     /// The hexadecimal representation of the key
-    #[allow(unused, reason = "Used in test code")]
+    #[cfg_attr(not(test), expect(dead_code, reason = "Only read in tests"))]
     key: String,
     /// The first char that is repeated 3 times in a row, if present
     same_char: Option<char>,

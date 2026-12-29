@@ -79,7 +79,7 @@ struct Passport {
 }
 
 impl Passport {
-    #[allow(
+    #[expect(
         clippy::needless_bool,
         clippy::if_same_then_else,
         reason = "This structure is more readable than an equivalent condensed structure"

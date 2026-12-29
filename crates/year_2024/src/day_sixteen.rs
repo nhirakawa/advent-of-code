@@ -341,7 +341,6 @@ struct Map {
     y_range: RangeInclusive<isize>,
 }
 
-#[allow(clippy::type_complexity, reason = "The type is local to the file")]
 fn parse_map(input: &str) -> anyhow::Result<Map> {
     let mut start = None;
     let mut end = None;

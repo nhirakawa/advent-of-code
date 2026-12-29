@@ -173,7 +173,7 @@ fn find_bracket_indexes(s: &str) -> Vec<RangeInclusive<usize>> {
 }
 
 #[cfg(test)]
-#[allow(
+#[expect(
     clippy::single_range_in_vec_init,
     reason = "Bracket ranges are expected to be singleton"
 )]

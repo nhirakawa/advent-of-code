@@ -57,7 +57,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     bail!("Not implemented")
 }
 
-#[allow(clippy::type_complexity, reason = "Type is local to file")]
+#[expect(clippy::type_complexity, reason = "Type is local to file")]
 fn all_item_combinations() -> Vec<(Weapon, Option<Armor>, (Option<Ring>, Option<Ring>))> {
     let weapons = Weapon::values();
     let armors = Armor::values();
