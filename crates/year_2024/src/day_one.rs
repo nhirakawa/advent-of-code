@@ -4,8 +4,8 @@ use itertools::Itertools;
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let (mut left, mut right) = parse_numbers(input)?;
 
-    left.sort();
-    right.sort();
+    left.sort_unstable();
+    right.sort_unstable();
 
     let answer = left
         .iter()
