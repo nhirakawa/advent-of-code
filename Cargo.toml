@@ -46,6 +46,7 @@ default_trait_access = "warn"
 doc_markdown = "warn"
 if_not_else = "warn"
 inline_always = "warn"
+items_after_statements = "warn"
 manual_assert_eq = "warn"
 redundant_clone = "warn"
 
