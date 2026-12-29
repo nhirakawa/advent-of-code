@@ -1,11 +1,11 @@
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::digit1,
     combinator::{map, map_res, value},
     multi::{count, separated_list1},
     sequence::{delimited, preceded},
-    IResult, Parser,
 };
 use std::collections::{HashMap, HashSet};
 
@@ -18,7 +18,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     for instruction in instructions {
         match instruction {
             Instruction::SetMask(bitmask) => {
-                current_bitmask = bitmask.clone();
+                current_bitmask.clone_from(&bitmask);
             }
             Instruction::SetMemory(memory_value) => {
                 memory.insert(
@@ -60,7 +60,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     for instruction in instructions {
         match instruction {
-            Instruction::SetMask(mask) => current_mask = mask.clone(),
+            Instruction::SetMask(mask) => current_mask.clone_from(&mask),
             Instruction::SetMemory(memory_value) => {
                 let addresses = apply_mask_to_address(&current_mask, memory_value.address);
 

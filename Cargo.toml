@@ -41,6 +41,7 @@ version = "0.1.0"
 [workspace.lints.clippy]
 allow_attributes = "warn"
 allow_attributes_without_reason = "warn"
+assigning_clones = "warn"
 dbg_macro = "warn"
 default_trait_access = "warn"
 doc_markdown = "warn"

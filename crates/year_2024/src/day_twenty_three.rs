@@ -79,7 +79,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         }
 
         if current_clique.len() > largest_clique.len() {
-            largest_clique = current_clique.clone();
+            largest_clique.clone_from(&current_clique);
         }
     }
 
