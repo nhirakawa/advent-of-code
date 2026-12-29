@@ -36,25 +36,23 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let mut image_tile = Tile::new(0, image_tile);
 
-    let monster: HashMap<(usize, usize), ()> = vec![
-        ((0, 18), ()),
-        ((1, 0), ()),
-        ((1, 5), ()),
-        ((1, 6), ()),
-        ((1, 11), ()),
-        ((1, 12), ()),
-        ((1, 17), ()),
-        ((1, 18), ()),
-        ((1, 19), ()),
-        ((2, 1), ()),
-        ((2, 4), ()),
-        ((2, 7), ()),
-        ((2, 10), ()),
-        ((2, 13), ()),
-        ((2, 16), ()),
-    ]
-    .into_iter()
-    .collect();
+    let monster = [
+        (0, 18),
+        (1, 0),
+        (1, 5),
+        (1, 6),
+        (1, 11),
+        (1, 12),
+        (1, 17),
+        (1, 18),
+        (1, 19),
+        (2, 1),
+        (2, 4),
+        (2, 7),
+        (2, 10),
+        (2, 13),
+        (2, 16),
+    ];
 
     let monster_height = 3;
     let monster_width = 20;
@@ -74,7 +72,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         for delta_x in 0..image_tile.length - monster_height {
             for delta_y in 0..image_tile.length - monster_width {
                 let adjusted_monster: HashSet<(usize, usize)> = monster
-                    .keys()
+                    .iter()
                     .map(|(x, y)| (*x + delta_x, *y + delta_y))
                     .collect();
 
