@@ -34,7 +34,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut sorted_ingredients: Vec<(String, String)> =
         ingredient_to_identified_allergen.into_iter().collect();
 
-    sorted_ingredients.sort_by_key(|(_, allergen)| allergen.to_string());
+    sorted_ingredients.sort_by(|(_, a), (_, b)| a.cmp(b));
 
     let sorted_ingredients: Vec<String> = sorted_ingredients
         .into_iter()

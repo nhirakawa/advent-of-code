@@ -23,7 +23,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let instructions = parse_instructions(input)?;
 
-    let mut copy = instructions.to_owned();
+    let mut copy = instructions.clone();
 
     for (index, instruction) in instructions.iter().enumerate() {
         match instruction {

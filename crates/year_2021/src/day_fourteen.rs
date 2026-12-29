@@ -70,16 +70,8 @@ impl CompactPolymer {
         for (input, count) in &self.polymer {
             let output = &rules.rules[input];
 
-            let output_1 = [
-                input.chars().next().unwrap().to_string(),
-                output.to_string(),
-            ]
-            .join("");
-            let output_2 = [
-                output.to_string(),
-                input.chars().nth(1).unwrap().to_string(),
-            ]
-            .join("");
+            let output_1 = format!("{}{output}", input.chars().next().unwrap());
+            let output_2 = format!("{output}{}", input.chars().nth(1).unwrap());
 
             *polymer.entry(output_1).or_default() += *count;
             *polymer.entry(output_2).or_default() += *count;
