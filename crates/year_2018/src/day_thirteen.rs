@@ -739,8 +739,8 @@ mod tests {
 
     #[test]
     fn test_track_parsing_with_curves() {
-        let input = r#"/\
-\/"#;
+        let input = r"/\
+\/";
         let track = Track::from_str(input).unwrap();
 
         assert_eq!(track.segments.len(), 4);

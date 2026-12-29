@@ -48,6 +48,7 @@ if_not_else = "warn"
 inline_always = "warn"
 items_after_statements = "warn"
 manual_assert_eq = "warn"
+needless_raw_string_hashes = "warn"
 redundant_clone = "warn"
 
 [workspace.dependencies]
