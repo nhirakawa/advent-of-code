@@ -136,7 +136,7 @@ impl KeepAwayGame {
             debug!("== After round {} ==", self.round);
             for id in &self.monkey_ids {
                 let inspected_items = self.inspected_items_by_monkey[id];
-                debug!("Monkey {id} inspected {inspected_items} items",)
+                debug!("Monkey {id} inspected {inspected_items} items")
             }
 
             debug!("\n");

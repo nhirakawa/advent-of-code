@@ -270,7 +270,7 @@ fn read_input(year: &Year, day: &Day) -> anyhow::Result<String> {
 }
 
 fn read_expected_output(year: &Year, day: &Day, part: &Part) -> anyhow::Result<String> {
-    let path = format!("output/year-{year}/day-{day}/part-{part}.txt",);
+    let path = format!("output/year-{year}/day-{day}/part-{part}.txt");
     std::fs::read_to_string(&path)
         .with_context(|| format!("Could not read expected output from {path}"))
 }

@@ -104,7 +104,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         "{number_of_cycles} cycles of {length_of_cycle} rocks plus {warmup} warmup is {warmup_plus_many_cycles} rocks fallen"
     );
     let rocks_remaining = 1_000_000_000_000 - warmup_plus_many_cycles;
-    debug!("{rocks_remaining} rocks remaining for 1_000_000_000",);
+    debug!("{rocks_remaining} rocks remaining for 1_000_000_000");
 
     let warmup_height = heights_after_rocks_fallen[&warmup];
     let cycles_height = number_of_cycles * cycle_delta;
