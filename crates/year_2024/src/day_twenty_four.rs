@@ -273,6 +273,8 @@ fn evaluate(
 }
 
 mod output {
+    use std::fmt::Write;
+
     use common::base::{Day, Year};
     use common::debug::{self, DotConfig, LayoutEngine, OutputFormat};
 
@@ -297,26 +299,17 @@ mod output {
                 Gate::Xor => "diamond",
             };
 
-            dot.push_str(&format!(
-                "{} [label=\"{}\" shape=\"{}\"];\n",
-                gate_name,
-                expression.gate(),
-                gate_shape
-            ));
+            writeln!(
+                dot,
+                "{gate_name} [label=\"{}\" shape=\"{gate_shape}\"];",
+                expression.gate()
+            )?;
 
-            dot.push_str(&format!(
-                "\t{} -> {};\n",
-                expression.left_operand(),
-                gate_name,
-            ));
+            writeln!(dot, "\t{} -> {gate_name};", expression.left_operand())?;
 
-            dot.push_str(&format!(
-                "\t{} -> {};\n",
-                expression.right_operand(),
-                gate_name
-            ));
+            writeln!(dot, "\t{} -> {gate_name};", expression.right_operand())?;
 
-            dot.push_str(&format!("\t{} -> {};\n", gate_name, expression.result()));
+            writeln!(dot, "\t{gate_name} -> {};", expression.result())?;
         }
 
         dot.push_str("}\n");
