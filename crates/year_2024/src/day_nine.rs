@@ -28,7 +28,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .iter()
         .filter_map(|block| match block {
             Block::File { id } => Some(*id),
-            _ => None,
+            Block::Free => None,
         })
         .unique()
         .collect_vec();
@@ -113,8 +113,11 @@ fn is_compact(blocks: &Blocks) -> bool {
     blocks.iter().tuple_windows().all(|(first, second, third)| {
         matches!(
             (first, second, third),
-            (Block::File { .. }, Block::File { .. }, Block::File { .. } | Block::Free)
-                | (Block::File { .. } | Block::Free, Block::Free, Block::Free)
+            (
+                Block::File { .. },
+                Block::File { .. },
+                Block::File { .. } | Block::Free
+            ) | (Block::File { .. } | Block::Free, Block::Free, Block::Free)
         )
     })
 }

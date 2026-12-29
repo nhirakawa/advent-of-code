@@ -1,12 +1,12 @@
 use anyhow::bail;
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::not_line_ending,
     combinator::{map, map_res},
     multi::separated_list1,
     sequence::preceded,
-    IResult, Parser,
 };
 use std::collections::HashSet;
 
@@ -35,7 +35,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 let updated = Op::Jmp { value: *value };
                 copy[index] = updated;
             }
-            _ => {}
+            Op::Acc { .. } => {}
         }
 
         let (result, counter) = execute(&copy);

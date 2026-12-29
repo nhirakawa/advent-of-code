@@ -18,7 +18,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
                     *counter.entry(point).or_insert(0) += 1;
                 }
             }
-            _ => {}
+            Slope::Diagonal { .. } => {}
         };
     }
 
