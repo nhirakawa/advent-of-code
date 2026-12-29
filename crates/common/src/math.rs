@@ -37,7 +37,10 @@ where
     trace!("len {}, midpoint {}", sorted.len(), midpoint);
 
     if sorted.len().is_multiple_of(2) {
-        (sorted[midpoint].clone().into() + sorted[midpoint - 1].clone().into()) / 2.0
+        f64::midpoint(
+            sorted[midpoint].clone().into(),
+            sorted[midpoint - 1].clone().into(),
+        )
     } else {
         sorted[midpoint].clone().into()
     }

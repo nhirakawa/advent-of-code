@@ -64,7 +64,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         debug!("{lower} - {lower_value} ... {upper} - {upper_value}");
 
-        let midpoint = (lower + upper) / 2;
+        let midpoint = lower.midpoint(upper);
 
         if lower_value.abs_diff(value_to_match) > upper_value.abs_diff(value_to_match) {
             lower = midpoint - 1;
