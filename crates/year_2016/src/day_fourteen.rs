@@ -91,6 +91,10 @@ impl Hash {
                 repeated_chars.insert(a);
             }
 
+            #[expect(
+                clippy::nonminimal_bool,
+                reason = "Spelling out each triple reads better than the minimized form"
+            )]
             if same_char.is_none()
                 && ((a == b && b == c) || (b == c && c == d) || (c == d && d == e))
             {
