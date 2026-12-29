@@ -168,7 +168,7 @@ fn main() -> anyhow::Result<()> {
                 day: _day,
             } = day_result;
 
-            display_results(&year, &day, &parts);
+            display_results(&year, &day, parts);
         }
     }
 
@@ -378,7 +378,7 @@ fn is_last_day(year: &Year, day: &Day) -> bool {
 fn display_results(
     year: &Year,
     day: &Day,
-    parts: &anyhow::Result<(Option<PartAnswer>, Option<PartAnswer>)>,
+    parts: anyhow::Result<(Option<PartAnswer>, Option<PartAnswer>)>,
 ) {
     match parts {
         Ok((part_one, part_two)) => {
@@ -403,7 +403,7 @@ fn display_results(
     }
 }
 
-fn handle_part_display(year: &Year, day: &Day, part: &Option<PartAnswer>) {
+fn handle_part_display(year: &Year, day: &Day, part: Option<PartAnswer>) {
     match part {
         Some(PartAnswer {
             part,

@@ -51,6 +51,7 @@ manual_assert_eq = "warn"
 needless_raw_string_hashes = "warn"
 nonminimal_bool = "warn"
 redundant_clone = "warn"
+ref_option = "warn"
 
 [workspace.dependencies]
 common = { path = "crates/common" }
