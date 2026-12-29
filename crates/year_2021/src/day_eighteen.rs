@@ -208,8 +208,8 @@ fn split(number: &Number) -> Number {
                 applied = true;
                 result.push(Symbol::OpenBracket);
 
-                let first = (number as f32 / 2.0).floor() as u8;
-                let second = (number as f32 / 2.0).ceil() as u8;
+                let first = (f32::from(number) / 2.0).floor() as u8;
+                let second = (f32::from(number) / 2.0).ceil() as u8;
 
                 result.push(Symbol::Number(first));
                 result.push(Symbol::Comma);
@@ -237,7 +237,7 @@ fn magnitude(number: &Number) -> u64 {
             Symbol::OpenBracket => symbol_multiplier *= 3,
             Symbol::CloseBracket => symbol_multiplier /= 2,
             Symbol::Comma => symbol_multiplier = (symbol_multiplier * 2) / 3,
-            Symbol::Number(number) => magnitude += *number as u64 * symbol_multiplier as u64,
+            Symbol::Number(number) => magnitude += u64::from(*number) * symbol_multiplier as u64,
         }
     }
 

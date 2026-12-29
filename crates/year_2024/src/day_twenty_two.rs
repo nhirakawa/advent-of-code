@@ -128,7 +128,7 @@ impl From<Digit> for i8 {
 
 impl From<Digit> for i32 {
     fn from(digit: Digit) -> i32 {
-        i8::from(digit) as i32
+        i32::from(i8::from(digit))
     }
 }
 

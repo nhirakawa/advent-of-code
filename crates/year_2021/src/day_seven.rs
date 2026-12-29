@@ -32,7 +32,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut total_cost = 0.0;
     for position in &positions {
         let number_of_moves = mean_position.max(*position) - mean_position.min(*position);
-        let cost = (number_of_moves * (number_of_moves + 1)) as f64 / 2.0;
+        let cost = f64::from(number_of_moves * (number_of_moves + 1)) / 2.0;
         total_cost += cost;
     }
 

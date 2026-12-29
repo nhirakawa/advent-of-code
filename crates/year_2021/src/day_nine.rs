@@ -24,7 +24,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         .iter()
         .map(|coordinate| height_map.get(coordinate))
         .flat_map(Option::into_iter)
-        .map(|height| (height + 1) as u32)
+        .map(|height| u32::from(height + 1))
         .sum::<u32>())
 }
 

@@ -26,7 +26,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut output = input[offset..]
         .iter()
         .copied()
-        .map(|d| d as i128)
+        .map(i128::from)
         .collect_vec();
     info!(
         "offset {}, input size {}, output size {}",
@@ -77,7 +77,7 @@ fn fft(ints: &[i8], pattern: Vec<i8>) -> i8 {
     (ints
         .iter()
         .zip(pattern.into_iter().cycle())
-        .map(|(first, second)| (first * second) as i128)
+        .map(|(first, second)| i128::from(first * second))
         .sum::<i128>()
         % 10)
         .abs() as i8

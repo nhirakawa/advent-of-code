@@ -50,7 +50,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
                 if let Some(next_step) = queue.pop() {
                     worker.current_step = next_step;
-                    worker.finished_at = now + next_step as u8 as u16 + 60 - 65 + 1;
+                    worker.finished_at = now + u16::from(next_step as u8) + 60 - 65 + 1;
                     debug!(
                         "Worker {} will complete {} at {}",
                         worker.id, worker.current_step, worker.finished_at

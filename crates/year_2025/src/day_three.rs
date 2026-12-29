@@ -79,7 +79,7 @@ fn unify(digits: &[u8]) -> u64 {
     let mut sum = 0;
 
     for (index, digit) in digits.iter().enumerate() {
-        sum += *digit as u64 * 10u64.pow(digits.len() as u32 - index as u32 - 1)
+        sum += u64::from(*digit) * 10u64.pow(digits.len() as u32 - index as u32 - 1)
     }
 
     sum

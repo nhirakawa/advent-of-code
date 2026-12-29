@@ -57,7 +57,7 @@ where
         count += 1;
     }
 
-    sum.into() / count as f64
+    sum.into() / f64::from(count)
 }
 
 pub fn triangular_number<U>(nth: U) -> u64

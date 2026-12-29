@@ -44,8 +44,8 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                     ' '
                 } else {
                     let c = c as u8 - b'a';
-                    let c = (c as u32 + room.sector_id) % 26;
-                    (c + b'a' as u32) as u8 as char
+                    let c = (u32::from(c) + room.sector_id) % 26;
+                    (c + u32::from(b'a')) as u8 as char
                 }
             })
             .collect::<String>();
