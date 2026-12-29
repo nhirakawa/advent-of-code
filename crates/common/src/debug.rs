@@ -93,9 +93,12 @@ impl OutputWriter {
             .arg(&file_path)
             .output()
         {
-            bail!("Could not run {program_name} for path {dot_path:?} - {process_output}",);
+            bail!(
+                "Could not run {program_name} for path {} - {process_output}",
+                dot_path.display()
+            );
         } else {
-            info!("Graph written to {file_path:?}");
+            info!("Graph written to {}", file_path.display());
         }
 
         Ok(())

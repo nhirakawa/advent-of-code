@@ -56,6 +56,7 @@ redundant_clone = "warn"
 ref_option = "warn"
 stable_sort_primitive = "warn"
 str_split_at_newline = "warn"
+unnecessary_debug_formatting = "warn"
 unnested_or_patterns = "warn"
 zero_sized_map_values = "warn"
 
