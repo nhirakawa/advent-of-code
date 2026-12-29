@@ -52,6 +52,7 @@ fn execute_spring_script(
     Ok(out_of_ascii_range[0])
 }
 
+#[derive(Clone, Copy)]
 enum SensorMode {
     Normal,
     Extended,

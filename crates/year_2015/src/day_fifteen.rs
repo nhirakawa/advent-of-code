@@ -46,7 +46,7 @@ fn mix_ingredients(ingredients: &[Ingredient], calorire_constraint: &CalorieCons
         trace!("Evaluating {:?}", state);
 
         if state.remaining_teaspoons == 0 {
-            let score = calculate_score(state.counts.clone(), ingredients, calorire_constraint);
+            let score = calculate_score(&state.counts, ingredients, calorire_constraint);
             max_score = i32::max(max_score, score);
             continue;
         }
@@ -76,7 +76,7 @@ struct DfsState {
 }
 
 fn calculate_score(
-    counts: Vec<usize>,
+    counts: &[usize],
     ingredients: &[Ingredient],
     calorire_constraint: &CalorieConstraint,
 ) -> i32 {

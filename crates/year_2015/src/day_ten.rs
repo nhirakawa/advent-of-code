@@ -4,7 +4,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let mut result = input.to_string();
 
     for _ in 0..40 {
-        result = say(result)?;
+        result = say(&result)?;
     }
 
     Ok(result.len())
@@ -14,13 +14,13 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut result = input.to_string();
 
     for _ in 0..50 {
-        result = say(result)?;
+        result = say(&result)?;
     }
 
     Ok(result.len())
 }
 
-fn say(s: String) -> anyhow::Result<String> {
+fn say(s: &str) -> anyhow::Result<String> {
     if s.is_empty() {
         bail!("Empty string")
     }
@@ -54,10 +54,10 @@ mod tests {
 
     #[test]
     fn test_say() {
-        assert_eq!(say("1".to_string()).unwrap(), "11");
-        assert_eq!(say("11".to_string()).unwrap(), "21");
-        assert_eq!(say("21".to_string()).unwrap(), "1211");
-        assert_eq!(say("1211".to_string()).unwrap(), "111221");
-        assert_eq!(say("111221".to_string()).unwrap(), "312211");
+        assert_eq!(say("1").unwrap(), "11");
+        assert_eq!(say("11").unwrap(), "21");
+        assert_eq!(say("21").unwrap(), "1211");
+        assert_eq!(say("1211").unwrap(), "111221");
+        assert_eq!(say("111221").unwrap(), "312211");
     }
 }

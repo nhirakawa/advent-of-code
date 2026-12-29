@@ -88,7 +88,7 @@ fn parse(input: &str) -> anyhow::Result<Trees> {
     let mut max_y = 0;
 
     for line in input.split('\n') {
-        let (width, tree_coordinates_in_line) = parse_string(line.into(), max_y);
+        let (width, tree_coordinates_in_line) = parse_string(line, max_y);
 
         set.extend(tree_coordinates_in_line);
 
@@ -99,7 +99,7 @@ fn parse(input: &str) -> anyhow::Result<Trees> {
     Ok(Trees::new(set, (max_x, max_y)))
 }
 
-fn parse_string(s: String, y: u32) -> (u32, HashSet<(u32, u32)>) {
+fn parse_string(s: &str, y: u32) -> (u32, HashSet<(u32, u32)>) {
     let mut set = HashSet::new();
     let mut x = 0;
     for c in s.chars() {
@@ -119,7 +119,7 @@ mod tests {
 
     #[test]
     fn test_parse_string() {
-        let (_, actual) = parse_string("..##.......".into(), 0);
+        let (_, actual) = parse_string("..##.......", 0);
         let mut expected = HashSet::new();
         expected.insert((2, 0));
         expected.insert((3, 0));

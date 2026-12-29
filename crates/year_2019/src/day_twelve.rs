@@ -20,7 +20,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let moons = parse_moons(input);
-    Ok(simulate_until_repeated_state(moons))
+    Ok(simulate_until_repeated_state(&moons))
 }
 
 fn simulate_gravity_iterated(moons: Vec<Moon>, iterations: usize) -> Vec<Moon> {
@@ -62,9 +62,9 @@ fn simulate_gravity(moons: &[Moon]) -> Vec<Moon> {
     new_moons
 }
 
-fn simulate_until_repeated_state(moons: Vec<Moon>) -> i128 {
+fn simulate_until_repeated_state(moons: &[Moon]) -> i128 {
     let mut iterations_x = 1;
-    let mut current_state = simulate_gravity(&moons);
+    let mut current_state = simulate_gravity(moons);
 
     loop {
         let all_zero = current_state.iter().all(|m| m.velocity.x == 0);
@@ -78,7 +78,7 @@ fn simulate_until_repeated_state(moons: Vec<Moon>) -> i128 {
     }
 
     let mut iterations_y = 1;
-    let mut current_state = simulate_gravity(&moons);
+    let mut current_state = simulate_gravity(moons);
 
     loop {
         let all_zero = current_state.iter().all(|m| m.velocity.y == 0);
@@ -92,7 +92,7 @@ fn simulate_until_repeated_state(moons: Vec<Moon>) -> i128 {
     }
 
     let mut iterations_z = 1;
-    let mut current_state = simulate_gravity(&moons);
+    let mut current_state = simulate_gravity(moons);
 
     loop {
         let all_zero = current_state.iter().all(|m| m.velocity.z == 0);
@@ -402,7 +402,7 @@ mod tests {
             Moon::new(3, 5, -1),
         ];
 
-        let count = simulate_until_repeated_state(moons);
+        let count = simulate_until_repeated_state(&moons);
 
         assert_eq!(count, 2772);
 
@@ -413,7 +413,7 @@ mod tests {
             Moon::new(9, -8, -3),
         ];
 
-        let count = simulate_until_repeated_state(moons);
+        let count = simulate_until_repeated_state(&moons);
         assert_eq!(count, 4686774924);
     }
 }

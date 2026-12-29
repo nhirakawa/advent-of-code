@@ -4,7 +4,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let (mut lights, max_x, max_y) = parse(input)?;
 
     for _ in 0..100 {
-        lights = flip_lights(lights, max_x, max_y, CornerStrategy::NotSpecial);
+        lights = flip_lights(&lights, max_x, max_y, CornerStrategy::NotSpecial);
     }
 
     Ok(lights.len())
@@ -14,7 +14,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let (mut lights, max_x, max_y) = parse(input)?;
 
     for _ in 0..100 {
-        lights = flip_lights(lights, max_x, max_y, CornerStrategy::AlwaysOn);
+        lights = flip_lights(&lights, max_x, max_y, CornerStrategy::AlwaysOn);
     }
 
     Ok(lights.len())
@@ -27,7 +27,7 @@ enum CornerStrategy {
 }
 
 fn flip_lights(
-    lights: HashSet<Coordinate>,
+    lights: &HashSet<Coordinate>,
     max_x: isize,
     max_y: isize,
     corner_strategy: CornerStrategy,

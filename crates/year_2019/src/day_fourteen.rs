@@ -350,8 +350,8 @@ struct Chemical {
 }
 
 impl Chemical {
-    fn new<S: ToString>(quantity: usize, name: S) -> Chemical {
-        let name = name.to_string();
+    fn new(quantity: usize, name: impl Into<String>) -> Chemical {
+        let name = name.into();
 
         Chemical { quantity, name }
     }
@@ -374,7 +374,7 @@ impl Mul<usize> for &Chemical {
     }
 }
 
-impl<S: ToString> From<(usize, S)> for Chemical {
+impl<S: Into<String>> From<(usize, S)> for Chemical {
     fn from(tuple: (usize, S)) -> Chemical {
         let (quantity, name) = tuple;
         Chemical::new(quantity, name)

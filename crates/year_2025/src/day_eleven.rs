@@ -39,9 +39,9 @@ impl Graph {
             .push(b.to_string());
     }
 
-    fn count_paths<S: ToString>(&self, source: S, target: &str) -> usize {
+    fn count_paths(&self, source: &str, target: &str) -> usize {
         let mut cache = HashMap::new();
-        self.count_paths_memoized(&source.to_string(), target, &mut cache)
+        self.count_paths_memoized(source, target, &mut cache)
     }
 
     fn count_paths_memoized(

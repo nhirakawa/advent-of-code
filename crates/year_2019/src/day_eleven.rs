@@ -134,6 +134,7 @@ impl From<Color> for computer::Data {
     }
 }
 
+#[derive(Clone, Copy)]
 enum Turn {
     Left,
     Right,

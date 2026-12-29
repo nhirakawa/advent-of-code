@@ -21,7 +21,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         y_range: _y_range,
     } = parse_map(input)?;
 
-    let scores = dijkstra(start, vec![Direction::East], end, tiles)?;
+    let scores = dijkstra(start, &[Direction::East], end, &tiles)?;
 
     scores
         .iter()
@@ -40,7 +40,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         y_range,
     } = parse_map(input)?;
 
-    let forward_scores = dijkstra(start, vec![Direction::East], end, tiles.clone())?;
+    let forward_scores = dijkstra(start, &[Direction::East], end, &tiles)?;
 
     let end_score = forward_scores
         .iter()
@@ -49,7 +49,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .min()
         .ok_or(anyhow!("No path found"))?;
 
-    let backward_scores = dijkstra(end.into(), Direction::values(), start.into(), tiles.clone())?;
+    let backward_scores = dijkstra(end.into(), &Direction::values(), start.into(), &tiles)?;
 
     let mut tiles_on_fastest_paths = HashSet::new();
 
@@ -104,22 +104,22 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
 fn dijkstra(
     start: Start,
-    start_directions: Vec<Direction>,
+    start_directions: &[Direction],
     end: End,
-    tiles: HashSet<Coordinate>,
+    tiles: &HashSet<Coordinate>,
 ) -> anyhow::Result<HashMap<(Coordinate, Direction), usize>> {
     let mut priority_queue = BinaryHeap::new();
 
     let mut scores = HashMap::new();
 
-    for tile in &tiles {
+    for tile in tiles {
         scores.insert((*tile, Direction::North), usize::MAX);
         scores.insert((*tile, Direction::East), usize::MAX);
         scores.insert((*tile, Direction::South), usize::MAX);
         scores.insert((*tile, Direction::West), usize::MAX);
     }
 
-    for direction in &start_directions {
+    for direction in start_directions {
         scores.insert((start.into(), *direction), 0);
     }
 
@@ -134,7 +134,7 @@ fn dijkstra(
     scores.insert((end.into(), Direction::South), usize::MAX);
     scores.insert((end.into(), Direction::West), usize::MAX);
 
-    for direction in &start_directions {
+    for direction in start_directions {
         priority_queue.push(SearchTile::new(0, start.into(), *direction));
     }
 

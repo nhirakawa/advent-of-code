@@ -13,7 +13,7 @@ use std::collections::HashMap;
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let (stacks, ids, instructions) = parse(input);
 
-    let mut crane = Crane::new(stacks, ids);
+    let mut crane = Crane::new(&stacks, ids);
 
     for instruction in instructions {
         crane.apply_in_series(&instruction);
@@ -25,7 +25,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let (stacks, ids, instructions) = parse(input);
 
-    let mut crane = Crane::new(stacks, ids);
+    let mut crane = Crane::new(&stacks, ids);
 
     for instruction in instructions {
         crane.apply_in_parallel(&instruction);
@@ -40,7 +40,7 @@ struct Crane {
 }
 
 impl Crane {
-    fn new(stacks: Vec<Vec<CrateId>>, ids: Vec<usize>) -> Crane {
+    fn new(stacks: &[Vec<CrateId>], ids: Vec<usize>) -> Crane {
         let mut crates = HashMap::new();
 
         for id in &ids {
@@ -215,7 +215,7 @@ mod tests {
             CrateId::Value('P'),
         ];
 
-        let mut crane = Crane::new(vec![first_row, second_row, third_row], vec![1, 2, 3]);
+        let mut crane = Crane::new(&[first_row, second_row, third_row], vec![1, 2, 3]);
 
         assert_eq!(crane.crates[&1], vec!['Z', 'N']);
         assert_eq!(crane.crates[&2], vec!['M', 'C', 'D']);

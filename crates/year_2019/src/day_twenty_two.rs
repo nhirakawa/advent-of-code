@@ -22,6 +22,7 @@ fn compose_shuffle_fns(s: &str, deck_size: i128) -> anyhow::Result<ShuffleFn> {
     iter.try_fold(first, |accumulator, element| accumulator.compose(element))
 }
 
+#[derive(Clone, Copy)]
 struct ShuffleFn {
     a: i128,
     b: i128,

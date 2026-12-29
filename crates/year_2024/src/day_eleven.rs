@@ -58,7 +58,7 @@ impl Stones {
 struct Stone(String);
 
 impl Stone {
-    pub fn new<S: ToString>(s: S) -> Stone {
+    pub fn new<S: ToString + ?Sized>(s: &S) -> Stone {
         Stone(s.to_string())
     }
 
@@ -69,10 +69,10 @@ impl Stone {
             let (left, right) = self.0.split_at(self.0.len() / 2);
             let left = left.parse::<EngravedInteger>().unwrap();
             let right = right.parse::<EngravedInteger>().unwrap();
-            vec![Stone::new(left), Stone::new(right)]
+            vec![Stone::new(&left), Stone::new(&right)]
         } else {
             let value = self.0.parse::<EngravedInteger>().unwrap();
-            vec![Stone::new(value * 2024)]
+            vec![Stone::new(&(value * 2024))]
         }
     }
 }

@@ -180,9 +180,9 @@ impl ValveSystem {
         let mut flow_rates_by_label = HashMap::new();
 
         // initialize
-        for valve in &valves {
-            graph.insert(valve.label.clone(), valve.connecting_tunnels.clone());
-            flow_rates_by_label.insert(valve.label.clone(), valve.flow_rate);
+        for valve in valves {
+            graph.insert(valve.label.clone(), valve.connecting_tunnels);
+            flow_rates_by_label.insert(valve.label, valve.flow_rate);
         }
 
         ValveSystem {

@@ -21,7 +21,7 @@ pub fn part_two(i: &str) -> anyhow::Result<impl ToString> {
     let mut max_output = 0;
 
     for permutation in initial_sequence.into_iter().permutations(5) {
-        let output = run_sequence_part_two(i, permutation);
+        let output = run_sequence_part_two(i, &permutation);
 
         max_output = max_output.max(output);
     }
@@ -47,7 +47,7 @@ fn run_sequence_part_one(i: &str, sequence: Vec<computer::Data>) -> computer::Da
     last_output.unwrap()
 }
 
-fn run_sequence_part_two(program: &str, sequence: Vec<computer::Data>) -> computer::Data {
+fn run_sequence_part_two(program: &str, sequence: &[computer::Data]) -> computer::Data {
     let mut computers = Vec::with_capacity(sequence.len());
 
     for (i, data) in sequence.iter().enumerate() {
@@ -137,7 +137,7 @@ mod tests {
             "3,26,1001,26,-4,26,3,27,1002,27,2,27,1,27,26,27,4,27,1001,28,-1,28,1005,28,6,99,0,0,5";
 
         assert_eq!(
-            run_sequence_part_two(program, vec![9, 8, 7, 6, 5]),
+            run_sequence_part_two(program, &[9, 8, 7, 6, 5]),
             139629729
         );
     }

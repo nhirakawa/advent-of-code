@@ -9,6 +9,7 @@ use log::info;
 
 use super::base::{Day, Year};
 
+#[derive(Clone, Copy)]
 pub struct DotConfig {
     pub output_format: OutputFormat,
     pub layout_engine: LayoutEngine,

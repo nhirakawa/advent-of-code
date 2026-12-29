@@ -12,7 +12,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     Ok(find_ids(integers, Order::Ascending))
 }
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy)]
 enum Order {
     Ascending,
     Descending,
