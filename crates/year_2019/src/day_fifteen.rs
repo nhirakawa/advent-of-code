@@ -19,7 +19,7 @@ pub fn part_two(program: &str) -> anyhow::Result<impl ToString> {
 
     let search_costs = breadth_first_search(&area_map, oxygen_coordinates);
 
-    let number_of_minutes_to_fill = search_costs.values().max().cloned().unwrap();
+    let number_of_minutes_to_fill = search_costs.values().max().copied().unwrap();
 
     Ok(number_of_minutes_to_fill)
 }

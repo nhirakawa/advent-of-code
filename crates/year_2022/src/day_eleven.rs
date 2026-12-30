@@ -24,7 +24,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         game.play_round();
     }
 
-    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().cloned().collect();
+    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().copied().collect();
 
     values.sort_unstable();
 
@@ -45,7 +45,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         game.play_round();
     }
 
-    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().cloned().collect();
+    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().copied().collect();
 
     values.sort_unstable();
 

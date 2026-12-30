@@ -116,8 +116,8 @@ fn evaluate_and_return_values_at_root(input: &str, humn_value: u128) -> (u128, u
     equations.results.insert("humn".to_string(), humn_value);
     equations.evaluate();
 
-    let lhs_value = equations.results.get(lhs_equation).cloned().unwrap_or(0);
-    let rhs_value = equations.results.get(rhs_equation).cloned().unwrap_or(0);
+    let lhs_value = equations.results.get(lhs_equation).copied().unwrap_or(0);
+    let rhs_value = equations.results.get(rhs_equation).copied().unwrap_or(0);
 
     (lhs_value, rhs_value)
 }

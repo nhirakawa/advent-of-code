@@ -21,7 +21,7 @@ pub fn part_two(program: &str) -> anyhow::Result<impl ToString> {
             let color = solution
                 .grid
                 .get(&coordinate)
-                .cloned()
+                .copied()
                 .unwrap_or(Color::Black);
 
             let symbol = match color {
@@ -95,7 +95,7 @@ impl RobotPainter {
     fn get_current_color(&self) -> Option<Color> {
         let coordinates = self.current_coordinates();
 
-        self.grid.get(&coordinates).cloned()
+        self.grid.get(&coordinates).copied()
     }
 
     fn set_current_color(&mut self, color: Color) {

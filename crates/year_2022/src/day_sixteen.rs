@@ -71,7 +71,7 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
             current_state.current_label.clone(),
         );
 
-        let seen_state_score = seen_states.get(&seen_state).cloned().unwrap_or(-1_isize);
+        let seen_state_score = seen_states.get(&seen_state).copied().unwrap_or(-1_isize);
 
         if seen_state_score >= current_state.current_score {
             continue;

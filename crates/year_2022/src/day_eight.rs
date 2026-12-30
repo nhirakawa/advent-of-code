@@ -93,7 +93,7 @@ impl Grid {
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_to_left {max_to_left}, current_value {current_value}");
@@ -107,7 +107,7 @@ impl Grid {
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_to_right {max_to_right}, current_value {current_value}");
@@ -120,7 +120,7 @@ impl Grid {
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_above {max_above}, current_value {current_value}");
@@ -134,7 +134,7 @@ impl Grid {
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_below {max_below}, current_value {current_value}");

@@ -115,7 +115,7 @@ fn life_support_rating_base(
     let mut numbers_to_keep = Vec::new();
 
     for number in &binary_numbers.numbers {
-        if number.get(index).cloned().unwrap() == bit_to_keep {
+        if number.get(index).copied().unwrap() == bit_to_keep {
             numbers_to_keep.push(number.clone());
         }
     }

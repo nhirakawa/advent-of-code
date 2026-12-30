@@ -82,7 +82,7 @@ impl Screen {
                     .pixels
                     .iter()
                     .filter(|(_, y)| y == row)
-                    .cloned()
+                    .copied()
                     .collect::<HashSet<_>>();
 
                 let new_pixels = pixels_in_row
@@ -90,15 +90,15 @@ impl Screen {
                     .map(|(x, y)| ((*x + amount) % self.width, *y))
                     .collect::<HashSet<_>>();
 
-                self.pixels = self.pixels.difference(&pixels_in_row).cloned().collect();
-                self.pixels = self.pixels.union(&new_pixels).cloned().collect();
+                self.pixels = self.pixels.difference(&pixels_in_row).copied().collect();
+                self.pixels = self.pixels.union(&new_pixels).copied().collect();
             }
             Instruction::RotateColumn { column, amount } => {
                 let pixels_in_column = self
                     .pixels
                     .iter()
                     .filter(|(x, _)| x == column)
-                    .cloned()
+                    .copied()
                     .collect::<HashSet<_>>();
 
                 let new_pixels = pixels_in_column
@@ -106,8 +106,8 @@ impl Screen {
                     .map(|(x, y)| (*x, (*y + amount) % self.height))
                     .collect::<HashSet<_>>();
 
-                self.pixels = self.pixels.difference(&pixels_in_column).cloned().collect();
-                self.pixels = self.pixels.union(&new_pixels).cloned().collect();
+                self.pixels = self.pixels.difference(&pixels_in_column).copied().collect();
+                self.pixels = self.pixels.union(&new_pixels).copied().collect();
             }
         }
     }
@@ -192,7 +192,7 @@ mod tests {
             screen.pixels,
             [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1)]
                 .iter()
-                .cloned()
+                .copied()
                 .collect()
         );
 
@@ -205,7 +205,7 @@ mod tests {
             screen.pixels,
             [(0, 0), (2, 0), (0, 1), (1, 1), (2, 1), (1, 2)]
                 .iter()
-                .cloned()
+                .copied()
                 .collect()
         );
 
@@ -215,7 +215,7 @@ mod tests {
             screen.pixels,
             [(4, 0), (6, 0), (0, 1), (1, 1), (2, 1), (1, 2)]
                 .iter()
-                .cloned()
+                .copied()
                 .collect()
         );
 
@@ -228,7 +228,7 @@ mod tests {
             screen.pixels,
             [(1, 0), (4, 0), (6, 0), (0, 1), (2, 1), (1, 2)]
                 .iter()
-                .cloned()
+                .copied()
                 .collect()
         );
     }

@@ -70,7 +70,7 @@ impl Rope {
 
         self.knots = new_knots;
         self.tail_positions
-            .insert(self.knots.last().cloned().unwrap());
+            .insert(self.knots.last().copied().unwrap());
     }
 }
 

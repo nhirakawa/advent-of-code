@@ -42,12 +42,12 @@ fn get_common_item_type_from_rucksacks(rucksacks: &[Rucksack]) -> char {
         .reduce(|accum, item| {
             accum
                 .intersection(&item)
-                .cloned()
+                .copied()
                 .collect::<HashSet<char>>()
         })
         .iter()
         .next()
-        .and_then(|s| s.iter().cloned().next())
+        .and_then(|s| s.iter().copied().next())
         .unwrap_or_else(|| panic!("could not find common item type for {:?}", rucksacks))
 }
 
@@ -80,20 +80,20 @@ impl Rucksack {
     }
 
     fn get_common_item_type_from_compartments(&self) -> Option<char> {
-        let first_compartment: HashSet<char> = self.first_compartment.iter().cloned().collect();
-        let second_compartment: HashSet<char> = self.second_compartment.iter().cloned().collect();
+        let first_compartment: HashSet<char> = self.first_compartment.iter().copied().collect();
+        let second_compartment: HashSet<char> = self.second_compartment.iter().copied().collect();
 
         first_compartment
             .intersection(&second_compartment)
             .next()
-            .cloned()
+            .copied()
     }
 
     fn get_all_unique_items(&self) -> HashSet<char> {
-        let first: HashSet<char> = self.first_compartment.iter().cloned().collect();
-        let second: HashSet<char> = self.second_compartment.iter().cloned().collect();
+        let first: HashSet<char> = self.first_compartment.iter().copied().collect();
+        let second: HashSet<char> = self.second_compartment.iter().copied().collect();
 
-        first.union(&second).cloned().collect()
+        first.union(&second).copied().collect()
     }
 }
 

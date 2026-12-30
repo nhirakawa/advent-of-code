@@ -18,5 +18,5 @@ fn run_computer(i: &str, input: computer::Data) -> computer::Data {
         assert_eq!(outputs[i], 0, "found abnormal output in {outputs:?}");
     }
 
-    outputs.last().cloned().unwrap()
+    outputs.last().copied().unwrap()
 }

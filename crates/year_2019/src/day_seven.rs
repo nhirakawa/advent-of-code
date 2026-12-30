@@ -41,7 +41,7 @@ fn run_sequence_part_one(i: &str, sequence: Vec<computer::Data>) -> computer::Da
 
         computer.step_until_output();
 
-        last_output = computer.get_outputs().last().cloned();
+        last_output = computer.get_outputs().last().copied();
     }
 
     last_output.unwrap()

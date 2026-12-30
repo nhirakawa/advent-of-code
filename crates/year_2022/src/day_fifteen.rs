@@ -68,11 +68,11 @@ fn total_exclusion_area(sensors: &[Sensor], y_coordinate: isize) -> HashSet<(isi
     }
 
     let sensors_and_beacons: HashSet<(isize, isize)> =
-        sensor_locations.union(&beacon_locations).cloned().collect();
+        sensor_locations.union(&beacon_locations).copied().collect();
 
     total_exclusion_area
         .difference(&sensors_and_beacons)
-        .cloned()
+        .copied()
         .collect()
 }
 

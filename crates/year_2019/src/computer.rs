@@ -253,7 +253,7 @@ impl Computer {
     }
 
     fn fetch_instruction(&self) -> Instruction {
-        let raw = self.memory.get(&self.program_counter).cloned().unwrap_or(0);
+        let raw = self.memory.get(&self.program_counter).copied().unwrap_or(0);
         let op_code = raw % 100;
         let first_parameter_mode = (raw / 100) % 10;
         let second_parameter_mode = (raw / 1_000) % 10;
@@ -342,7 +342,7 @@ impl Computer {
                 Parameter::Position(parameter)
             }
             1 => {
-                let value = self.memory.get(&program_counter).cloned().unwrap_or(0);
+                let value = self.memory.get(&program_counter).copied().unwrap_or(0);
 
                 let parameter = ImmediateParameter {
                     program_counter,
@@ -353,11 +353,11 @@ impl Computer {
             }
             2 => {
                 let base = self.relative_base;
-                let offset = self.memory.get(&program_counter).cloned().unwrap_or(0);
+                let offset = self.memory.get(&program_counter).copied().unwrap_or(0);
 
                 let address = (base + offset) as usize;
 
-                let value = self.memory.get(&address).cloned().unwrap_or(0);
+                let value = self.memory.get(&address).copied().unwrap_or(0);
 
                 let parameter = RelativeParameter {
                     base,
@@ -373,8 +373,8 @@ impl Computer {
     }
 
     fn fetch_position_parameter(&self, program_counter: usize) -> PositionParameter {
-        let pointer = self.memory.get(&program_counter).cloned().unwrap_or(0) as usize;
-        let value = self.memory.get(&pointer).cloned().unwrap_or(0);
+        let pointer = self.memory.get(&program_counter).copied().unwrap_or(0) as usize;
+        let value = self.memory.get(&pointer).copied().unwrap_or(0);
 
         PositionParameter {
             program_counter,

@@ -33,7 +33,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let most_slept_minute = minutes
         .distinct_elements()
         .max_by_key(|m| minutes.count_of(*m))
-        .cloned()
+        .copied()
         .ok_or(anyhow!("No minutes found"))?;
 
     Ok(guard_id * most_slept_minute)
@@ -51,7 +51,7 @@ fn highest_frequency(minutes: &HashMultiSet<usize>) -> usize {
     minutes
         .distinct_elements()
         .max_by_key(|minute| minutes.count_of(*minute))
-        .cloned()
+        .copied()
         .unwrap()
 }
 

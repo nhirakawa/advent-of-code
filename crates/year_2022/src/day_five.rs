@@ -61,7 +61,7 @@ impl Crane {
         self.ids
             .iter()
             .map(|id| self.crates[id].iter().next_back().unwrap())
-            .cloned()
+            .copied()
             .collect()
     }
 

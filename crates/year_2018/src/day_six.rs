@@ -27,7 +27,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
             targets_by_distance.insert(coordinate.manhattan_distance(target), target);
         }
 
-        let min_distance = targets_by_distance.keys().cloned().min().unwrap();
+        let min_distance = targets_by_distance.keys().copied().min().unwrap();
 
         let min_distance_targets = targets_by_distance.get_vec(&min_distance);
 

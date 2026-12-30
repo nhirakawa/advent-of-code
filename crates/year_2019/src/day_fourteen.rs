@@ -116,7 +116,7 @@ impl Reactor {
         let amount_before_reaction = self
             .available_reactants
             .get("FUEL")
-            .cloned()
+            .copied()
             .unwrap_or(Quantity::Limited(0));
 
         self.produce("FUEL", amount);
@@ -134,7 +134,7 @@ impl Reactor {
         let available_quantity = self
             .available_reactants
             .get(output_name)
-            .cloned()
+            .copied()
             .unwrap_or(Quantity::Limited(0));
 
         if available_quantity.has_required_amount(amount) {
@@ -199,7 +199,7 @@ impl Reactor {
     }
 
     fn consume(&mut self, name: &str, amount: usize) {
-        let available_quantity = self.available_reactants.get(name).cloned().unwrap();
+        let available_quantity = self.available_reactants.get(name).copied().unwrap();
 
         debug!(
             "consuming {} {}, {:?} {} available",
@@ -207,7 +207,7 @@ impl Reactor {
         );
 
         let new_available_reactant = &available_quantity - amount;
-        let new_used_reactant = self.used_reactants.get(name).cloned().unwrap_or(0) + amount;
+        let new_used_reactant = self.used_reactants.get(name).copied().unwrap_or(0) + amount;
 
         self.available_reactants
             .insert(name.to_string(), new_available_reactant);
@@ -476,15 +476,15 @@ mod tests {
 
         assert!(!reactor.produce("A", 1));
         assert_eq!(
-            reactor.available_reactants.get("ORE").cloned(),
+            reactor.available_reactants.get("ORE").copied(),
             Some(Quantity::Limited(1))
         );
         assert_eq!(
-            reactor.available_reactants.get("A").cloned(),
+            reactor.available_reactants.get("A").copied(),
             Some(Quantity::Limited(0))
         );
-        assert_eq!(reactor.used_reactants.get("ORE").cloned(), Some(10));
-        assert_eq!(reactor.used_reactants.get("A").cloned(), Some(1));
+        assert_eq!(reactor.used_reactants.get("ORE").copied(), Some(10));
+        assert_eq!(reactor.used_reactants.get("A").copied(), Some(1));
     }
 
     #[test]

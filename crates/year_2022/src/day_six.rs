@@ -30,7 +30,7 @@ fn has_unique_characters(window: &[(usize, char)]) -> bool {
     let set = window
         .iter()
         .map(|(_, c)| c)
-        .cloned()
+        .copied()
         .collect::<HashSet<char>>();
 
     set.len() == window.len()
