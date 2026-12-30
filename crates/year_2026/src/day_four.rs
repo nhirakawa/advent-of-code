@@ -158,7 +158,7 @@ impl FromStr for Barcode {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         s.chars()
-            .map(|s| BarcodeColor::try_from(s).map_err(|_| anyhow!("Invalid barcode color: {s}")))
+            .map(|s| BarcodeColor::try_from(s).with_context(|| format!("Invalid barcode color: {s}")))
             .collect::<Result<_, _>>()
     }
 }

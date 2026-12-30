@@ -7,7 +7,7 @@ use std::{
     ops::{BitXor, Rem, Sub},
 };
 
-use anyhow::{anyhow, bail};
+use anyhow::{Context, anyhow, bail};
 use itertools::Itertools;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -169,7 +169,7 @@ fn parse(input: &str) -> anyhow::Result<Vec<u128>> {
         .lines()
         .map(|line| {
             line.parse::<u128>()
-                .map_err(|_| anyhow::anyhow!("Failed to parse line: {line}"))
+                .with_context(|| format!("Failed to parse line: {line}"))
         })
         .collect()
 }

@@ -196,6 +196,7 @@ where
 
 pub mod geom {
     use anyhow;
+    use anyhow::Context;
     use num_traits::Bounded;
 
     #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -312,14 +313,8 @@ pub mod geom {
             let (x, y) = s
                 .split_once(',')
                 .ok_or_else(|| anyhow::anyhow!("Invalid coordinate: {s}"))?;
-            let x = x
-                .trim()
-                .parse()
-                .map_err(|_| anyhow::anyhow!("Failed to parse x coordinate"))?;
-            let y = y
-                .trim()
-                .parse()
-                .map_err(|_| anyhow::anyhow!("Failed to parse y coordinate"))?;
+            let x = x.trim().parse().context("Failed to parse x coordinate")?;
+            let y = y.trim().parse().context("Failed to parse y coordinate")?;
             Ok(Self::new(x, y))
         }
     }
