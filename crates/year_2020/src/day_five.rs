@@ -189,8 +189,8 @@ fn to_seat_pointer(directions: Vec<Direction>) -> SeatPointer {
         }
     }
 
-    assert_eq!(row.0, row.1);
-    assert_eq!(column.0, column.1);
+    assert_eq!(row.0, row.1, "the directions narrow the rows to a single row");
+    assert_eq!(column.0, column.1, "the directions narrow the columns to a single column");
 
     (row.0, column.0).into()
 }

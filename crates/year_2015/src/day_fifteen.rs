@@ -83,7 +83,7 @@ fn calculate_score(
     let total_count = counts.iter().sum::<usize>();
 
     // TODO(debt) - return a Result (through mix_ingredients) and use ensure!
-    assert_eq!(total_count, 100);
+    assert_eq!(total_count, 100, "a recipe uses exactly 100 teaspoons");
 
     trace!("Counts: {counts:?}");
 

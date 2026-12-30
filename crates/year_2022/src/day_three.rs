@@ -64,7 +64,10 @@ impl From<&str> for Rucksack {
         let length = raw.len();
 
         // TODO(debt) - implement TryFrom instead of From and use ensure!
-        assert!(length.is_multiple_of(2));
+        assert!(
+            length.is_multiple_of(2),
+            "a rucksack splits into two equal compartments"
+        );
 
         let first = raw.chars().take(length / 2).collect();
         let second = raw.chars().skip(length / 2).collect();

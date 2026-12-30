@@ -670,7 +670,11 @@ impl From<Vec<Tile>> for Tiles {
 
         let image_width = (tiles_by_id.len() as f64).sqrt() as usize;
 
-        assert_eq!(image_width * image_width, tiles_by_id.len());
+        assert_eq!(
+            image_width * image_width,
+            tiles_by_id.len(),
+            "the tiles form a square image"
+        );
 
         Self {
             tiles_by_id,
