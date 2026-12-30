@@ -1,5 +1,6 @@
 #![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
 
+use anyhow::Context;
 use common::math;
 use log::trace;
 use std::collections::{HashMap, HashSet};
@@ -16,7 +17,8 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let asteroids = parse_asteroids(input);
     let base = find_best_location(&asteroids);
-    let (x, y) = vaporize(base, &asteroids, 200);
+    let (x, y) =
+        vaporize(base, &asteroids, 200).context("the input has fewer than 200 asteroids to vaporize")?;
 
     Ok((x * 100) + y)
 }
@@ -25,7 +27,7 @@ fn vaporize(
     base: (Data, Data),
     asteroids: &HashSet<(Data, Data)>,
     number_of_asteroids: usize,
-) -> (Data, Data) {
+) -> Option<(Data, Data)> {
     let asteroids_by_normalized_vector = group_asteroids_by_normalized_vector(base, asteroids);
 
     let mut asteroids_with_angle = Vec::new();
@@ -54,7 +56,9 @@ fn vaporize(
         );
     }
 
-    (asteroids_with_angle.get(number_of_asteroids - 1).unwrap()).1
+    asteroids_with_angle
+        .get(number_of_asteroids - 1)
+        .map(|(_, asteroid)| *asteroid)
 }
 
 fn group_asteroids_by_normalized_vector(
@@ -300,13 +304,13 @@ mod tests {
         let source = (8, 3);
 
         let first_vaporized = vaporize(source, &asteroids, 1);
-        assert_eq!(first_vaporized, (8, 1));
+        assert_eq!(first_vaporized, Some((8, 1)));
 
         let second_vaporized = vaporize(source, &asteroids, 2);
-        assert_eq!(second_vaporized, (9, 2));
+        assert_eq!(second_vaporized, Some((9, 2)));
 
         let third_vaporized = vaporize(source, &asteroids, 3);
-        assert_eq!(third_vaporized, (8, 0));
+        assert_eq!(third_vaporized, Some((8, 0)));
     }
 
     #[test]
@@ -317,7 +321,7 @@ mod tests {
         let base = (8, 3);
 
         let first_vaporized = vaporize(base, &asteroids, 1);
-        assert_eq!(first_vaporized, (8, 1));
+        assert_eq!(first_vaporized, Some((8, 1)));
     }
 
     #[test]
@@ -328,36 +332,36 @@ mod tests {
         let base = (11, 13);
 
         let first_vaporized = vaporize(base, &asteroids, 1);
-        assert_eq!(first_vaporized, (11, 12));
+        assert_eq!(first_vaporized, Some((11, 12)));
 
         let second_vaporized = vaporize(base, &asteroids, 2);
-        assert_eq!(second_vaporized, (12, 1));
+        assert_eq!(second_vaporized, Some((12, 1)));
 
         let third_vaporized = vaporize(base, &asteroids, 3);
-        assert_eq!(third_vaporized, (12, 2));
+        assert_eq!(third_vaporized, Some((12, 2)));
 
         let tenth_vaporized = vaporize(base, &asteroids, 10);
-        assert_eq!(tenth_vaporized, (12, 8));
+        assert_eq!(tenth_vaporized, Some((12, 8)));
 
         let twentieth_vaporized = vaporize(base, &asteroids, 20);
-        assert_eq!(twentieth_vaporized, (16, 0));
+        assert_eq!(twentieth_vaporized, Some((16, 0)));
 
         let fiftieth_vaporized = vaporize(base, &asteroids, 50);
-        assert_eq!(fiftieth_vaporized, (16, 9));
+        assert_eq!(fiftieth_vaporized, Some((16, 9)));
 
         let hundredth_vaporized = vaporize(base, &asteroids, 100);
-        assert_eq!(hundredth_vaporized, (10, 16));
+        assert_eq!(hundredth_vaporized, Some((10, 16)));
 
         let hundred_ninety_ninth_vaporized = vaporize(base, &asteroids, 199);
-        assert_eq!(hundred_ninety_ninth_vaporized, (9, 6));
+        assert_eq!(hundred_ninety_ninth_vaporized, Some((9, 6)));
 
         let two_hundredth_vaporized = vaporize(base, &asteroids, 200);
-        assert_eq!(two_hundredth_vaporized, (8, 2));
+        assert_eq!(two_hundredth_vaporized, Some((8, 2)));
 
         let two_hundred_first_vaporized = vaporize(base, &asteroids, 201);
-        assert_eq!(two_hundred_first_vaporized, (10, 9));
+        assert_eq!(two_hundred_first_vaporized, Some((10, 9)));
 
         let two_hundred_ninety_ninth_vaporized = vaporize(base, &asteroids, 299);
-        assert_eq!(two_hundred_ninety_ninth_vaporized, (11, 1));
+        assert_eq!(two_hundred_ninety_ninth_vaporized, Some((11, 1)));
     }
 }

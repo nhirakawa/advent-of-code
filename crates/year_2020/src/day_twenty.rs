@@ -617,7 +617,9 @@ struct Tiles {
 
 impl Tiles {
     fn get(&self, id: usize) -> &Tile {
-        self.tiles_by_id.get(&id).unwrap()
+        self.tiles_by_id
+            .get(&id)
+            .expect("tile IDs only come from this set of tiles")
     }
 
     fn values(&self) -> Values<'_, usize, Tile> {
@@ -629,7 +631,9 @@ impl Tiles {
     }
 
     fn get_tile_ids_with_matching_border(&self, border: &str) -> &HashSet<usize> {
-        self.tile_ids_by_border.get(border).unwrap()
+        self.tile_ids_by_border
+            .get(border)
+            .expect("every tile border, and its reverse, is indexed")
     }
 }
 

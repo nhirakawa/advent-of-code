@@ -9,6 +9,7 @@ use nom::{
     sequence::terminated,
     IResult, Parser,
 };
+use anyhow::Context;
 use std::collections::{HashMap, HashSet};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -41,19 +42,24 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let graph = parse_graph(input)?;
 
-    Ok(get_bag_count(&graph))
+    get_bag_count(&graph)
 }
 
-fn get_bag_count(graph: &BagGraph) -> u32 {
+fn get_bag_count(graph: &BagGraph) -> anyhow::Result<u32> {
     let mut cost = 0;
 
-    for (value, color) in graph.contains.get("shiny gold").unwrap() {
+    let shiny_gold = graph
+        .contains
+        .get("shiny gold")
+        .context("the input has no shiny gold bag")?;
+
+    for (value, color) in shiny_gold {
         let marginal_cost = value * get_bag_count_recursive(graph, color);
 
         cost += marginal_cost;
     }
 
-    cost
+    Ok(cost)
 }
 
 fn get_bag_count_recursive(graph: &BagGraph, current: &str) -> u32 {

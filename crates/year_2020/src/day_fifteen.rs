@@ -1,5 +1,3 @@
-#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
-
 use std::collections::HashMap;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -58,8 +56,14 @@ impl SpokenNumbers {
 
     pub fn get_next_number(&self) -> u32 {
         if self.has_been_spoken_more_than_once(self.last_spoken) {
-            let most_recent = self.most_recent.get(&self.last_spoken).unwrap();
-            let second_most_recent = self.second_most_recent.get(&self.last_spoken).unwrap();
+            let most_recent = self
+                .most_recent
+                .get(&self.last_spoken)
+                .expect("last_spoken has been spoken before");
+            let second_most_recent = self
+                .second_most_recent
+                .get(&self.last_spoken)
+                .expect("last_spoken has been spoken more than once");
 
             *most_recent - *second_most_recent
         } else {

@@ -214,7 +214,9 @@ impl NumberAndOriginalIndices {
     }
 
     fn number_at(&self, index: usize) -> &NumberAndOriginalIndex {
-        self.numbers.get(index).unwrap()
+        self.numbers
+            .get(index)
+            .expect("index is within 0..self.len()")
     }
 
     fn index_of(&self, number: &NumberAndOriginalIndex) -> usize {

@@ -76,7 +76,9 @@ fn run_sequence_part_two(program: &str, sequence: &[computer::Data]) -> computer
         assert!(!all_are_blocked_on_input, "all are blocked on input");
 
         for index in 0..computers.len() {
-            let computer = computers.get_mut(index).unwrap();
+            let computer = computers
+                .get_mut(index)
+                .expect("index is within 0..computers.len()");
 
             if computer.is_blocked_on_input() {
                 continue;

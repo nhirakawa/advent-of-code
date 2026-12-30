@@ -87,13 +87,13 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
             continue;
         }
 
-        let flow_rate = valves
+        let flow_rate = *valves
             .flow_rates_by_label
             .get(&current_state.current_label)
-            .unwrap();
+            .expect("every valve in the graph has a flow rate");
 
         // pretend we just opened the current valve
-        if *flow_rate > 0 && !opened_set.contains(&current_state.current_label) {
+        if flow_rate > 0 && !opened_set.contains(&current_state.current_label) {
             opened_set.insert(current_state.current_label.clone());
 
             let new_score: isize = current_state.current_score

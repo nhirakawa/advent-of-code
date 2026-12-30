@@ -744,10 +744,10 @@ mod tests {
         assert_eq!(track.segments.len(), 4);
         assert_eq!(track.carts.len(), 0);
 
-        let seg1 = track.segments.get(&Position { x: 0, y: 0 }).unwrap();
+        let seg1 = &track.segments[&Position { x: 0, y: 0 }];
         assert_eq!(seg1.shape, TrackSegmentShape::LeftToRightRising);
 
-        let seg2 = track.segments.get(&Position { x: 1, y: 0 }).unwrap();
+        let seg2 = &track.segments[&Position { x: 1, y: 0 }];
         assert_eq!(seg2.shape, TrackSegmentShape::LeftToRightFalling);
     }
 

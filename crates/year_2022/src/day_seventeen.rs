@@ -174,7 +174,10 @@ impl TetrisGame {
     }
 
     fn next_direction(&mut self) -> WindDirection {
-        let wind_direction = self.wind_directions.get(self.current_wind_index).unwrap();
+        let wind_direction = self
+            .wind_directions
+            .get(self.current_wind_index)
+            .expect("current_wind_index wraps at wind_directions.len()");
 
         self.current_wind_index = (self.current_wind_index + 1) % self.wind_directions.len();
 
