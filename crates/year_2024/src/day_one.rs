@@ -21,14 +21,14 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let answer = left
         .iter()
-        .map(|u| u * count_occurrences(u, &right))
+        .map(|u| u * count_occurrences(*u, &right))
         .sum::<u32>();
 
     Ok(answer)
 }
 
-fn count_occurrences<'a, I: IntoIterator<Item = &'a u32>>(target: &u32, numbers: I) -> u32 {
-    numbers.into_iter().filter(|n| *n == target).count() as u32
+fn count_occurrences<'a, I: IntoIterator<Item = &'a u32>>(target: u32, numbers: I) -> u32 {
+    numbers.into_iter().filter(|n| **n == target).count() as u32
 }
 
 fn parse_numbers(input: &str) -> anyhow::Result<(Vec<u32>, Vec<u32>)> {

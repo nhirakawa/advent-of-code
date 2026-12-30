@@ -48,7 +48,7 @@ enum Token {
 }
 
 impl Token {
-    fn file_len(&self) -> usize {
+    fn file_len(self) -> usize {
         match self {
             Token::DoubleQuote => 1,
             Token::Literal => 1,
@@ -58,7 +58,7 @@ impl Token {
         }
     }
 
-    fn in_memory_len(&self) -> usize {
+    fn in_memory_len(self) -> usize {
         match self {
             Token::DoubleQuote => 0,
             Token::Literal => 1,
@@ -68,7 +68,7 @@ impl Token {
         }
     }
 
-    fn escaped_len(&self) -> usize {
+    fn escaped_len(self) -> usize {
         // " -> "\"
         // \" -> \\\"
         // \x27 -> \\x27
@@ -88,15 +88,15 @@ struct Tokens(Vec<Token>);
 
 impl Tokens {
     fn size_on_disk(&self) -> usize {
-        self.0.iter().map(Token::file_len).sum()
+        self.0.iter().map(|arg0: &Token| Token::file_len(*arg0)).sum()
     }
 
     fn size_in_memory(&self) -> usize {
-        self.0.iter().map(Token::in_memory_len).sum()
+        self.0.iter().map(|arg0: &Token| Token::in_memory_len(*arg0)).sum()
     }
 
     fn escaped_len(&self) -> usize {
-        self.0.iter().map(Token::escaped_len).sum::<usize>() + 2
+        self.0.iter().map(|arg0: &Token| Token::escaped_len(*arg0)).sum::<usize>() + 2
     }
 }
 

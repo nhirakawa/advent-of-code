@@ -38,8 +38,8 @@ impl SpokenNumbers {
         this
     }
 
-    pub fn has_been_spoken_more_than_once(&self, integer: &u32) -> bool {
-        self.second_most_recent.contains_key(integer)
+    pub fn has_been_spoken_more_than_once(&self, integer: u32) -> bool {
+        self.second_most_recent.contains_key(&integer)
     }
 
     fn speak_number(&mut self, integer: u32) {
@@ -55,7 +55,7 @@ impl SpokenNumbers {
     }
 
     pub fn get_next_number(&self) -> u32 {
-        if self.has_been_spoken_more_than_once(&self.last_spoken) {
+        if self.has_been_spoken_more_than_once(self.last_spoken) {
             let most_recent = self.most_recent.get(&self.last_spoken).unwrap();
             let second_most_recent = self.second_most_recent.get(&self.last_spoken).unwrap();
 

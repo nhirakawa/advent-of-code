@@ -98,7 +98,7 @@ enum Height {
 }
 
 impl Height {
-    fn next(&self) -> Option<Height> {
+    fn next(self) -> Option<Height> {
         match self {
             Height::Zero => Some(Height::One),
             Height::One => Some(Height::Two),

@@ -3,7 +3,7 @@ use std::collections::HashMap;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let number = input.parse::<usize>()?;
-    Ok(distance_to_center(&number))
+    Ok(distance_to_center(number))
 }
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
@@ -22,7 +22,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let value = if values.is_empty() {
             1
         } else {
-            let neighbors = neighbors(&current_coordinate);
+            let neighbors = neighbors(current_coordinate);
             neighbors.iter().filter_map(|c| values.get(c)).sum()
         };
 
@@ -54,19 +54,19 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     }
 }
 
-fn distance_to_center(number: &usize) -> usize {
-    if *number == 1 {
+fn distance_to_center(number: usize) -> usize {
+    if number == 1 {
         return 0;
     }
 
-    let corners = Corners::from(*number);
+    let corners = Corners::from(number);
 
     let upper_corner_bound =
-        if (corners.lower_left_corner..=corners.lower_right_corner).contains(number) {
+        if (corners.lower_left_corner..=corners.lower_right_corner).contains(&number) {
             corners.lower_right_corner
-        } else if (corners.upper_left_corner..=corners.lower_left_corner).contains(number) {
+        } else if (corners.upper_left_corner..=corners.lower_left_corner).contains(&number) {
             corners.lower_left_corner
-        } else if (corners.upper_right_corner..=corners.upper_left_corner).contains(number) {
+        } else if (corners.upper_right_corner..=corners.upper_left_corner).contains(&number) {
             corners.upper_left_corner
         } else {
             corners.upper_right_corner
@@ -78,7 +78,7 @@ fn distance_to_center(number: &usize) -> usize {
     // the number that is in the middle of the edge
     let midpoint_number = upper_corner_bound - distance_from_corner_to_midpoint;
 
-    let distance_from_number_to_midpoint = midpoint_number.abs_diff(*number);
+    let distance_from_number_to_midpoint = midpoint_number.abs_diff(number);
 
     distance_from_number_to_midpoint + ((corners.nearest_upper_square_root - 1) / 2)
 }
@@ -141,8 +141,8 @@ impl From<usize> for Corners {
     }
 }
 
-fn neighbors(coordinate: &(i32, i32)) -> Vec<(i32, i32)> {
-    let (x, y) = *coordinate;
+fn neighbors(coordinate: (i32, i32)) -> Vec<(i32, i32)> {
+    let (x, y) = coordinate;
 
     vec![
         (x + 1, y),
@@ -173,10 +173,10 @@ mod tests {
 
     #[test]
     fn test_distance_to_center() {
-        assert_that!(distance_to_center(&1)).is_equal_to(0);
-        assert_that!(distance_to_center(&12)).is_equal_to(3);
-        assert_that!(distance_to_center(&23)).is_equal_to(2);
-        assert_that!(distance_to_center(&1024)).is_equal_to(31);
+        assert_that!(distance_to_center(1)).is_equal_to(0);
+        assert_that!(distance_to_center(12)).is_equal_to(3);
+        assert_that!(distance_to_center(23)).is_equal_to(2);
+        assert_that!(distance_to_center(1024)).is_equal_to(31);
     }
 
     #[test]

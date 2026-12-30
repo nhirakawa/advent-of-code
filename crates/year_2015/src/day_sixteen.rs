@@ -39,7 +39,7 @@ enum CatAndTreeOp {
 }
 
 impl CatAndTreeOp {
-    fn is_satisfied(&self, value: usize, other: usize) -> bool {
+    fn is_satisfied(self, value: usize, other: usize) -> bool {
         match self {
             Self::GreaterThan => value > other,
             Self::Equal => value == other,
@@ -54,7 +54,7 @@ enum PomeranianAndGoldfishOp {
 }
 
 impl PomeranianAndGoldfishOp {
-    fn is_satisfied(&self, value: usize, other: usize) -> bool {
+    fn is_satisfied(self, value: usize, other: usize) -> bool {
         match self {
             Self::LessThan => value < other,
             Self::Equal => value == other,

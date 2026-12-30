@@ -180,7 +180,7 @@ mod model {
     }
 
     impl Light {
-        pub fn toggle(&self) -> Self {
+        pub fn toggle(self) -> Self {
             match self {
                 Light::Off => Light::On,
                 Light::On => Light::Off,

@@ -7,7 +7,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
     debug!("Ingredients: {ingredients:?}");
 
-    let max_score = mix_ingredients(&ingredients, &CalorieConstraint::None);
+    let max_score = mix_ingredients(&ingredients, CalorieConstraint::None);
 
     Ok(max_score)
 }
@@ -17,7 +17,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     debug!("Ingredients: {ingredients:?}");
 
-    let max_score = mix_ingredients(&ingredients, &CalorieConstraint::MealReplacement);
+    let max_score = mix_ingredients(&ingredients, CalorieConstraint::MealReplacement);
 
     Ok(max_score)
 }
@@ -28,7 +28,7 @@ enum CalorieConstraint {
     MealReplacement,
 }
 
-fn mix_ingredients(ingredients: &[Ingredient], calorire_constraint: &CalorieConstraint) -> i32 {
+fn mix_ingredients(ingredients: &[Ingredient], calorire_constraint: CalorieConstraint) -> i32 {
     let mut max_score = 0;
 
     let mut stack = vec![DfsState {
@@ -78,7 +78,7 @@ struct DfsState {
 fn calculate_score(
     counts: &[usize],
     ingredients: &[Ingredient],
-    calorire_constraint: &CalorieConstraint,
+    calorire_constraint: CalorieConstraint,
 ) -> i32 {
     let total_count = counts.iter().sum::<usize>();
 

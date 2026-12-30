@@ -276,7 +276,7 @@ enum Direction {
 }
 
 impl Direction {
-    fn apply(&self, c: (isize, isize)) -> (isize, isize) {
+    fn apply(self, c: (isize, isize)) -> (isize, isize) {
         let (x, y) = c;
 
         match self {

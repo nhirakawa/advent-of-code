@@ -117,7 +117,7 @@ impl Computer {
         Self { first, second }
     }
 
-    fn starts_with_t(&self) -> bool {
+    fn starts_with_t(self) -> bool {
         self.first == 't'
     }
 
@@ -134,7 +134,7 @@ impl Computer {
     }
 
     #[cfg(test)]
-    fn as_index(&self) -> usize {
+    fn as_index(self) -> usize {
         (self.first as usize - 'a' as usize) * 26 + (self.second as usize - 'a' as usize)
     }
 }

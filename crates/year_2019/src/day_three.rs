@@ -31,8 +31,8 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut min_number_of_combined_steps = u32::MAX;
 
     for intersection in intersections {
-        let steps_along_first_path = get_number_of_steps_to_point(&intersection, &first_path);
-        let steps_along_second_path = get_number_of_steps_to_point(&intersection, &second_path);
+        let steps_along_first_path = get_number_of_steps_to_point(intersection, &first_path);
+        let steps_along_second_path = get_number_of_steps_to_point(intersection, &second_path);
 
         min_number_of_combined_steps =
             min_number_of_combined_steps.min(steps_along_first_path + steps_along_second_path);
@@ -41,10 +41,10 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     Ok(min_number_of_combined_steps)
 }
 
-fn get_number_of_steps_to_point(point: &(i32, i32), path: &[(i32, i32)]) -> u32 {
+fn get_number_of_steps_to_point(point: (i32, i32), path: &[(i32, i32)]) -> u32 {
     let mut counter = 0;
     for step in path {
-        if step == point {
+        if *step == point {
             return counter;
         } else {
             counter += 1;
@@ -104,7 +104,7 @@ impl Step {
         Step { direction, length }
     }
 
-    fn expand(&self, start: Coordinate) -> Vec<Coordinate> {
+    fn expand(self, start: Coordinate) -> Vec<Coordinate> {
         let mut coordinates = Vec::with_capacity(self.length as usize);
 
         for delta in 0..self.length {
@@ -118,7 +118,7 @@ impl Step {
         coordinates
     }
 
-    fn get_endpoint(&self, coordinate: Coordinate, delta: i32) -> Coordinate {
+    fn get_endpoint(self, coordinate: Coordinate, delta: i32) -> Coordinate {
         match self.direction {
             Direction::Up => (coordinate.0, coordinate.1 + delta),
             Direction::Right => (coordinate.0 + delta, coordinate.1),

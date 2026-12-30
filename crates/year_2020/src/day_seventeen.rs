@@ -11,7 +11,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     Ok(count_active_cubes(&cubes.cubes))
 }
 
-fn get_next_state(current_state: &ActiveState, number_of_active_neighbors: usize) -> ActiveState {
+fn get_next_state(current_state: ActiveState, number_of_active_neighbors: usize) -> ActiveState {
     match current_state {
         ActiveState::Active => match number_of_active_neighbors {
             2 | 3 => ActiveState::Active,
@@ -162,7 +162,7 @@ impl Cubes {
 
             let number_of_active_neighbors = get_number_of_active_cubes(&coordinates, self);
 
-            let next_state = get_next_state(&state, number_of_active_neighbors);
+            let next_state = get_next_state(state, number_of_active_neighbors);
 
             if next_state == ActiveState::Active {
                 after.insert(coordinates);
@@ -213,26 +213,26 @@ mod tests {
     #[test]
     fn test_get_next_state() {
         assert_eq!(
-            get_next_state(&ActiveState::Active, 1),
+            get_next_state(ActiveState::Active, 1),
             ActiveState::Inactive
         );
-        assert_eq!(get_next_state(&ActiveState::Active, 2), ActiveState::Active);
-        assert_eq!(get_next_state(&ActiveState::Active, 3), ActiveState::Active);
+        assert_eq!(get_next_state(ActiveState::Active, 2), ActiveState::Active);
+        assert_eq!(get_next_state(ActiveState::Active, 3), ActiveState::Active);
         assert_eq!(
-            get_next_state(&ActiveState::Active, 4),
+            get_next_state(ActiveState::Active, 4),
             ActiveState::Inactive
         );
 
         assert_eq!(
-            get_next_state(&ActiveState::Inactive, 2),
+            get_next_state(ActiveState::Inactive, 2),
             ActiveState::Inactive
         );
         assert_eq!(
-            get_next_state(&ActiveState::Inactive, 3),
+            get_next_state(ActiveState::Inactive, 3),
             ActiveState::Active
         );
         assert_eq!(
-            get_next_state(&ActiveState::Inactive, 4),
+            get_next_state(ActiveState::Inactive, 4),
             ActiveState::Inactive
         );
     }

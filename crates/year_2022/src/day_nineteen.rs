@@ -66,14 +66,14 @@ fn search_state_space(blueprint: &Blueprint, time_remaining: usize) -> usize {
         // if we're out of time, we've reached the final state
         if current_state.time_remaining == 0 {
             max_geode_count =
-                max_geode_count.max(current_state.get_amount_of_resource(&Resource::Geode));
+                max_geode_count.max(current_state.get_amount_of_resource(Resource::Geode));
 
             continue;
         }
 
         // https://www.reddit.com/r/adventofcode/comments/zpihwi/2022_day_19_solutions/j0tls7a/
-        let most_optimistic_geode_count = current_state.get_amount_of_resource(&Resource::Geode)
-            + (current_state.number_of_resource_robots(&Resource::Geode)
+        let most_optimistic_geode_count = current_state.get_amount_of_resource(Resource::Geode)
+            + (current_state.number_of_resource_robots(Resource::Geode)
                 * current_state.time_remaining)
             + triangular_number(current_state.time_remaining) as usize;
 
@@ -82,7 +82,7 @@ fn search_state_space(blueprint: &Blueprint, time_remaining: usize) -> usize {
         }
 
         for resource in Resource::all() {
-            if let Some(next_state) = next_search_state(&current_state, blueprint, &resource) {
+            if let Some(next_state) = next_search_state(&current_state, blueprint, resource) {
                 debug!("found search state for {resource:?}");
                 queue.push_back(next_state);
             } else {
@@ -116,11 +116,11 @@ impl SearchState {
         }
     }
 
-    fn get_amount_of_resource(&self, resource: &Resource) -> usize {
+    fn get_amount_of_resource(&self, resource: Resource) -> usize {
         self.resources
             .iter()
             .find_map(|(resource_type, amount)| {
-                if resource_type == resource {
+                if *resource_type == resource {
                     Some(*amount)
                 } else {
                     None
@@ -132,11 +132,11 @@ impl SearchState {
     /**
      * Count the number of robots that can produce `resource`
      */
-    fn number_of_resource_robots(&self, resource: &Resource) -> usize {
+    fn number_of_resource_robots(&self, resource: Resource) -> usize {
         self.robots
             .iter()
             .find_map(|(produces_resource, count)| {
-                if produces_resource == resource {
+                if *produces_resource == resource {
                     Some(*count)
                 } else {
                     None
@@ -151,7 +151,7 @@ impl SearchState {
 fn next_search_state(
     search_state: &SearchState,
     blueprint: &Blueprint,
-    robot_type: &Resource,
+    robot_type: Resource,
 ) -> Option<SearchState> {
     // across all recipes, what is the max consumption of this resource
     let max_consumption = blueprint.get_max_resource_consumption(robot_type);
@@ -160,7 +160,7 @@ fn next_search_state(
      * if we're already producing the maximum required amount of this resource (excluding geode),
      * we don't need any more of this kind of robot
      */
-    if *robot_type != Resource::Geode
+    if robot_type != Resource::Geode
         && search_state.number_of_resource_robots(robot_type) >= max_consumption
     {
         debug!("max consumption for {robot_type:?} has already been reached ({max_consumption})");
@@ -179,9 +179,9 @@ fn next_search_state(
         let mut resources = vec![];
 
         for resource in Resource::all() {
-            let existing_resources = search_state.get_amount_of_resource(&resource);
+            let existing_resources = search_state.get_amount_of_resource(resource);
             let resources_added =
-                search_state.number_of_resource_robots(&resource) * search_state.time_remaining;
+                search_state.number_of_resource_robots(resource) * search_state.time_remaining;
 
             resources.push((resource, existing_resources + resources_added));
         }
@@ -198,14 +198,14 @@ fn next_search_state(
     let has_existing_robot = search_state
         .robots
         .iter()
-        .any(|(resource_type, _)| resource_type == robot_type);
+        .any(|(resource_type, _)| *resource_type == robot_type);
 
     let robots: Vec<(Resource, usize)> = if has_existing_robot {
         search_state
             .robots
             .iter()
             .map(|(resource_type, count)| {
-                if resource_type == robot_type {
+                if *resource_type == robot_type {
                     (*resource_type, count + 1)
                 } else {
                     (*resource_type, *count)
@@ -214,7 +214,7 @@ fn next_search_state(
             .collect()
     } else {
         let mut robots = search_state.robots.clone();
-        robots.push((*robot_type, 1));
+        robots.push((robot_type, 1));
         robots
     };
 
@@ -223,9 +223,9 @@ fn next_search_state(
      */
     let mut resources = vec![];
     for resource in Resource::all() {
-        let amount_available = (search_state.number_of_resource_robots(&resource) * time_necessary)
-            + search_state.get_amount_of_resource(&resource);
-        let amount_required = recipe.get_required_amount(&resource);
+        let amount_available = (search_state.number_of_resource_robots(resource) * time_necessary)
+            + search_state.get_amount_of_resource(resource);
+        let amount_required = recipe.get_required_amount(resource);
 
         let amount_remaining = amount_available - amount_required;
 
@@ -242,12 +242,12 @@ fn next_search_state(
 fn calculate_time_necessary(
     search_state: &SearchState,
     recipe: &Recipe,
-    robot_type: &Resource,
+    robot_type: Resource,
 ) -> Option<usize> {
     let mut time_necessary = 0;
 
     for cost in &recipe.costs {
-        let current_resource_count = search_state.get_amount_of_resource(&cost.resource);
+        let current_resource_count = search_state.get_amount_of_resource(cost.resource);
 
         if current_resource_count >= cost.amount {
             // if we already have the resources we need, we don't need to check robots
@@ -342,11 +342,11 @@ impl Recipe {
      * For any recipe, what's the most `resource` they can consume in a single minute?
      * There's no point in having more `resource` than this robot can consume, since we can only build 1 robot in a given minute
      */
-    fn get_max_resource_consumption(&self, resource: &Resource) -> usize {
+    fn get_max_resource_consumption(&self, resource: Resource) -> usize {
         self.costs
             .iter()
             .filter_map(|cost| {
-                if cost.resource == *resource {
+                if cost.resource == resource {
                     Some(cost.amount)
                 } else {
                     None
@@ -359,11 +359,11 @@ impl Recipe {
     /**
      * return the amount of `resource` required to build this robot
      */
-    fn get_required_amount(&self, resource: &Resource) -> usize {
+    fn get_required_amount(&self, resource: Resource) -> usize {
         self.costs
             .iter()
             .find_map(|cost| {
-                if cost.resource == *resource {
+                if cost.resource == resource {
                     Some(cost.amount)
                 } else {
                     None
@@ -388,7 +388,7 @@ impl Blueprint {
      * Across all recipes, what's the most `resource` they can consume in a single minute?
      * There's no point in having more `resource` than this robot can consume, since we can only build 1 robot in a given minute
      */
-    fn get_max_resource_consumption(&self, resource: &Resource) -> usize {
+    fn get_max_resource_consumption(&self, resource: Resource) -> usize {
         self.recipes
             .iter()
             .map(|recipe| recipe.get_max_resource_consumption(resource))
@@ -396,10 +396,10 @@ impl Blueprint {
             .unwrap_or(0)
     }
 
-    fn get_recipe_for_resource(&self, resource: &Resource) -> Recipe {
+    fn get_recipe_for_resource(&self, resource: Resource) -> Recipe {
         self.recipes
             .iter()
-            .find(|recipe| recipe.resource == *resource)
+            .find(|recipe| recipe.resource == resource)
             .cloned()
             .unwrap()
     }
@@ -509,7 +509,7 @@ mod tests {
             ],
         );
 
-        let next_search_state = next_search_state(&search_state, &blueprint, &Resource::Ore);
+        let next_search_state = next_search_state(&search_state, &blueprint, Resource::Ore);
         assert!(next_search_state.is_some());
 
         let next_search_state = next_search_state.unwrap();
@@ -539,7 +539,7 @@ mod tests {
             ],
         );
 
-        let next_search_state = next_search_state(&search_state, &blueprint, &Resource::Geode);
+        let next_search_state = next_search_state(&search_state, &blueprint, Resource::Geode);
         assert!(next_search_state.is_some());
 
         let next_search_state = next_search_state.unwrap();
@@ -567,7 +567,7 @@ mod tests {
             vec![Cost::new(Resource::Ore, 5), Cost::new(Resource::Clay, 2)],
         );
 
-        let time_necessary = calculate_time_necessary(&search_state, &recipe, &Resource::Obsidian);
+        let time_necessary = calculate_time_necessary(&search_state, &recipe, Resource::Obsidian);
         assert_eq!(time_necessary, Some(3));
 
         let search_state = SearchState::new(
@@ -576,7 +576,7 @@ mod tests {
             vec![(Resource::Ore, 2), (Resource::Clay, 1)],
         );
 
-        let time_necessary = calculate_time_necessary(&search_state, &recipe, &Resource::Obsidian);
+        let time_necessary = calculate_time_necessary(&search_state, &recipe, Resource::Obsidian);
         assert_eq!(time_necessary, Some(2));
 
         let search_state =
@@ -584,14 +584,14 @@ mod tests {
 
         let recipe = Recipe::new(Resource::Geode, vec![Cost::new(Resource::Obsidian, 1)]);
 
-        let time_necessary = calculate_time_necessary(&search_state, &recipe, &Resource::Geode);
+        let time_necessary = calculate_time_necessary(&search_state, &recipe, Resource::Geode);
         assert_eq!(time_necessary, None);
 
         // test when all resources have already been acquired
         let search_state = SearchState::new(vec![(Resource::Ore, 1)], 5, vec![]);
         let recipe = Recipe::new(Resource::Ore, vec![Cost::new(Resource::Ore, 1)]);
 
-        let time_necessary = calculate_time_necessary(&search_state, &recipe, &Resource::Ore);
+        let time_necessary = calculate_time_necessary(&search_state, &recipe, Resource::Ore);
         assert_eq!(time_necessary, Some(0));
     }
 }

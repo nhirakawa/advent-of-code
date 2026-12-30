@@ -16,7 +16,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let mut rope = Rope::new(2);
 
     for direction in &directions {
-        rope.move_rope(direction);
+        rope.move_rope(*direction);
     }
 
     Ok(rope.tail_positions.len())
@@ -28,7 +28,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut rope = Rope::new(10);
 
     for direction in &directions {
-        rope.move_rope(direction);
+        rope.move_rope(*direction);
     }
 
     Ok(rope.tail_positions.len())
@@ -49,7 +49,7 @@ impl Rope {
         }
     }
 
-    fn move_rope(&mut self, direction: &HeadMoveDirection) {
+    fn move_rope(&mut self, direction: HeadMoveDirection) {
         let new_head = direction.apply_to(&self.knots[0]);
 
         let mut new_knots = vec![new_head];
@@ -93,7 +93,7 @@ enum HeadMoveDirection {
 }
 
 impl HeadMoveDirection {
-    fn apply_to(&self, head: &(isize, isize)) -> (isize, isize) {
+    fn apply_to(self, head: &(isize, isize)) -> (isize, isize) {
         let (x, y) = *head;
 
         match self {
@@ -155,7 +155,7 @@ impl TailMoveDirection {
         }
     }
 
-    fn apply_to(&self, tail: &(isize, isize)) -> (isize, isize) {
+    fn apply_to(self, tail: &(isize, isize)) -> (isize, isize) {
         let (x, y) = *tail;
 
         match self {

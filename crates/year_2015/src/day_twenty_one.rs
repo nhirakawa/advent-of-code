@@ -168,7 +168,7 @@ mod model {
             ]
         }
 
-        pub fn cost(&self) -> usize {
+        pub fn cost(self) -> usize {
             match self {
                 Weapon::Dagger => 8,
                 Weapon::Shortsword => 10,
@@ -178,7 +178,7 @@ mod model {
             }
         }
 
-        pub fn damage(&self) -> usize {
+        pub fn damage(self) -> usize {
             match self {
                 Weapon::Dagger => 4,
                 Weapon::Shortsword => 5,
@@ -209,7 +209,7 @@ mod model {
             ]
         }
 
-        pub fn cost(&self) -> usize {
+        pub fn cost(self) -> usize {
             match self {
                 Armor::Leather => 13,
                 Armor::Chainmail => 31,
@@ -219,7 +219,7 @@ mod model {
             }
         }
 
-        pub fn armor(&self) -> usize {
+        pub fn armor(self) -> usize {
             match self {
                 Armor::Leather => 1,
                 Armor::Chainmail => 2,
@@ -252,7 +252,7 @@ mod model {
             ]
         }
 
-        pub fn cost(&self) -> usize {
+        pub fn cost(self) -> usize {
             match self {
                 Ring::DamageAdd1 => 25,
                 Ring::DamageAdd2 => 50,
@@ -263,7 +263,7 @@ mod model {
             }
         }
 
-        pub fn damage(&self) -> usize {
+        pub fn damage(self) -> usize {
             match self {
                 Ring::DamageAdd1 => 1,
                 Ring::DamageAdd2 => 2,
@@ -274,7 +274,7 @@ mod model {
             }
         }
 
-        pub fn armor(&self) -> usize {
+        pub fn armor(self) -> usize {
             match self {
                 Ring::DamageAdd1 => 0,
                 Ring::DamageAdd2 => 0,

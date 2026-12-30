@@ -34,7 +34,7 @@ impl Colors {
         let mut distance = 0;
         let mut current = Color::Red;
         for color in &self.0 {
-            distance += u64::from(current.distance(color));
+            distance += u64::from(current.distance(*color));
             current = *color;
         }
         distance
@@ -89,7 +89,7 @@ impl Display for Colors {
 }
 
 impl Color {
-    fn value(&self) -> u8 {
+    fn value(self) -> u8 {
         match self {
             Color::Red => 0,
             Color::Orange => 1,
@@ -100,7 +100,7 @@ impl Color {
         }
     }
 
-    fn next(&self) -> Self {
+    fn next(self) -> Self {
         match self {
             Color::Red => Color::Orange,
             Color::Orange => Color::Yellow,
@@ -111,7 +111,7 @@ impl Color {
         }
     }
 
-    fn distance(&self, other: &Self) -> u8 {
+    fn distance(self, other: Self) -> u8 {
         let self_value = self.value();
         let other_value = other.value();
 
@@ -119,8 +119,8 @@ impl Color {
             6
         } else {
             let mut distance = 0;
-            let mut current = *self;
-            while current != *other {
+            let mut current = self;
+            while current != other {
                 current = current.next();
                 distance += 1;
             }
@@ -166,7 +166,7 @@ mod tests {
 
     #[test]
     fn test_color_distance() {
-        assert_eq!(Color::Violet.distance(&Color::Violet), 6);
-        assert_eq!(Color::Violet.distance(&Color::Red), 1);
+        assert_eq!(Color::Violet.distance(Color::Violet), 6);
+        assert_eq!(Color::Violet.distance(Color::Red), 1);
     }
 }

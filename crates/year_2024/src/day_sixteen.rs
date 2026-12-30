@@ -151,7 +151,7 @@ fn dijkstra(
             continue;
         }
 
-        let advance = SearchTile::new(score + 1, coordinate.advance(&direction), direction);
+        let advance = SearchTile::new(score + 1, coordinate.advance(direction), direction);
 
         let left = match direction {
             Direction::North => Direction::West,
@@ -229,7 +229,7 @@ impl Direction {
         ]
     }
 
-    fn opposite(&self) -> Self {
+    fn opposite(self) -> Self {
         match self {
             Direction::North => Direction::South,
             Direction::East => Direction::West,
@@ -272,7 +272,7 @@ impl Ord for SearchTile {
 struct Coordinate((isize, isize));
 
 impl Coordinate {
-    fn advance(&self, direction: &Direction) -> Coordinate {
+    fn advance(&self, direction: Direction) -> Coordinate {
         let (x, y) = self.0;
         let (dx, dy) = match direction {
             Direction::North => (0, -1),

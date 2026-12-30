@@ -77,7 +77,7 @@ enum CardinalDirection {
 }
 
 impl CardinalDirection {
-    fn apply(&self, direction: &Direction) -> Self {
+    fn apply(self, direction: &Direction) -> Self {
         match (self, *direction) {
             (CardinalDirection::North, Direction::Left(_)) => CardinalDirection::West,
             (CardinalDirection::East, Direction::Left(_)) => CardinalDirection::North,

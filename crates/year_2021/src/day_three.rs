@@ -203,7 +203,7 @@ enum Bit {
 }
 
 impl Bit {
-    fn value(&self) -> i32 {
+    fn value(self) -> i32 {
         match &self {
             Bit::Zero => 0,
             Bit::One => 1,

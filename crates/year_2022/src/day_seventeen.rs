@@ -266,7 +266,7 @@ impl ShapeType {
         ShapeType::Horizontal
     }
 
-    fn next(&self) -> ShapeType {
+    fn next(self) -> ShapeType {
         match self {
             ShapeType::Horizontal => ShapeType::Cross,
             ShapeType::Cross => ShapeType::El,

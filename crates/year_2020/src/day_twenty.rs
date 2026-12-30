@@ -248,7 +248,7 @@ fn get_tile_layout(top_left: &Tile, tiles: &Tiles) -> HashMap<(usize, usize), Ti
             };
 
             let next_tile_id =
-                get_other_tile_with_border(&previous_tile.id, &border_to_find, tiles);
+                get_other_tile_with_border(previous_tile.id, &border_to_find, tiles);
             // TODO(debt) - return a Result and use ok_or_else/ensure!
             let next_tile_id = next_tile_id.unwrap_or_else(|| {
                 panic!(
@@ -257,7 +257,7 @@ fn get_tile_layout(top_left: &Tile, tiles: &Tiles) -> HashMap<(usize, usize), Ti
                 )
             });
 
-            let mut next_tile = tiles.get(&next_tile_id).clone();
+            let mut next_tile = tiles.get(next_tile_id).clone();
 
             for _ in 0..4 {
                 let borders = next_tile.get_borders();
@@ -318,7 +318,7 @@ fn get_tile_layout(top_left: &Tile, tiles: &Tiles) -> HashMap<(usize, usize), Ti
     tile_set
 }
 
-fn get_other_tile_with_border(this_tile_id: &usize, border: &str, tiles: &Tiles) -> Option<usize> {
+fn get_other_tile_with_border(this_tile_id: usize, border: &str, tiles: &Tiles) -> Option<usize> {
     let forward = tiles.get_tile_ids_with_matching_border(border);
     let reverse = tiles.get_tile_ids_with_matching_border(&reverse(border));
 
@@ -326,7 +326,7 @@ fn get_other_tile_with_border(this_tile_id: &usize, border: &str, tiles: &Tiles)
 
     all_ids
         .into_iter()
-        .filter(|n| *n != this_tile_id)
+        .filter(|n| **n != this_tile_id)
         .copied()
         .next()
 }
@@ -397,10 +397,10 @@ fn find_top_left(corner_ids: (usize, usize, usize, usize), tiles: &Tiles) -> &Ti
     let (first, second, third, fourth) = corner_ids;
 
     let corner_tiles = vec![
-        tiles.get(&first),
-        tiles.get(&second),
-        tiles.get(&third),
-        tiles.get(&fourth),
+        tiles.get(first),
+        tiles.get(second),
+        tiles.get(third),
+        tiles.get(fourth),
     ];
 
     for tile in corner_tiles {
@@ -614,8 +614,8 @@ struct Tiles {
 }
 
 impl Tiles {
-    fn get(&self, id: &usize) -> &Tile {
-        self.tiles_by_id.get(id).unwrap()
+    fn get(&self, id: usize) -> &Tile {
+        self.tiles_by_id.get(&id).unwrap()
     }
 
     fn values(&self) -> Values<'_, usize, Tile> {

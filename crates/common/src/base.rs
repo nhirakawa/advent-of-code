@@ -270,7 +270,7 @@ pub enum Part {
 }
 
 impl Part {
-    fn as_u8(&self) -> u8 {
+    fn as_u8(self) -> u8 {
         match self {
             Part::PartOne => 1,
             Part::PartTwo => 2,

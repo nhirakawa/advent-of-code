@@ -246,7 +246,7 @@ enum Operator {
 }
 
 impl Operator {
-    fn apply(&self, lhs: u128, rhs: u128) -> Option<u128> {
+    fn apply(self, lhs: u128, rhs: u128) -> Option<u128> {
         match self {
             Operator::Multiply => lhs.checked_mul(rhs),
             Operator::Subtract => lhs.checked_sub(rhs),

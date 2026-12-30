@@ -25,7 +25,7 @@ enum Operator {
 }
 
 impl Operator {
-    fn apply(&self, first: Term, second: Term) -> Term {
+    fn apply(self, first: Term, second: Term) -> Term {
         match self {
             Operator::Add => first + second,
             Operator::Multiply => first * second,

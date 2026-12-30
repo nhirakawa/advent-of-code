@@ -85,7 +85,7 @@ fn next_state(state: &Pots, rules: &[Rule]) -> Pots {
         let pots = state.get_at(index);
 
         for rule in rules {
-            if rule.matches(&pots) && rule.output == Pot::Plant {
+            if rule.matches(pots) && rule.output == Pot::Plant {
                 next_state.insert(index);
             }
         }
@@ -150,8 +150,8 @@ struct Rule {
 }
 
 impl Rule {
-    fn matches(&self, input: &[Pot; 5]) -> bool {
-        &self.input == input
+    fn matches(self, input: [Pot; 5]) -> bool {
+        self.input == input
     }
 }
 

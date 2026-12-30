@@ -80,7 +80,7 @@ fn find_scanner_position_and_true_beacon_locations(
 ) -> Option<(Coordinate, Vec<Coordinate>)> {
     // check all rotations
     for rotation in Rotation::all() {
-        let current_scanner = other.rotate(&rotation);
+        let current_scanner = other.rotate(rotation);
 
         for scanner_0_coordinate in known_coordinates {
             for scanner_1_coordinate in &current_scanner.beacons {
@@ -119,7 +119,7 @@ impl ScannerView {
         ScannerView { id, beacons }
     }
 
-    fn rotate(&self, rotation: &Rotation) -> ScannerView {
+    fn rotate(&self, rotation: Rotation) -> ScannerView {
         let beacons = self
             .beacons
             .iter()
@@ -151,7 +151,7 @@ impl Coordinate {
             + (self.z - other.z).unsigned_abs()
     }
 
-    fn rotate(&self, rotation: &Rotation) -> Coordinate {
+    fn rotate(&self, rotation: Rotation) -> Coordinate {
         let mut x = self.x;
         let mut y = self.y;
         let mut z = self.z;
@@ -353,7 +353,7 @@ mod tests {
 
         let rotation = Rotation::new(Negation::XYZ, CoordinateOrder::XZY);
 
-        let rotated = coordinate.rotate(&rotation);
+        let rotated = coordinate.rotate(rotation);
 
         assert_eq!(rotated, Coordinate::new(1, 3, 2));
     }

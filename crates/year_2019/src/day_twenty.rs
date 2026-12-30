@@ -126,11 +126,11 @@ impl PortalName {
         PortalName([a, b])
     }
 
-    fn is_start(&self) -> bool {
+    fn is_start(self) -> bool {
         self.0[0] == 'A' && self.0[1] == 'A'
     }
 
-    fn is_end(&self) -> bool {
+    fn is_end(self) -> bool {
         self.0[0] == 'Z' && self.0[1] == 'Z'
     }
 }

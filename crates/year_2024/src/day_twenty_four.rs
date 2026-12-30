@@ -338,14 +338,14 @@ mod model {
     }
 
     impl Value {
-        pub fn as_u8(&self) -> u8 {
+        pub fn as_u8(self) -> u8 {
             match self {
                 Value::Zero => 0,
                 Value::One => 1,
             }
         }
 
-        pub fn as_bool(&self) -> bool {
+        pub fn as_bool(self) -> bool {
             match self {
                 Value::Zero => false,
                 Value::One => true,

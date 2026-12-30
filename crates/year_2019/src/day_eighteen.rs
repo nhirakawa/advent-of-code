@@ -129,7 +129,7 @@ fn dijkstra(tiles: &Tiles, key_graph: &KeyGraph, target: Keychain) -> anyhow::Re
 struct Keychain(u32);
 
 impl Keychain {
-    fn or(&self, c: char) -> anyhow::Result<Self> {
+    fn or(self, c: char) -> anyhow::Result<Self> {
         if c.is_ascii_lowercase() {
             let shift = c as u8 - b'a';
             Ok(Self(self.0 | 1 << shift))
@@ -138,11 +138,11 @@ impl Keychain {
         }
     }
 
-    fn contains_all(&self, required: Keychain) -> bool {
+    fn contains_all(self, required: Keychain) -> bool {
         self.0 & required.0 == required.0
     }
 
-    fn contains(&self, c: char) -> bool {
+    fn contains(self, c: char) -> bool {
         c.is_ascii_lowercase() && self.0 & (1 << (c as u8 - b'a')) != 0
     }
 }
