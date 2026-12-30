@@ -63,7 +63,7 @@ fn build_height_map(grid: &[Row]) -> HeightMap {
 fn find_lowest_points(height_map: &HeightMap) -> HashSet<Coordinate> {
     let mut lowest_points = HashSet::new();
 
-    for ((x, y), height) in height_map.iter() {
+    for ((x, y), height) in height_map {
         let lower_than_surrounding = vec![
             height_map.get(&(x - 1, *y)),
             height_map.get(&(x + 1, *y)),

@@ -56,7 +56,7 @@ fn find_absolute_coordinates_for_scanners_and_beacons(
     known_coordinates.extend(&scanner_0.beacons);
 
     while known_scanner_locations.len() < scanners.len() {
-        for scanner in scanners.iter() {
+        for scanner in scanners {
             if known_scanner_locations.contains_key(&scanner.id) {
                 continue;
             }

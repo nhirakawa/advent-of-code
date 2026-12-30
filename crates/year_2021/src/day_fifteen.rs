@@ -29,7 +29,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 fn scale(grid: &Grid, scalar: usize) -> Grid {
     let mut new_grid = HashMap::new();
 
-    for (vertex, weight) in grid.grid.iter() {
+    for (vertex, weight) in &grid.grid {
         for x_multiplier in 0..scalar {
             let x_step = vertex.x + (grid.x_size * x_multiplier);
 

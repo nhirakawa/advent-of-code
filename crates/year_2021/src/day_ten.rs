@@ -36,7 +36,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let line_score: i64 = match &parse_result {
             LineResult::Autocompleted(chars) => {
                 let mut autocompletion_score = 0;
-                for c in chars.iter() {
+                for c in chars {
                     let character_score = match c {
                         ')' => 1,
                         ']' => 2,

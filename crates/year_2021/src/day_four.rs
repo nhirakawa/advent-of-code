@@ -99,7 +99,7 @@ struct BingoSubsystem {
 impl BingoSubsystem {
     fn call_numbers(&mut self) {
         for number in &self.numbers {
-            for bingo_card in self.bingo_cards.iter_mut() {
+            for bingo_card in &mut self.bingo_cards {
                 if bingo_card.is_winner() {
                     continue;
                 }

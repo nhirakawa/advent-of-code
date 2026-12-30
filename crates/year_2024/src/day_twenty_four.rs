@@ -285,7 +285,7 @@ mod output {
 
         dot.push_str("digraph G {\n");
 
-        for expression in expressions.iter() {
+        for expression in expressions {
             let gate_name = format!(
                 "{}_{}_{}",
                 expression.left_operand(),

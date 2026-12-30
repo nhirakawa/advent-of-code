@@ -131,7 +131,7 @@ fn parse_floor(s: &str) -> Vec<Component> {
 
 fn minimum_moves(initial: TestingFacility) -> Option<usize> {
     let mut start = initial;
-    for floor in start.floors.iter_mut() {
+    for floor in &mut start.floors {
         floor.sort();
     }
 

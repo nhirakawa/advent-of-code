@@ -93,7 +93,7 @@ fn get_minutes_slept_by_guard(records: &[Record]) -> HashMap<usize, HashMultiSet
 
     let mut minutes_slept_by_guard = HashMap::new();
 
-    for (guard_id, records) in records_by_guard.iter() {
+    for (guard_id, records) in &records_by_guard {
         if records.is_empty() {
             minutes_slept_by_guard.insert(*guard_id, HashMultiSet::new());
         } else {

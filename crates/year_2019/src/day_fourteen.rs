@@ -162,7 +162,7 @@ impl Reactor {
             .unwrap_or_else(|| panic!("could not get reaction for {}", output_name))
             .ensure_output(amount_needed);
 
-        for input in reaction.inputs.iter() {
+        for input in &reaction.inputs {
             debug!("producing {} as input for {}", input.name, output_name);
             let enough_input = self.produce(&input.name, input.quantity);
 
@@ -173,7 +173,7 @@ impl Reactor {
 
         // TODO - make this more robust
         // we may have accidentally consumed some intermediate resource when producing above - ensure again
-        for input in reaction.inputs.iter() {
+        for input in &reaction.inputs {
             debug!("producing {} as input for {}", input.name, output_name);
             let enough_input = self.produce(&input.name, input.quantity);
 
@@ -182,7 +182,7 @@ impl Reactor {
             }
         }
 
-        for input in reaction.inputs.iter() {
+        for input in &reaction.inputs {
             self.consume(&input.name, input.quantity);
         }
 

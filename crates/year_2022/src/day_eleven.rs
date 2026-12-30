@@ -80,7 +80,7 @@ impl KeepAwayGame {
 
         let mut modulo = 1;
 
-        for monkey in monkeys.iter() {
+        for monkey in &monkeys {
             inspected_items_by_monkey.insert(monkey.id, 0);
 
             modulo *= monkey.test.divisible_by;
@@ -125,7 +125,7 @@ impl KeepAwayGame {
                 }
             }
 
-            for monkey in self.monkeys.iter_mut() {
+            for monkey in &mut self.monkeys {
                 monkey.items.extend(&new_items_for_monkeys[monkey.id]);
             }
         }

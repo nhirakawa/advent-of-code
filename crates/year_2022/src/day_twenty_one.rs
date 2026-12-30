@@ -131,7 +131,7 @@ impl Equations {
     fn new(equations: Vec<Equation>) -> Equations {
         let mut results = HashMap::new();
 
-        for equation in equations.iter() {
+        for equation in &equations {
             if let Expression::Constant { value } = equation.expression {
                 results.insert(equation.result.clone(), value);
             }

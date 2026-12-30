@@ -52,8 +52,8 @@ impl Grid {
     fn squares(&self) -> u64 {
         let mut count = 0;
 
-        for top_left_corner in self.grid.iter() {
-            for top_right_corner in self.grid.iter() {
+        for top_left_corner in &self.grid {
+            for top_right_corner in &self.grid {
                 if top_left_corner == top_right_corner {
                     continue;
                 }

@@ -56,7 +56,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     while op_code_map.len() != 16 {
         let mut modification_made = false;
-        for (sample, valid_op_codes) in deduction_inputs.iter() {
+        for (sample, valid_op_codes) in &deduction_inputs {
             let op_code = sample.get_op_code();
 
             let valid_op_codes: HashSet<_> = valid_op_codes

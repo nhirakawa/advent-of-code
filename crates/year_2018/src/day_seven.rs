@@ -38,7 +38,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     ];
 
     for now in 0u16.. {
-        for worker in workers.iter_mut() {
+        for worker in &mut workers {
             if worker.finished_at <= now {
                 if worker.current_step != '-' {
                     debug!(

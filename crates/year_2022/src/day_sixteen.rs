@@ -122,7 +122,7 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
         if let Some(neighbors) = valves.graph.get(&current_state.current_label) {
             let opened_list = opened_set.iter().cloned().collect::<Vec<String>>();
 
-            for (neighbor, distance) in neighbors.iter() {
+            for (neighbor, distance) in neighbors {
                 let next_time = current_state.current_time + distance;
 
                 if next_time <= time_budget {

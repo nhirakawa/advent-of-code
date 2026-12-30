@@ -60,7 +60,7 @@ fn decode(segment_value: &SegmentOutput) -> usize {
 
     let mut signal_to_real_signals = HashMap::new();
 
-    for (signal, count) in counts_by_signal.iter() {
+    for (signal, count) in &counts_by_signal {
         if let Some(real_signal) = match *count {
             6 => Some(Signal::B),
             4 => Some(Signal::E),

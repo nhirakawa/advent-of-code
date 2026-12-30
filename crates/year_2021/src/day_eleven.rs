@@ -58,7 +58,7 @@ impl Grid {
         let mut after = HashMap::new();
 
         // increment all energy levels by 1
-        for ((x, y), energy_level) in self.grid.iter() {
+        for ((x, y), energy_level) in &self.grid {
             let next_energy_level = *energy_level + 1;
 
             debug!("{:?} is now {}", (x, y), next_energy_level);

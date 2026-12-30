@@ -27,7 +27,7 @@ fn calculate_gamma_and_epsilon(binary_numbers: &BinaryNumbers) -> (BinaryNumber,
         let mut ones = 0;
         let mut zeros = 0;
 
-        for number in binary_numbers.numbers.iter() {
+        for number in &binary_numbers.numbers {
             match number.get(index).unwrap() {
                 Bit::One => ones += 1,
                 Bit::Zero => zeros += 1,
@@ -96,7 +96,7 @@ fn life_support_rating_base(
     let mut ones = 0;
     let mut zeros = 0;
 
-    for number in binary_numbers.numbers.iter() {
+    for number in &binary_numbers.numbers {
         match number.get(index).unwrap() {
             Bit::One => ones += 1,
             Bit::Zero => zeros += 1,
@@ -114,7 +114,7 @@ fn life_support_rating_base(
 
     let mut numbers_to_keep = Vec::new();
 
-    for number in binary_numbers.numbers.iter() {
+    for number in &binary_numbers.numbers {
         if number.get(index).cloned().unwrap() == bit_to_keep {
             numbers_to_keep.push(number.clone());
         }

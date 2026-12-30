@@ -22,8 +22,8 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let mut max_magnitude = 0;
 
-    for first in numbers.iter() {
-        for second in numbers.iter() {
+    for first in &numbers {
+        for second in &numbers {
             if first == second {
                 continue;
             }
@@ -105,7 +105,7 @@ fn explode(number: &Number) -> Number {
     let mut applied_count = 0;
     let mut skip_next_closing_bracket = false;
 
-    for symbol in number.symbols.iter() {
+    for symbol in &number.symbols {
         if let Symbol::Comma = symbol {
             if last_placed != Symbol::Comma {
                 result.push(*symbol);
