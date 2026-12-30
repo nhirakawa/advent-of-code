@@ -112,7 +112,7 @@ fn convert_to_value(operand: &Operand, values: &HashMap<String, u16>) -> anyhow:
         Operand::Identifier(identifier) => values
             .get(identifier)
             .copied()
-            .ok_or_else(|| anyhow!("No value for {}", identifier)),
+            .ok_or_else(|| anyhow!("No value for {identifier}")),
         Operand::Number(number) => Ok(*number),
     }
 }

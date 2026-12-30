@@ -18,7 +18,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         };
 
         if score != 0 {
-            debug!("{:?}, score {}", parse_result, score);
+            debug!("{parse_result:?}, score {score}");
         }
 
         total_score += score;
@@ -49,7 +49,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                     autocompletion_score += character_score;
                 }
 
-                debug!("{:?}, score {}", parse_result, autocompletion_score);
+                debug!("{parse_result:?}, score {autocompletion_score}");
 
                 autocompletion_score
             }
@@ -63,7 +63,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     all_scores.sort_unstable();
 
-    debug!("scores {:?}", all_scores);
+    debug!("scores {all_scores:?}");
 
     let middle_score_index = all_scores.len() / 2;
     debug!(

@@ -20,7 +20,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
                 }
             }
             Err(e) => {
-                bail!("Failed to parse room: {}", e);
+                bail!("Failed to parse room: {e}");
             }
         }
     }

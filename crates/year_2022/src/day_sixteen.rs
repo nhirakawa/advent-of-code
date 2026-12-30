@@ -139,7 +139,7 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
         }
     }
 
-    info!("Looked at {} final states", number_of_final_states);
+    info!("Looked at {number_of_final_states} final states");
 
     final_states
 }

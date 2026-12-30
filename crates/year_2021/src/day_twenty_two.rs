@@ -74,7 +74,7 @@ impl FromStr for State {
         match s {
             "on" => Ok(State::On),
             "off" => Ok(State::Off),
-            _ => Err(anyhow!("Invalid state: {}", s)),
+            _ => Err(anyhow!("Invalid state: {s}")),
         }
     }
 }
@@ -268,10 +268,10 @@ fn parse_range(s: &str) -> anyhow::Result<RangeInclusive<isize>> {
         .ok_or(anyhow!("Input does not contain '..'"))?;
     let first = first
         .parse()
-        .with_context(|| format!("Input not a number: {}", first))?;
+        .with_context(|| format!("Input not a number: {first}"))?;
     let second = second
         .parse()
-        .with_context(|| format!("Input not a number: {}", second))?;
+        .with_context(|| format!("Input not a number: {second}"))?;
 
     let min = isize::min(first, second);
     let max = isize::max(first, second);

@@ -146,7 +146,7 @@ fn decode(segment_value: &SegmentOutput) -> usize {
             let value = value * multiplier;
             decoded_number += value;
         } else {
-            warn!("no value found for {}", new_signal);
+            warn!("no value found for {new_signal}");
         }
     }
 
@@ -194,7 +194,7 @@ impl Display for SegmentValue {
         let mut sorted: Vec<Signal> = self.signals.iter().copied().collect();
         sorted.sort();
         for signal in sorted {
-            write!(f, "{}", signal)?;
+            write!(f, "{signal}")?;
         }
 
         Ok(())

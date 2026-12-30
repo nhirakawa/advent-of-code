@@ -106,7 +106,7 @@ impl Display for PartOneKey {
             PartOneKey::Nine => '9',
         };
 
-        write!(f, "{}", c)
+        write!(f, "{c}")
     }
 }
 
@@ -185,7 +185,7 @@ impl Display for PartTwoKey {
             PartTwoKey::D => 'D',
         };
 
-        write!(f, "{}", c)
+        write!(f, "{c}")
     }
 }
 

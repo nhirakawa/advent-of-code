@@ -91,8 +91,8 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .copied()
         .ok_or(anyhow!("End of cycle not found"))?;
 
-    debug!("Height at start of cycle: {}", height_before_start_of_cycle);
-    debug!("Height at end of cycle: {}", height_after_end_of_cycle);
+    debug!("Height at start of cycle: {height_before_start_of_cycle}");
+    debug!("Height at end of cycle: {height_after_end_of_cycle}");
 
     let cycle_delta = height_after_end_of_cycle - height_before_start_of_cycle;
     debug!("Each cycle adds {cycle_delta} units of height");
@@ -152,7 +152,7 @@ impl TetrisGame {
         loop {
             let wind_direction = self.next_direction();
 
-            debug!("-- wind is blowing {:?}", wind_direction);
+            debug!("-- wind is blowing {wind_direction:?}");
 
             current_rock = self.blow_with_wind(&current_rock, wind_direction);
 

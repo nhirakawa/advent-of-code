@@ -104,7 +104,7 @@ fn parse_input(s: &str) -> Vec<i8> {
         .filter(|c| !c.is_empty())
         .map(|c| {
             c.parse::<i8>()
-                .unwrap_or_else(|_| panic!("could not parse {}", c))
+                .unwrap_or_else(|_| panic!("could not parse {c}"))
         })
         .collect_vec()
 }

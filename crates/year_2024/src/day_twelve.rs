@@ -22,8 +22,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
         if is_in_another_region {
             debug!(
-                "Skipping coordinate {:?} as it is in another region",
-                coordinate
+                "Skipping coordinate {coordinate:?} as it is in another region"
             );
             continue;
         }
@@ -69,8 +68,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         if is_in_another_region {
             debug!(
-                "Skipping coordinate {:?} as it is in another region",
-                coordinate
+                "Skipping coordinate {coordinate:?} as it is in another region"
             );
             continue;
         }
@@ -98,7 +96,7 @@ fn flood_search(coordinate: Coordinate, grid: &Grid) -> anyhow::Result<(Region, 
         .get(&coordinate)
         .ok_or_else(|| anyhow::anyhow!("No plot found at coordinate {coordinate:?}"))?;
 
-    debug!("Flood search at {:?} ({plot})", coordinate);
+    debug!("Flood search at {coordinate:?} ({plot})");
 
     let mut visited = HashSet::new();
     let mut seen = HashSet::new();

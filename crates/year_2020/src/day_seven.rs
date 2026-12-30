@@ -182,7 +182,7 @@ fn number(i: &str) -> IResult<&str, u32> {
 fn color(i: &str) -> IResult<&str, String> {
     let color = (alpha1, space, alpha1);
     let color = map(color, |(first, _, second)| (first, second));
-    let mut color = map(color, |(first, second)| format!("{} {}", first, second));
+    let mut color = map(color, |(first, second)| format!("{first} {second}"));
 
     color.parse(i)
 }

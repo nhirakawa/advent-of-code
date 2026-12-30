@@ -486,9 +486,7 @@ impl Tile {
 
         assert!(
             max_row == max_column,
-            "max row = {}, max column = {}",
-            max_row,
-            max_column
+            "max row = {max_row}, max column = {max_column}"
         );
 
         let length = max_row + 1;
@@ -768,7 +766,7 @@ mod tests {
     fn test_tile_display() {
         let tile = tile("Tile 2311:\n..##.#..#.\n##..#.....\n#...##..#.\n####.#...#\n##.##.###.\n##...#.###\n.#.#.#..##\n..#....#..\n###...#.#.\n..###..###").unwrap().1;
 
-        let display = format!("{}", tile);
+        let display = format!("{tile}");
 
         assert_eq!(
             display,

@@ -8,7 +8,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
     println!("Number of keys: {}", keys.len());
     println!("Number of locks: {}", locks.len());
-    println!("Number of combinations: {}", number_of_combinations);
+    println!("Number of combinations: {number_of_combinations}");
 
     let mut count = 0;
 

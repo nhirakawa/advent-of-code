@@ -297,7 +297,7 @@ fn all_hex(i: &str) -> ParseResult<'_, String> {
 fn hex_digit(i: &str) -> ParseResult<'_, String> {
     map(
         map_res(take(1_usize), |s: &str| u8::from_str_radix(s, 16)),
-        |int| format!("{:04b}", int),
+        |int| format!("{int:04b}"),
     )
     .parse(i)
 }

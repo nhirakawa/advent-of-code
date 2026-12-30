@@ -20,7 +20,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
     let enhanced = enhance(&scanner_output, 2);
 
-    debug!("{:?}", enhanced);
+    debug!("{enhanced:?}");
 
     Ok(enhanced.count_lit_pixels())
 }
@@ -36,7 +36,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 fn enhance(scanner_output: &ScannerOutput, count: usize) -> Image {
     let mut before = scanner_output.image_input.clone();
 
-    debug!("\n{:?}", before);
+    debug!("\n{before:?}");
 
     for iteration in 0..count {
         let default = if iteration % 2 == 0 {
@@ -55,7 +55,7 @@ fn enhance(scanner_output: &ScannerOutput, count: usize) -> Image {
                     continue;
                 }
 
-                trace!("visiting {},{}", x, y);
+                trace!("visiting {x},{y}");
 
                 let pixels = vec![
                     (x - 1, y - 1),
@@ -83,7 +83,7 @@ fn enhance(scanner_output: &ScannerOutput, count: usize) -> Image {
         }
         before = Image::new(after);
 
-        debug!("\n{:?}", before);
+        debug!("\n{before:?}");
     }
 
     before
@@ -178,7 +178,7 @@ impl Debug for Image {
                     Pixel::Light => "#",
                 };
 
-                write!(f, "{}", value)?;
+                write!(f, "{value}")?;
             }
             writeln!(f)?;
         }

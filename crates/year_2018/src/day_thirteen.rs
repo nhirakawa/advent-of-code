@@ -32,7 +32,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
         // Log every 100 moves or so
         if i % 100 == 0 {
-            debug!("=== After {} moves ===", i);
+            debug!("=== After {i} moves ===");
             for cart in &track.carts {
                 debug!("Cart {}: {} (tick {})", cart.id, cart.position, cart.tick);
             }
@@ -40,8 +40,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
         if let Some((position, tick)) = track.find_collision() {
             debug!(
-                "COLLISION DETECTED at move {} at position {} (tick {})",
-                i, position, tick
+                "COLLISION DETECTED at move {i} at position {position} (tick {tick})"
             );
             return Ok(position);
         }
@@ -58,7 +57,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         // Log every 100 moves or so
         if i % 100 == 0 {
-            debug!("=== After {} moves ===", i);
+            debug!("=== After {i} moves ===");
             for cart in &track.carts {
                 debug!("Cart {}: {} (tick {})", cart.id, cart.position, cart.tick);
             }
@@ -66,8 +65,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         if let Some((position, tick)) = track.find_collision() {
             debug!(
-                "COLLISION DETECTED at move {} at position {} (tick {})",
-                i, position, tick
+                "COLLISION DETECTED at move {i} at position {position} (tick {tick})"
             );
             track.remove_carts(&position);
         }
@@ -197,7 +195,7 @@ impl Display for Track {
                         CartDirection::Down => '↓',
                         CartDirection::Right => '→',
                     };
-                    write!(f, "{}", cart_char)?;
+                    write!(f, "{cart_char}")?;
                 } else if let Some(segment) = self.segments.get(&pos) {
                     let segment_char = match segment.shape {
                         TrackSegmentShape::Vertical => '│',
@@ -206,7 +204,7 @@ impl Display for Track {
                         TrackSegmentShape::LeftToRightRising => '┘', // connects bottom-left to top-right
                         TrackSegmentShape::LeftToRightFalling => '┐', // connects top-left to bottom-right
                     };
-                    write!(f, "{}", segment_char)?;
+                    write!(f, "{segment_char}")?;
                 } else {
                     write!(f, " ")?;
                 }
@@ -637,7 +635,7 @@ mod tests {
     #[test]
     fn test_position_display() {
         let pos = Position { x: 42, y: 13 };
-        assert_eq!(format!("{}", pos), "42,13");
+        assert_eq!(format!("{pos}"), "42,13");
     }
 
     #[test]

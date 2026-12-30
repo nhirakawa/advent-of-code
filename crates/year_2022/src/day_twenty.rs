@@ -56,32 +56,32 @@ fn mix_once(
     sequence: &NumberAndOriginalIndices,
     number_to_mix: &NumberAndOriginalIndex,
 ) -> NumberAndOriginalIndices {
-    debug!("mixing {:?}", sequence);
+    debug!("mixing {sequence:?}");
 
     let current_index = sequence.index_of(number_to_mix);
 
-    debug!("current index {}", current_index);
+    debug!("current index {current_index}");
 
     let mut updated = sequence.numbers.clone();
 
     updated.rotate_left(current_index);
 
-    debug!("rotated left {}", current_index);
-    debug!("{:?}", updated);
+    debug!("rotated left {current_index}");
+    debug!("{updated:?}");
 
     let front = updated.pop_front();
 
-    debug!("{:?}", front);
+    debug!("{front:?}");
 
     let amount_to_rotate = number_to_mix.number.rem_euclid(sequence.len() as isize - 1);
 
     updated.rotate_left(amount_to_rotate as usize);
 
-    debug!("rotated left {}", amount_to_rotate);
+    debug!("rotated left {amount_to_rotate}");
 
     updated.push_front(*number_to_mix);
 
-    debug!("{:?}", updated);
+    debug!("{updated:?}");
 
     NumberAndOriginalIndices::new(updated)
 }
@@ -501,7 +501,7 @@ mod tests {
 
         rotated.rotate_left(4_usize.rem_euclid(rotated.len()));
 
-        info!("{:?}", rotated);
+        info!("{rotated:?}");
     }
 
     #[test]

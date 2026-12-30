@@ -50,7 +50,7 @@ impl Grid {
     }
 
     fn step(&mut self) -> usize {
-        debug!("before {}", self);
+        debug!("before {self}");
 
         let mut queue = VecDeque::new();
         let mut seen = HashSet::new();
@@ -90,14 +90,13 @@ impl Grid {
             for coordinates in potential_neighbor_coordinates {
                 if let Some(current_energy_level) = after.get_mut(&coordinates) {
                     debug!(
-                        "incrementing energy of {:?} because its neighbor flashed",
-                        coordinates
+                        "incrementing energy of {coordinates:?} because its neighbor flashed"
                     );
 
                     *current_energy_level += 1;
 
                     if *current_energy_level > 9 && seen.insert(coordinates) {
-                        debug!("enqueueing {:?} because it flashed", coordinates);
+                        debug!("enqueueing {coordinates:?} because it flashed");
                         queue.push_back(coordinates);
                     }
                 }
@@ -141,7 +140,7 @@ impl From<Vec<Vec<u8>>> for Grid {
 
 impl Debug for Grid {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self)
+        write!(f, "{self}")
     }
 }
 
@@ -152,7 +151,7 @@ impl Display for Grid {
         for x in 0..=self.max_x {
             for y in 0..=self.max_y {
                 let energy = self.grid[&(x, y)];
-                write!(f, "{}", energy)?;
+                write!(f, "{energy}")?;
             }
 
             writeln!(f)?;

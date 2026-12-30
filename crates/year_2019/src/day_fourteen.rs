@@ -33,8 +33,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let midpoint = ((upper_bound - lower_bound) / 2) + lower_bound;
 
         debug!(
-            "lower: {},  mid: {}, upper: {}",
-            lower_bound, midpoint, upper_bound
+            "lower: {lower_bound},  mid: {midpoint}, upper: {upper_bound}"
         );
 
         let mut reactor =
@@ -42,7 +41,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         let was_produced_midpoint = reactor.produce_fuel(midpoint);
 
-        debug!("can produce {} fuel: {}", midpoint, was_produced_midpoint);
+        debug!("can produce {midpoint} fuel: {was_produced_midpoint}");
 
         if was_produced_midpoint {
             lower_bound = midpoint;
@@ -51,7 +50,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         }
     }
 
-    debug!("upper: {}, lower: {}", upper_bound, lower_bound);
+    debug!("upper: {upper_bound}, lower: {lower_bound}");
 
     debug!(
         "can produce for {}: {}",
@@ -138,7 +137,7 @@ impl Reactor {
             .unwrap_or(Quantity::Limited(0));
 
         if available_quantity.has_required_amount(amount) {
-            debug!("{} {} already available", amount, output_name);
+            debug!("{amount} {output_name} already available");
             return true;
         }
 
@@ -152,14 +151,13 @@ impl Reactor {
         let amount_needed = available_quantity.get_amount_missing(amount).unwrap();
 
         debug!(
-            "{} {} needed and {:?} {} already exists - need {} {}",
-            amount, output_name, available_quantity, output_name, amount_needed, output_name
+            "{amount} {output_name} needed and {available_quantity:?} {output_name} already exists - need {amount_needed} {output_name}"
         );
 
         let reaction = self
             .reactions_by_output_name
             .get(output_name)
-            .unwrap_or_else(|| panic!("could not get reaction for {}", output_name))
+            .unwrap_or_else(|| panic!("could not get reaction for {output_name}"))
             .ensure_output(amount_needed);
 
         for input in &reaction.inputs {
@@ -189,8 +187,7 @@ impl Reactor {
         // this is wrong - we may produce more than what we need
         let new_available_reactant = &available_quantity + reaction.output.quantity;
         debug!(
-            "{:?} {} was just produced",
-            new_available_reactant, output_name
+            "{new_available_reactant:?} {output_name} was just produced"
         );
         self.available_reactants
             .insert(output_name.to_string(), new_available_reactant);
@@ -202,8 +199,7 @@ impl Reactor {
         let available_quantity = self.available_reactants.get(name).copied().unwrap();
 
         debug!(
-            "consuming {} {}, {:?} {} available",
-            amount, name, available_quantity, name
+            "consuming {amount} {name}, {available_quantity:?} {name} available"
         );
 
         let new_available_reactant = &available_quantity - amount;
@@ -264,7 +260,7 @@ impl Debug for Quantity {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Quantity::Unlimited => write!(f, "Unlimited"),
-            Quantity::Limited(amount) => write!(f, "{}", amount),
+            Quantity::Limited(amount) => write!(f, "{amount}"),
         }
     }
 }
@@ -328,7 +324,7 @@ impl Display for Reaction {
         let inputs = self
             .inputs
             .iter()
-            .map(|f| format!("{}", f))
+            .map(|f| format!("{f}"))
             .collect::<Vec<String>>()
             .join(", ");
 

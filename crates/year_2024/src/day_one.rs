@@ -40,7 +40,7 @@ fn parse_numbers(input: &str) -> anyhow::Result<(Vec<u32>, Vec<u32>)> {
         let tokens = line.split_whitespace().collect_vec();
 
         if tokens.len() != 2 {
-            bail!("Could not parse line: {}", line);
+            bail!("Could not parse line: {line}");
         }
 
         let left_token = tokens[0].parse::<u32>().map_err(anyhow::Error::from)?;

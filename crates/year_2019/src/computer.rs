@@ -330,7 +330,7 @@ impl Computer {
                 Instruction::AdjustRelativeBase { only }
             }
             99 => Instruction::Halt,
-            _ => panic!("Could not interpret {:?} as an instruction", op_code),
+            _ => panic!("Could not interpret {op_code:?} as an instruction"),
         }
     }
 
@@ -368,7 +368,7 @@ impl Computer {
 
                 Parameter::Relative(parameter)
             }
-            _ => panic!("{} is not a valid parameter mode", mode),
+            _ => panic!("{mode} is not a valid parameter mode"),
         }
     }
 

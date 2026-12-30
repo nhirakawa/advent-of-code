@@ -41,7 +41,7 @@ fn find_hash_with_leading_zeros<I: IntoIterator<Item = usize>>(
     numbers: I,
 ) -> anyhow::Result<usize> {
     for i in numbers {
-        let digest = md5::compute(format!("{}{}", input, i)).0;
+        let digest = md5::compute(format!("{input}{i}")).0;
         if leading_zeros.matches(&digest) {
             return Ok(i);
         }

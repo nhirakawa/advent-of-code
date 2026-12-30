@@ -186,7 +186,7 @@ impl Display for BinaryNumber {
             .collect::<Vec<&str>>()
             .join("");
 
-        write!(f, "{}", bit_string)
+        write!(f, "{bit_string}")
     }
 }
 

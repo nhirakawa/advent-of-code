@@ -127,7 +127,7 @@ fn powerset_modifiers(floating_bits: &[usize]) -> HashSet<u64> {
 }
 
 fn integer_to_binary_string(integer: u64) -> String {
-    format!("{:036b}", integer)
+    format!("{integer:036b}")
 }
 
 #[derive(Debug, PartialEq, Copy, Clone)]

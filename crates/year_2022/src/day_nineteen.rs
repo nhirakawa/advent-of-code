@@ -86,7 +86,7 @@ fn search_state_space(blueprint: &Blueprint, time_remaining: usize) -> usize {
                 debug!("found search state for {resource:?}");
                 queue.push_back(next_state);
             } else {
-                debug!("no search state for {:?}", resource);
+                debug!("no search state for {resource:?}");
             }
         }
     }

@@ -63,8 +63,7 @@ fn fold(coordinates: &HashSet<Coordinate>, instruction: &FoldInstruction) -> Has
             FoldInstruction::Horizontal(y) => {
                 let absolute_distance = usize::max(*y, coordinate.y) - usize::min(*y, coordinate.y);
                 debug!(
-                    "distance: {}, y={}, point: {:?}",
-                    absolute_distance, y, coordinate
+                    "distance: {absolute_distance}, y={y}, point: {coordinate:?}"
                 );
                 let new_y = y - absolute_distance;
                 Coordinate {
@@ -75,8 +74,7 @@ fn fold(coordinates: &HashSet<Coordinate>, instruction: &FoldInstruction) -> Has
             FoldInstruction::Vertical(x) => {
                 let absolute_distance = usize::max(*x, coordinate.x) - usize::min(*x, coordinate.x);
                 debug!(
-                    "distance: {}, x={}, point: {:?}",
-                    absolute_distance, x, coordinate
+                    "distance: {absolute_distance}, x={x}, point: {coordinate:?}"
                 );
                 let new_x = x - absolute_distance;
                 Coordinate {

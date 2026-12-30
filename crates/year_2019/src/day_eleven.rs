@@ -120,7 +120,7 @@ impl From<computer::Data> for Color {
         match value {
             0 => Color::Black,
             1 => Color::White,
-            _ => panic!("cannot convert {} to color", value),
+            _ => panic!("cannot convert {value} to color"),
         }
     }
 }
@@ -145,7 +145,7 @@ impl From<computer::Data> for Turn {
         match data {
             0 => Turn::Left,
             1 => Turn::Right,
-            _ => panic!("Could not convert {} to Turn", data),
+            _ => panic!("Could not convert {data} to Turn"),
         }
     }
 }

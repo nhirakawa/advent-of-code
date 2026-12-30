@@ -68,7 +68,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
             let index = (h * WIDTH) + w;
             let pixel = pixels
                 .get(&index)
-                .ok_or_else(|| anyhow!("no entry found for {}", index))?;
+                .ok_or_else(|| anyhow!("no entry found for {index}"))?;
 
             if *pixel == 1 {
                 combined.push("\u{2588}");

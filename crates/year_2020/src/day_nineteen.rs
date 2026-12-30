@@ -32,17 +32,16 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let new_rule_eleven = (1..=4)
         .map(|i| {
             format!(
-                "(({}{{{}}})({}{{{}}}))",
-                rule_forty_two, i, rule_thirty_one, i
+                "(({rule_forty_two}{{{i}}})({rule_thirty_one}{{{i}}}))"
             )
         })
         .collect::<Vec<String>>()
         .join("|");
-    let new_rule_eleven = format!("({})", new_rule_eleven);
+    let new_rule_eleven = format!("({new_rule_eleven})");
 
-    let new_rule_eight = format!("({}+)", rule_forty_two);
+    let new_rule_eight = format!("({rule_forty_two}+)");
 
-    let new_rule_zero = format!("^({})({})$", new_rule_eight, new_rule_eleven);
+    let new_rule_zero = format!("^({new_rule_eight})({new_rule_eleven})$");
 
     let regex = Regex::new(&new_rule_zero).unwrap();
 

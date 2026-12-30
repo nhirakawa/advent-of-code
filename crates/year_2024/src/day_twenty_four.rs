@@ -50,7 +50,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 }
 
 fn check_bit_gates(bit: u8, expressions: &[Expression]) -> anyhow::Result<HashSet<Wire>> {
-    println!("Checking bit {}", bit);
+    println!("Checking bit {bit}");
 
     let mut wires = HashSet::new();
 
@@ -413,7 +413,7 @@ mod model {
 
                     let b = b.to_digit(10).unwrap();
                     let c = c.to_digit(10).unwrap();
-                    format!("{}{}", b, c).parse().ok()
+                    format!("{b}{c}").parse().ok()
                 }
                 Self::InputX(u) => Some(*u),
                 Self::InputY(u) => Some(*u),
@@ -426,10 +426,10 @@ mod model {
             match self {
                 Wire::Literal(name) => {
                     let [a, b, c] = name;
-                    write!(f, "{}{}{}", a, b, c)
+                    write!(f, "{a}{b}{c}")
                 }
-                Wire::InputX(u) => write!(f, "x{}", u),
-                Wire::InputY(u) => write!(f, "y{}", u),
+                Wire::InputX(u) => write!(f, "x{u}"),
+                Wire::InputY(u) => write!(f, "y{u}"),
             }
         }
     }

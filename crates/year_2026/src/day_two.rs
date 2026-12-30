@@ -140,7 +140,7 @@ impl TryFrom<char> for Color {
             'g' => Ok(Color::Green),
             'b' => Ok(Color::Blue),
             'v' => Ok(Color::Violet),
-            _ => Err(anyhow!("Invalid color: {}", value)),
+            _ => Err(anyhow!("Invalid color: {value}")),
         }
     }
 }

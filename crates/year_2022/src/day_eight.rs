@@ -82,7 +82,7 @@ impl Grid {
     }
 
     fn is_visible(&self, coordinate: &(usize, usize)) -> bool {
-        debug!("Checking {:?}", coordinate);
+        debug!("Checking {coordinate:?}");
         let current_value = *self.heights_by_coordinate.get(coordinate).unwrap();
 
         if self.is_edge(coordinate) {
@@ -149,7 +149,7 @@ impl Grid {
     fn score_visible_trees(&self, coordinate: &(usize, usize)) -> usize {
         let current_height = *self.heights_by_coordinate.get(coordinate).unwrap();
 
-        debug!("checking {:?}, height {current_height}", coordinate);
+        debug!("checking {coordinate:?}, height {current_height}");
 
         if self.is_edge(coordinate) {
             return 0;

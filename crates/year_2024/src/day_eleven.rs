@@ -80,7 +80,7 @@ impl Stone {
 fn parse_stones(input: &str) -> anyhow::Result<Stones> {
     for num in input.split_whitespace() {
         if num.parse::<EngravedInteger>().is_err() {
-            bail!("Invalid stone: {}", num);
+            bail!("Invalid stone: {num}");
         }
     }
 

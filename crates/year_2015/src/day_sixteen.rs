@@ -217,11 +217,11 @@ mod parse {
     fn parse_line(line: &str) -> anyhow::Result<AuntSue> {
         let (sue, attributes) = line
             .split_once(": ")
-            .ok_or(anyhow!("Invalid input: '{}'", line))?;
+            .ok_or(anyhow!("Invalid input: '{line}'"))?;
 
         let id = sue
             .split_once(' ')
-            .ok_or(anyhow!("Invalid input: '{}'", line))?
+            .ok_or(anyhow!("Invalid input: '{line}'"))?
             .1;
 
         let id = id.parse::<usize>()?;
@@ -233,7 +233,7 @@ mod parse {
             .map(|attribute| {
                 let (key, value) = attribute
                     .split_once(": ")
-                    .ok_or(anyhow!("Invalid input: '{}'", line))?;
+                    .ok_or(anyhow!("Invalid input: '{line}'"))?;
 
                 let value = value.parse::<usize>()?;
 

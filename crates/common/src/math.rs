@@ -218,9 +218,9 @@ pub mod geom {
 
             write!(f, "(")?;
             if let Some(first) = iter.next() {
-                write!(f, "{}", first)?;
+                write!(f, "{first}")?;
                 for coord in iter {
-                    write!(f, ", {}", coord)?;
+                    write!(f, ", {coord}")?;
                 }
             }
             write!(f, ")")
@@ -311,7 +311,7 @@ pub mod geom {
         fn from_str(s: &str) -> Result<Self, Self::Err> {
             let (x, y) = s
                 .split_once(',')
-                .ok_or_else(|| anyhow::anyhow!("Invalid coordinate: {}", s))?;
+                .ok_or_else(|| anyhow::anyhow!("Invalid coordinate: {s}"))?;
             let x = x
                 .trim()
                 .parse()

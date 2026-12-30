@@ -47,7 +47,7 @@ fn directions(input: &str) -> anyhow::Result<Vec<Direction>> {
         } {
             directions.push(direction);
         } else {
-            bail!("Invalid character in input: {}", c);
+            bail!("Invalid character in input: {c}");
         }
     }
 

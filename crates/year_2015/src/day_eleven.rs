@@ -43,7 +43,7 @@ mod model {
     impl Password {
         pub fn from_str(s: &str) -> anyhow::Result<Password> {
             if s.len() != 8 {
-                bail!("Password {} is not 8 characters long", s);
+                bail!("Password {s} is not 8 characters long");
             }
 
             let mut password = [0; 8];

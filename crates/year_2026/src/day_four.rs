@@ -79,7 +79,7 @@ impl Display for BarcodeColor {
             BarcodeColor::Blue => 'b',
             BarcodeColor::Violet => 'v',
         };
-        write!(f, "{}", c)
+        write!(f, "{c}")
     }
 }
 
@@ -166,7 +166,7 @@ impl FromStr for Barcode {
 impl Display for Barcode {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         for color in &self.0 {
-            write!(f, "{}", color)?;
+            write!(f, "{color}")?;
         }
         Ok(())
     }

@@ -67,9 +67,7 @@ fn change_in_happiness(attendees: &[&&str], preferences: &[Preference]) -> anyho
                 })
                 .map(|preference| preference.happiness())
                 .ok_or(anyhow!(
-                    "Preference not found for attendee={}, neighbor={}",
-                    attendee,
-                    neighbor_before
+                    "Preference not found for attendee={attendee}, neighbor={neighbor_before}"
                 ))?
         };
 
@@ -89,9 +87,7 @@ fn change_in_happiness(attendees: &[&&str], preferences: &[Preference]) -> anyho
                 })
                 .map(|preference| preference.happiness())
                 .ok_or(anyhow!(
-                    "Preference not found for attendee={}, neighbor={}",
-                    attendee,
-                    neighbor_after
+                    "Preference not found for attendee={attendee}, neighbor={neighbor_after}"
                 ))?
         };
 

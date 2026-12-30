@@ -35,7 +35,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                         std::cmp::Ordering::Greater
                     }
                 } else {
-                    panic!("No rule found for {} and {}", a, b);
+                    panic!("No rule found for {a} and {b}");
                 }
             });
 

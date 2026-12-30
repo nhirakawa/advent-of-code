@@ -48,7 +48,7 @@ fn get_common_item_type_from_rucksacks(rucksacks: &[Rucksack]) -> char {
         .iter()
         .next()
         .and_then(|s| s.iter().copied().next())
-        .unwrap_or_else(|| panic!("could not find common item type for {:?}", rucksacks))
+        .unwrap_or_else(|| panic!("could not find common item type for {rucksacks:?}"))
 }
 
 #[derive(Debug)]

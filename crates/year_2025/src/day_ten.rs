@@ -195,7 +195,7 @@ mod model {
             match s {
                 "." => Ok(Light::Off),
                 "#" => Ok(Light::On),
-                _ => Err(anyhow!("Unknown light: {}", s)),
+                _ => Err(anyhow!("Unknown light: {s}")),
             }
         }
     }

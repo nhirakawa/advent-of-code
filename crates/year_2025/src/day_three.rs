@@ -93,7 +93,7 @@ impl FromStr for BatteryBank {
 
         for b in s.as_bytes() {
             if !(0x30..=0x39).contains(b) {
-                bail!("Invalid joltage - {}", b);
+                bail!("Invalid joltage - {b}");
             }
 
             batteries.push(b - 0x30);

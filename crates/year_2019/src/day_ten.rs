@@ -31,7 +31,7 @@ fn vaporize(
     for (key, value) in asteroids_by_normalized_vector {
         let angle = calculate_angle(&(0, 0), &key);
 
-        trace!("({}) {:?}", angle, value);
+        trace!("({angle}) {value:?}");
 
         for (index, value) in value.into_iter().enumerate() {
             let modifier = (index * 360) as f32;
@@ -48,10 +48,7 @@ fn vaporize(
 
     for (index, (angle, asteroid)) in asteroids_with_angle.iter().enumerate() {
         trace!(
-            "[{}] {:?} is at angle of {} degrees",
-            index,
-            asteroid,
-            angle
+            "[{index}] {asteroid:?} is at angle of {angle} degrees"
         );
     }
 
@@ -73,10 +70,7 @@ fn group_asteroids_by_normalized_vector(
         let normalized_direction = normalize_direction(source, asteroid);
 
         trace!(
-            "{:?} -> {:?} => {:?}",
-            source,
-            asteroid,
-            normalized_direction
+            "{source:?} -> {asteroid:?} => {normalized_direction:?}"
         );
 
         asteroids_by_normalized_vector

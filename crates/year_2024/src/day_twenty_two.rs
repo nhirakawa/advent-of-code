@@ -157,7 +157,7 @@ impl TryFrom<u128> for Digit {
             7 => Ok(Self::Seven),
             8 => Ok(Self::Eight),
             9 => Ok(Self::Nine),
-            _ => bail!("Invalid digit: {}", value),
+            _ => bail!("Invalid digit: {value}"),
         }
     }
 }
@@ -167,7 +167,7 @@ fn parse(input: &str) -> anyhow::Result<Vec<u128>> {
         .lines()
         .map(|line| {
             line.parse::<u128>()
-                .map_err(|_| anyhow::anyhow!("Failed to parse line: {}", line))
+                .map_err(|_| anyhow::anyhow!("Failed to parse line: {line}"))
         })
         .collect()
 }

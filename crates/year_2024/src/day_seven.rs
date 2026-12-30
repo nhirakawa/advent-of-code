@@ -103,7 +103,7 @@ fn is_equation_true_recursive(
 }
 
 fn concatenate(a: Operand, b: Operand) -> Operand {
-    format!("{}{}", a, b).parse().unwrap()
+    format!("{a}{b}").parse().unwrap()
 }
 
 type TestValue = u64;

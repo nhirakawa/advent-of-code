@@ -19,7 +19,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let all_paths = search(&graph, false);
 
     for path in &all_paths {
-        debug!("part 1 {}", path);
+        debug!("part 1 {path}");
     }
 
     Ok(all_paths.len())
@@ -31,7 +31,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let all_paths = search(&graph, true);
 
     for path in &all_paths {
-        debug!("part 2 {}", path);
+        debug!("part 2 {path}");
     }
 
     Ok(all_paths.len())
@@ -210,7 +210,7 @@ impl Display for Vertex {
             Vertex::SmallCave(name) | Vertex::LargeCave(name) => name,
         };
 
-        write!(f, "{}", s)
+        write!(f, "{s}")
     }
 }
 

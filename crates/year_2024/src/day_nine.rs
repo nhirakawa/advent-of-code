@@ -38,15 +38,14 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let size = range_of_block.end() - range_of_block.start() + 1;
 
         debug!(
-            "Moving file {} with size {} ({:?})",
-            id, size, range_of_block
+            "Moving file {id} with size {size} ({range_of_block:?})"
         );
 
         if let Some(range) = find_free_space(&range_of_block, &blocks) {
-            debug!("Found free space: {:?}", range);
+            debug!("Found free space: {range:?}");
             blocks = move_file(*id, range_of_block, range, &blocks);
         } else {
-            debug!("No free space found for file {}", id);
+            debug!("No free space found for file {id}");
         }
     }
 

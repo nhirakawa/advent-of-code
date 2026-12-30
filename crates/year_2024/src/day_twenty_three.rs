@@ -152,7 +152,7 @@ fn parse(input: &str) -> anyhow::Result<LanParty> {
     for (line_number, line) in input.lines().enumerate() {
         let (first, second) = line
             .split_once('-')
-            .ok_or(anyhow!("Could not parse line {}", line_number))?;
+            .ok_or(anyhow!("Could not parse line {line_number}"))?;
 
         let first = Computer::from_str(first)?;
         let second = Computer::from_str(second)?;

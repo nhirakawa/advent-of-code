@@ -61,7 +61,7 @@ fn breadth_first_search(
         }
 
         distances.insert(coordinate, cost);
-        debug!("checking {:?}", coordinate);
+        debug!("checking {coordinate:?}");
 
         [
             Direction::North,
@@ -173,7 +173,7 @@ impl Robot {
             }
 
             if status == Status::Open || status == Status::OxygenSystem {
-                debug!("moving {:?} to {:?}", direction, next_position);
+                debug!("moving {direction:?} to {next_position:?}");
 
                 self.moves.push((self.current_position, direction));
                 self.current_position = next_position;
@@ -189,8 +189,7 @@ impl Robot {
                 Direction::East => Direction::West,
             };
             debug!(
-                "robot is stuck - moving {:?} back to {:?}",
-                reverse_direction, last_position
+                "robot is stuck - moving {reverse_direction:?} back to {last_position:?}"
             );
             self.navigator.advance(reverse_direction);
             self.current_position = last_position;

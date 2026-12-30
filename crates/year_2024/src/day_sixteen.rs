@@ -372,7 +372,7 @@ fn parse_map(input: &str) -> anyhow::Result<Map> {
                     tiles.insert(coordinate);
                 }
                 '#' => {}
-                _ => bail!("Invalid character found: {}", c),
+                _ => bail!("Invalid character found: {c}"),
             }
         }
     }

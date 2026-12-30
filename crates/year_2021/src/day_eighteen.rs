@@ -73,18 +73,18 @@ fn add(first: &Number, second: &Number) -> Number {
 
 fn reduce(number: &Number) -> Number {
     let mut before = number.clone();
-    debug!("reducing {:?}", before);
+    debug!("reducing {before:?}");
     loop {
         let after = explode(&before);
         if before != after {
-            debug!("exploded {:?}", after);
+            debug!("exploded {after:?}");
             before = after;
             continue;
         }
 
         let after = split(&after);
         if before != after {
-            debug!("split    {:?}", after);
+            debug!("split    {after:?}");
             before = after;
             continue;
         }
@@ -135,12 +135,11 @@ fn explode(number: &Number) -> Number {
 
                     // look back to find a number
                     while let Some(popped) = result.pop() {
-                        debug!("checking {}", popped);
+                        debug!("checking {popped}");
                         if let Symbol::Number(left_number) = popped {
                             let new_left_number = left_number + current_number;
                             debug!(
-                                "found left number {}, new combined number is {}",
-                                left_number, new_left_number
+                                "found left number {left_number}, new combined number is {new_left_number}"
                             );
                             stack.push(Symbol::Number(new_left_number));
                             break;
@@ -291,14 +290,14 @@ impl core::fmt::Debug for Symbol {
             Self::OpenBracket => write!(f, "["),
             Self::CloseBracket => write!(f, "]"),
             Self::Comma => write!(f, ","),
-            Self::Number(number) => write!(f, "{}", number),
+            Self::Number(number) => write!(f, "{number}"),
         }
     }
 }
 
 impl Display for Symbol {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self)
+        write!(f, "{self:?}")
     }
 }
 

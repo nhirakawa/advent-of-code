@@ -92,7 +92,7 @@ impl FromStr for Shape {
         let first = first.trim();
 
         if !first.ends_with(':') {
-            bail!("Could not parse ID line: {}", first);
+            bail!("Could not parse ID line: {first}");
         }
 
         let index_of_colon = first
@@ -113,7 +113,7 @@ impl FromStr for Shape {
                 } else if b == b'.' {
                     shape[index] = false;
                 } else {
-                    bail!("Unexpected character: {}", line);
+                    bail!("Unexpected character: {line}");
                 }
                 index += 1;
             }

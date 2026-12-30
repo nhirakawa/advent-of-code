@@ -5,7 +5,7 @@ use log::{debug, trace};
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let ingredients = parse::parse(input)?;
 
-    debug!("Ingredients: {:?}", ingredients);
+    debug!("Ingredients: {ingredients:?}");
 
     let max_score = mix_ingredients(&ingredients, &CalorieConstraint::None);
 
@@ -15,7 +15,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let ingredients = parse::parse(input)?;
 
-    debug!("Ingredients: {:?}", ingredients);
+    debug!("Ingredients: {ingredients:?}");
 
     let max_score = mix_ingredients(&ingredients, &CalorieConstraint::MealReplacement);
 
@@ -43,7 +43,7 @@ fn mix_ingredients(ingredients: &[Ingredient], calorire_constraint: &CalorieCons
             continue;
         }
 
-        trace!("Evaluating {:?}", state);
+        trace!("Evaluating {state:?}");
 
         if state.remaining_teaspoons == 0 {
             let score = calculate_score(&state.counts, ingredients, calorire_constraint);
@@ -85,7 +85,7 @@ fn calculate_score(
     // TODO(debt) - return a Result (through mix_ingredients) and use ensure!
     assert_eq!(total_count, 100);
 
-    trace!("Counts: {:?}", counts);
+    trace!("Counts: {counts:?}");
 
     let mut total_capacity = 0;
     let mut total_durability = 0;
@@ -114,10 +114,10 @@ fn calculate_score(
     let total_flavor = i32::max(total_flavor, 0);
     let total_texture = i32::max(total_texture, 0);
 
-    trace!("Capacity: {}", total_capacity);
-    trace!("Durability: {}", total_durability);
-    trace!("Flavor: {}", total_flavor);
-    trace!("Texture: {}", total_texture);
+    trace!("Capacity: {total_capacity}");
+    trace!("Durability: {total_durability}");
+    trace!("Flavor: {total_flavor}");
+    trace!("Texture: {total_texture}");
 
     total_capacity * total_durability * total_flavor * total_texture
 }
@@ -163,7 +163,7 @@ mod parse {
         for line in input.lines() {
             let (name, rest) = line
                 .split_once(": ")
-                .ok_or(anyhow!("Could not extract name from {}", line))?;
+                .ok_or(anyhow!("Could not extract name from {line}"))?;
 
             let properties = rest.split(", ").collect::<Vec<_>>();
 

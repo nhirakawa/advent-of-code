@@ -131,7 +131,7 @@ fn parse_grid(input: &str) -> anyhow::Result<(Trailheads, Grid)> {
                 '7' => Height::Seven,
                 '8' => Height::Eight,
                 '9' => Height::Nine,
-                _ => bail!("Invalid height found at line {}, column {}: '{}'", y, x, c),
+                _ => bail!("Invalid height found at line {y}, column {x}: '{c}'"),
             };
 
             grid.insert((x, y), height);

@@ -21,10 +21,10 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let count_of_ar = molecule.matches("Ar").count();
     let count_of_y = molecule.matches('Y').count();
 
-    println!("number of elements: {}", number_of_elements);
-    println!("count_of_rn: {}", count_of_rn);
-    println!("count_of_ar: {}", count_of_ar);
-    println!("count_of_y: {}", count_of_y);
+    println!("number of elements: {number_of_elements}");
+    println!("count_of_rn: {count_of_rn}");
+    println!("count_of_ar: {count_of_ar}");
+    println!("count_of_y: {count_of_y}");
 
     let result = number_of_elements - count_of_rn - count_of_ar - (2 * count_of_y) - 1;
 
