@@ -250,13 +250,15 @@ impl FromStr for Node {
 }
 
 fn parse_size(s: &str) -> anyhow::Result<u32> {
-    s.strip_suffix("T")
-        .ok_or(anyhow!("Could not strip unit from '{s}'"))
-        .and_then(|s| s.parse().map_err(anyhow::Error::from))
+    let s = s
+        .strip_suffix("T")
+        .ok_or(anyhow!("Could not strip unit from '{s}'"))?;
+    Ok(s.parse()?)
 }
 
 fn parse_percentage(s: &str) -> anyhow::Result<u32> {
-    s.strip_suffix("%")
-        .ok_or(anyhow!("Could not strip % from '{s}'"))
-        .and_then(|s| s.parse().map_err(anyhow::Error::from))
+    let s = s
+        .strip_suffix("%")
+        .ok_or(anyhow!("Could not strip % from '{s}'"))?;
+    Ok(s.parse()?)
 }
