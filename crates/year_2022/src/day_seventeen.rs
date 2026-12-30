@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::anyhow;
 use common::parse::finish;
 use log::{debug, trace};

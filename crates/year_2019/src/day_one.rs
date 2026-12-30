@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
     bytes::complete::tag, character::complete::digit1, combinator::map_opt, multi::separated_list1,
     IResult, Parser,

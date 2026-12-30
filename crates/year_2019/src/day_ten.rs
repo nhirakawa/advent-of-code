@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::math;
 use log::trace;
 use std::collections::{HashMap, HashSet};

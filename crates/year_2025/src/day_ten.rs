@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use crate::day_ten::model::MachineEntry;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {

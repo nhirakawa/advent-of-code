@@ -1,3 +1,8 @@
+#![expect(
+    clippy::unwrap_used,
+    reason = "TODO(debt) - replace unwrap with ? or expect"
+)]
+
 extern crate clap;
 
 use ansi_term::Color::Red;

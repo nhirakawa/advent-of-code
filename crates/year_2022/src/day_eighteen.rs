@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use nom::{IResult, Parser, bytes::complete::tag, combinator::map, multi::separated_list1};
 use std::collections::{HashSet, VecDeque};

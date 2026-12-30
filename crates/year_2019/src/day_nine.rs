@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use crate::computer::{self, Computer};
 
 pub fn part_one(i: &str) -> anyhow::Result<impl ToString> {

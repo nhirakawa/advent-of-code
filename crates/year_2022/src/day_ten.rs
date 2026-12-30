@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::answer::PixelatedString;
 use common::constants::{empty_square, solid_square};
 use common::parse::{finish, number};

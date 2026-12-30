@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::math::triangular_number;
 use common::parse::{finish, unsigned_number};
 use log::debug;
