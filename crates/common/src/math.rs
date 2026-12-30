@@ -1,5 +1,3 @@
-#![allow(unused)]
-
 use std::{
     iter::Sum,
     ops::{Add, Div, Mul, Sub},
@@ -39,7 +37,10 @@ where
     trace!("len {}, midpoint {}", sorted.len(), midpoint);
 
     if sorted.len().is_multiple_of(2) {
-        (sorted[midpoint].clone().into() + sorted[midpoint - 1].clone().into()) / 2.0
+        f64::midpoint(
+            sorted[midpoint].clone().into(),
+            sorted[midpoint - 1].clone().into(),
+        )
     } else {
         sorted[midpoint].clone().into()
     }
@@ -56,7 +57,7 @@ where
         count += 1;
     }
 
-    sum.into() / count as f64
+    sum.into() / f64::from(count)
 }
 
 pub fn triangular_number<U>(nth: U) -> u64
@@ -95,8 +96,9 @@ pub fn squared_euclidean_distance<
         .sum()
 }
 
-/// Taken from https://rustp.org/number-theory/modular-exponentiation/#program-for-modular-exponentiation-in-rust
 /// Computes n^x % p
+///
+/// Taken from [here](https://rustp.org/number-theory/modular-exponentiation/#program-for-modular-exponentiation-in-rust)
 pub fn mod_pow(n: i128, x: i128, p: i128) -> i128 {
     let mut n = n;
     let mut x = x;
@@ -145,10 +147,10 @@ fn extended_gcd<T: PrimInt + Signed>(a: T, b: T) -> (T, T, T) {
 
 pub fn mod_inverse<T: PrimInt + Signed + Euclid>(a: T, m: T) -> Option<T> {
     let (g, x, _) = extended_gcd(a, m);
-    if !g.is_one() {
-        None // Inverse does not exist
-    } else {
+    if g.is_one() {
         Some(x.rem_euclid(&m))
+    } else {
+        None // Inverse does not exist
     }
 }
 
@@ -194,6 +196,7 @@ where
 
 pub mod geom {
     use anyhow;
+    use anyhow::Context;
     use num_traits::Bounded;
 
     #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -216,9 +219,9 @@ pub mod geom {
 
             write!(f, "(")?;
             if let Some(first) = iter.next() {
-                write!(f, "{}", first)?;
+                write!(f, "{first}")?;
                 for coord in iter {
-                    write!(f, ", {}", coord)?;
+                    write!(f, ", {coord}")?;
                 }
             }
             write!(f, ")")
@@ -229,17 +232,14 @@ pub mod geom {
     where
         T: Copy,
     {
-        #[inline(always)]
         pub const fn new(x: T, y: T) -> Self {
             Self { coords: [x, y] }
         }
 
-        #[inline(always)]
         pub const fn x(&self) -> T {
             self.coords[0]
         }
 
-        #[inline(always)]
         pub const fn y(&self) -> T {
             self.coords[1]
         }
@@ -249,22 +249,18 @@ pub mod geom {
     where
         T: Copy,
     {
-        #[inline(always)]
         pub const fn new(x: T, y: T, z: T) -> Self {
             Self { coords: [x, y, z] }
         }
 
-        #[inline(always)]
         pub const fn x(&self) -> T {
             self.coords[0]
         }
 
-        #[inline(always)]
         pub const fn y(&self) -> T {
             self.coords[1]
         }
 
-        #[inline(always)]
         pub const fn z(&self) -> T {
             self.coords[2]
         }
@@ -316,15 +312,9 @@ pub mod geom {
         fn from_str(s: &str) -> Result<Self, Self::Err> {
             let (x, y) = s
                 .split_once(',')
-                .ok_or_else(|| anyhow::anyhow!("Invalid coordinate: {}", s))?;
-            let x = x
-                .trim()
-                .parse()
-                .map_err(|_| anyhow::anyhow!("Failed to parse x coordinate"))?;
-            let y = y
-                .trim()
-                .parse()
-                .map_err(|_| anyhow::anyhow!("Failed to parse y coordinate"))?;
+                .ok_or_else(|| anyhow::anyhow!("Invalid coordinate: {s}"))?;
+            let x = x.trim().parse().context("Failed to parse x coordinate")?;
+            let y = y.trim().parse().context("Failed to parse y coordinate")?;
             Ok(Self::new(x, y))
         }
     }

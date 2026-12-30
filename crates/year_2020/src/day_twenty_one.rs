@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
     bytes::complete::tag,
     character::complete::alpha1,
@@ -34,7 +36,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut sorted_ingredients: Vec<(String, String)> =
         ingredient_to_identified_allergen.into_iter().collect();
 
-    sorted_ingredients.sort_by_key(|(_, allergen)| allergen.to_string());
+    sorted_ingredients.sort_by(|(_, a), (_, b)| a.cmp(b));
 
     let sorted_ingredients: Vec<String> = sorted_ingredients
         .into_iter()
@@ -161,7 +163,7 @@ mod tests {
 
     #[test]
     fn test_allergen() {
-        assert_eq!(allergen("eggs"), Ok(("", "eggs".into())))
+        assert_eq!(allergen("eggs"), Ok(("", "eggs".into())));
     }
 
     #[test]
@@ -169,7 +171,7 @@ mod tests {
         assert_eq!(
             allergen_list("(contains dairy, fish)"),
             Ok(("", vec!["dairy".into(), "fish".into()]))
-        )
+        );
     }
 
     #[test]

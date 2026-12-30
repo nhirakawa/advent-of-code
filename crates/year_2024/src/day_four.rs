@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::collections::HashMap;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -8,7 +10,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     for (position, character) in &chars {
         if *character == Char::X {
             for direction in Direction::values() {
-                if is_valid_xmas(position, &direction, &chars) {
+                if is_valid_xmas(position, direction, &chars) {
                     count += 1;
                 }
             }
@@ -20,7 +22,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
 fn is_valid_xmas(
     current: &Position,
-    direction: &Direction,
+    direction: Direction,
     chars: &HashMap<Position, Char>,
 ) -> bool {
     if !chars.contains_key(current) {
@@ -65,16 +67,16 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 }
 
 fn is_valid_x_mas(current: &Position, chars: &HashMap<Position, Char>) -> bool {
-    let northwest = current.advance(&Direction::NorthWest);
+    let northwest = current.advance(Direction::NorthWest);
     let northwest = chars.get(&northwest).copied().unwrap_or(Char::Unknown);
 
-    let northeast = current.advance(&Direction::NorthEast);
+    let northeast = current.advance(Direction::NorthEast);
     let northeast = chars.get(&northeast).copied().unwrap_or(Char::Unknown);
 
-    let southwest = current.advance(&Direction::SouthWest);
+    let southwest = current.advance(Direction::SouthWest);
     let southwest = chars.get(&southwest).copied().unwrap_or(Char::Unknown);
 
-    let southeast = current.advance(&Direction::SouthEast);
+    let southeast = current.advance(Direction::SouthEast);
     let southeast = chars.get(&southeast).copied().unwrap_or(Char::Unknown);
 
     matches!(
@@ -120,7 +122,7 @@ struct Position {
 }
 
 impl Position {
-    fn advance(&self, direction: &Direction) -> Position {
+    fn advance(&self, direction: Direction) -> Position {
         match direction {
             Direction::North => Position {
                 x: self.x,
@@ -175,7 +177,7 @@ enum Char {
 }
 
 impl Char {
-    fn next(&self) -> Option<Char> {
+    fn next(self) -> Option<Char> {
         match self {
             Char::X => Some(Char::M),
             Char::M => Some(Char::A),

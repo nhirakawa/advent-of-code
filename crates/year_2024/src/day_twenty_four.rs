@@ -1,7 +1,9 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::bail;
 use itertools::Itertools;
 use log::debug;
-use model::*;
+use model::{Expression, Gate, Value, Wire};
 use std::collections::{HashMap, HashSet};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -50,7 +52,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 }
 
 fn check_bit_gates(bit: u8, expressions: &[Expression]) -> anyhow::Result<HashSet<Wire>> {
-    println!("Checking bit {}", bit);
+    println!("Checking bit {bit}");
 
     let mut wires = HashSet::new();
 
@@ -273,6 +275,8 @@ fn evaluate(
 }
 
 mod output {
+    use std::fmt::Write;
+
     use common::base::{Day, Year};
     use common::debug::{self, DotConfig, LayoutEngine, OutputFormat};
 
@@ -283,7 +287,7 @@ mod output {
 
         dot.push_str("digraph G {\n");
 
-        for expression in expressions.iter() {
+        for expression in expressions {
             let gate_name = format!(
                 "{}_{}_{}",
                 expression.left_operand(),
@@ -297,26 +301,17 @@ mod output {
                 Gate::Xor => "diamond",
             };
 
-            dot.push_str(&format!(
-                "{} [label=\"{}\" shape=\"{}\"];\n",
-                gate_name,
-                expression.gate(),
-                gate_shape
-            ));
+            writeln!(
+                dot,
+                "{gate_name} [label=\"{}\" shape=\"{gate_shape}\"];",
+                expression.gate()
+            )?;
 
-            dot.push_str(&format!(
-                "\t{} -> {};\n",
-                expression.left_operand(),
-                gate_name,
-            ));
+            writeln!(dot, "\t{} -> {gate_name};", expression.left_operand())?;
 
-            dot.push_str(&format!(
-                "\t{} -> {};\n",
-                expression.right_operand(),
-                gate_name
-            ));
+            writeln!(dot, "\t{} -> {gate_name};", expression.right_operand())?;
 
-            dot.push_str(&format!("\t{} -> {};\n", gate_name, expression.result()));
+            writeln!(dot, "\t{gate_name} -> {};", expression.result())?;
         }
 
         dot.push_str("}\n");
@@ -345,14 +340,14 @@ mod model {
     }
 
     impl Value {
-        pub fn as_u8(&self) -> u8 {
+        pub fn as_u8(self) -> u8 {
             match self {
                 Value::Zero => 0,
                 Value::One => 1,
             }
         }
 
-        pub fn as_bool(&self) -> bool {
+        pub fn as_bool(self) -> bool {
             match self {
                 Value::Zero => false,
                 Value::One => true,
@@ -420,7 +415,7 @@ mod model {
 
                     let b = b.to_digit(10).unwrap();
                     let c = c.to_digit(10).unwrap();
-                    format!("{}{}", b, c).parse().ok()
+                    format!("{b}{c}").parse().ok()
                 }
                 Self::InputX(u) => Some(*u),
                 Self::InputY(u) => Some(*u),
@@ -433,10 +428,10 @@ mod model {
             match self {
                 Wire::Literal(name) => {
                     let [a, b, c] = name;
-                    write!(f, "{}{}{}", a, b, c)
+                    write!(f, "{a}{b}{c}")
                 }
-                Wire::InputX(u) => write!(f, "x{}", u),
-                Wire::InputY(u) => write!(f, "y{}", u),
+                Wire::InputX(u) => write!(f, "x{u}"),
+                Wire::InputY(u) => write!(f, "y{u}"),
             }
         }
     }
@@ -525,22 +520,22 @@ mod model {
 mod parse {
     use common::parse::finish;
 
-    use super::*;
+    use super::{Expression, Gate, Value, Wire};
     use nom::{
+        IResult, Parser,
         branch::alt,
         bytes::complete::{tag, take},
         combinator::map,
         multi::separated_list1,
         sequence::separated_pair,
-        IResult, Parser,
     };
 
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity, reason = "Type is local to the file")]
     pub fn parse(i: &str) -> anyhow::Result<(Vec<(Wire, Value)>, Vec<Expression>)> {
         finish(inputs_and_expressions, i)
     }
 
-    #[allow(clippy::type_complexity)]
+    #[expect(clippy::type_complexity, reason = "Type is local to the file")]
     fn inputs_and_expressions(i: &str) -> IResult<&str, (Vec<(Wire, Value)>, Vec<Expression>)> {
         separated_pair(inputs, tag("\n\n"), expressions).parse(i)
     }

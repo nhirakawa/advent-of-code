@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use anyhow::anyhow;
 use log::{debug, info};
@@ -71,7 +73,7 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
             current_state.current_label.clone(),
         );
 
-        let seen_state_score = seen_states.get(&seen_state).cloned().unwrap_or(-1_isize);
+        let seen_state_score = seen_states.get(&seen_state).copied().unwrap_or(-1_isize);
 
         if seen_state_score >= current_state.current_score {
             continue;
@@ -85,13 +87,13 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
             continue;
         }
 
-        let flow_rate = valves
+        let flow_rate = *valves
             .flow_rates_by_label
             .get(&current_state.current_label)
-            .unwrap();
+            .expect("every valve in the graph has a flow rate");
 
         // pretend we just opened the current valve
-        if *flow_rate > 0 && !opened_set.contains(&current_state.current_label) {
+        if flow_rate > 0 && !opened_set.contains(&current_state.current_label) {
             opened_set.insert(current_state.current_label.clone());
 
             let new_score: isize = current_state.current_score
@@ -122,7 +124,7 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
         if let Some(neighbors) = valves.graph.get(&current_state.current_label) {
             let opened_list = opened_set.iter().cloned().collect::<Vec<String>>();
 
-            for (neighbor, distance) in neighbors.iter() {
+            for (neighbor, distance) in neighbors {
                 let next_time = current_state.current_time + distance;
 
                 if next_time <= time_budget {
@@ -139,7 +141,7 @@ fn generate_all_final_states(valves: &ValveSystem, time_budget: usize) -> Vec<Se
         }
     }
 
-    info!("Looked at {} final states", number_of_final_states);
+    info!("Looked at {number_of_final_states} final states");
 
     final_states
 }
@@ -180,9 +182,9 @@ impl ValveSystem {
         let mut flow_rates_by_label = HashMap::new();
 
         // initialize
-        for valve in &valves {
-            graph.insert(valve.label.clone(), valve.connecting_tunnels.clone());
-            flow_rates_by_label.insert(valve.label.clone(), valve.flow_rate);
+        for valve in valves {
+            graph.insert(valve.label.clone(), valve.connecting_tunnels);
+            flow_rates_by_label.insert(valve.label, valve.flow_rate);
         }
 
         ValveSystem {

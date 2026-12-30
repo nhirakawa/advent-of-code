@@ -160,6 +160,6 @@ mod tests {
     #[test]
     fn test_parser() {
         let expected = UnvalidatedPassword::new(1, 3, 'a', "abcde");
-        assert_eq!(unvalidated_password("1-3 a: abcde\n"), Ok(("", expected)))
+        assert_eq!(unvalidated_password("1-3 a: abcde\n"), Ok(("", expected)));
     }
 }

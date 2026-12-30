@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::anyhow;
 use common::parse::finish;
 use log::debug;
@@ -52,7 +54,7 @@ impl Grid {
         all_coordinates
     }
 
-    fn get_coordinates_up(&self, coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
+    fn get_coordinates_up(coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
         let (x, y) = *coordinate;
 
         (0..y).rev().map(|check_y| (x, check_y)).collect()
@@ -69,7 +71,7 @@ impl Grid {
         (y + 1..=self.max_y).map(|check_y| (x, check_y)).collect()
     }
 
-    fn get_coordinates_left(&self, coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
+    fn get_coordinates_left(coordinate: &(usize, usize)) -> Vec<(usize, usize)> {
         let (x, y) = *coordinate;
 
         (0..x).rev().map(|check_x| (check_x, y)).collect()
@@ -82,19 +84,21 @@ impl Grid {
     }
 
     fn is_visible(&self, coordinate: &(usize, usize)) -> bool {
-        debug!("Checking {:?}", coordinate);
-        let current_value = *self.heights_by_coordinate.get(coordinate).unwrap();
+        debug!("Checking {coordinate:?}");
+        let current_value = *self
+            .heights_by_coordinate
+            .get(coordinate)
+            .expect("coordinate is within the grid");
 
         if self.is_edge(coordinate) {
             return true;
         }
 
-        let max_to_left = self
-            .get_coordinates_left(coordinate)
+        let max_to_left = Self::get_coordinates_left(coordinate)
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_to_left {max_to_left}, current_value {current_value}");
@@ -108,7 +112,7 @@ impl Grid {
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_to_right {max_to_right}, current_value {current_value}");
@@ -117,12 +121,11 @@ impl Grid {
             return true;
         }
 
-        let max_above = self
-            .get_coordinates_up(coordinate)
+        let max_above = Self::get_coordinates_up(coordinate)
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_above {max_above}, current_value {current_value}");
@@ -136,7 +139,7 @@ impl Grid {
             .iter()
             .filter_map(|c| self.heights_by_coordinate.get(c))
             .max()
-            .cloned()
+            .copied()
             .unwrap();
 
         debug!("max_below {max_below}, current_value {current_value}");
@@ -149,16 +152,19 @@ impl Grid {
     }
 
     fn score_visible_trees(&self, coordinate: &(usize, usize)) -> usize {
-        let current_height = *self.heights_by_coordinate.get(coordinate).unwrap();
+        let current_height = *self
+            .heights_by_coordinate
+            .get(coordinate)
+            .expect("coordinate is within the grid");
 
-        debug!("checking {:?}, height {current_height}", coordinate);
+        debug!("checking {coordinate:?}, height {current_height}");
 
         if self.is_edge(coordinate) {
             return 0;
         }
 
         let visible_trees_up =
-            self.get_visible_tree_count(&self.get_coordinates_up(coordinate), current_height);
+            self.get_visible_tree_count(&Self::get_coordinates_up(coordinate), current_height);
 
         debug!("visible_trees_up {visible_trees_up}");
 
@@ -173,7 +179,7 @@ impl Grid {
         debug!("visible_trees_down {visible_trees_down}");
 
         let visible_trees_left =
-            self.get_visible_tree_count(&self.get_coordinates_left(coordinate), current_height);
+            self.get_visible_tree_count(&Self::get_coordinates_left(coordinate), current_height);
 
         debug!("visible_trees_left {visible_trees_left}");
 
@@ -280,10 +286,8 @@ mod tests {
 
     #[test]
     fn test_get_coordinates_up() {
-        let grid = build_grid();
-
         assert_eq!(
-            grid.get_coordinates_up(&(2, 3)),
+            Grid::get_coordinates_up(&(2, 3)),
             vec![(2, 2), (2, 1), (2, 0)]
         );
     }
@@ -310,10 +314,8 @@ mod tests {
 
     #[test]
     fn test_get_coordinates_left() {
-        let grid = build_grid();
-
         assert_eq!(
-            grid.get_coordinates_left(&(4, 4)),
+            Grid::get_coordinates_left(&(4, 4)),
             vec![(3, 4), (2, 4), (1, 4), (0, 4)]
         );
     }

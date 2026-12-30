@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{
     collections::{HashMap, HashSet, VecDeque},
     hash::Hash,
@@ -126,7 +128,7 @@ fn bfs(
         distances.insert(coordinate, distance);
 
         for direction in Direction::values() {
-            let next = advance(&coordinate, &direction);
+            let next = advance(&coordinate, direction);
 
             if visited.contains(&next) {
                 continue;
@@ -141,7 +143,7 @@ fn bfs(
     bail!("No path found")
 }
 
-fn advance(coordinate: &Coordinate, direction: &Direction) -> Coordinate {
+fn advance(coordinate: &Coordinate, direction: Direction) -> Coordinate {
     match direction {
         Direction::Up => (coordinate.0, coordinate.1 - 1),
         Direction::Right => (coordinate.0 + 1, coordinate.1),
@@ -157,7 +159,7 @@ enum Cheat {
 }
 
 impl Cheat {
-    fn is_distance_ok(&self, distance: usize) -> bool {
+    fn is_distance_ok(self, distance: usize) -> bool {
         if distance <= 1 {
             false
         } else {

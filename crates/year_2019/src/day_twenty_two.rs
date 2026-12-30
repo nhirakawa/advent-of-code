@@ -1,5 +1,5 @@
-use common::math;
 use anyhow::{anyhow, bail};
+use common::math;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let shuffle_fn = compose_shuffle_fns(input, 10_007)?;
@@ -22,6 +22,7 @@ fn compose_shuffle_fns(s: &str, deck_size: i128) -> anyhow::Result<ShuffleFn> {
     iter.try_fold(first, |accumulator, element| accumulator.compose(element))
 }
 
+#[derive(Clone, Copy)]
 struct ShuffleFn {
     a: i128,
     b: i128,
@@ -72,7 +73,7 @@ impl ShuffleFn {
         .rem_euclid(self.deck_size))
     }
 
-    /// Returns a ShuffleFn of the form other(self(x))
+    /// Returns a `ShuffleFn` of the form `other(self(x))`
     fn compose(self, other: Self) -> anyhow::Result<Self> {
         let Self {
             a: old_a,

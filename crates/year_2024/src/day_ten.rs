@@ -8,7 +8,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
     for trailhead in trailheads {
         let (unique_summits, _) = count_summits(trailhead, &map)?;
-        sum += unique_summits
+        sum += unique_summits;
     }
 
     Ok(sum)
@@ -21,7 +21,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     for trailhead in trailheads {
         let (_, unique_paths) = count_summits(trailhead, &map)?;
-        sum += unique_paths
+        sum += unique_paths;
     }
 
     Ok(sum)
@@ -98,7 +98,7 @@ enum Height {
 }
 
 impl Height {
-    fn next(&self) -> Option<Height> {
+    fn next(self) -> Option<Height> {
         match self {
             Height::Zero => Some(Height::One),
             Height::One => Some(Height::Two),
@@ -131,7 +131,7 @@ fn parse_grid(input: &str) -> anyhow::Result<(Trailheads, Grid)> {
                 '7' => Height::Seven,
                 '8' => Height::Eight,
                 '9' => Height::Nine,
-                _ => bail!("Invalid height found at line {}, column {}: '{}'", y, x, c),
+                _ => bail!("Invalid height found at line {y}, column {x}: '{c}'"),
             };
 
             grid.insert((x, y), height);

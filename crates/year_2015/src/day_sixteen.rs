@@ -39,7 +39,7 @@ enum CatAndTreeOp {
 }
 
 impl CatAndTreeOp {
-    fn is_satisfied(&self, value: usize, other: usize) -> bool {
+    fn is_satisfied(self, value: usize, other: usize) -> bool {
         match self {
             Self::GreaterThan => value > other,
             Self::Equal => value == other,
@@ -54,7 +54,7 @@ enum PomeranianAndGoldfishOp {
 }
 
 impl PomeranianAndGoldfishOp {
-    fn is_satisfied(&self, value: usize, other: usize) -> bool {
+    fn is_satisfied(self, value: usize, other: usize) -> bool {
         match self {
             Self::LessThan => value < other,
             Self::Equal => value == other,
@@ -217,11 +217,11 @@ mod parse {
     fn parse_line(line: &str) -> anyhow::Result<AuntSue> {
         let (sue, attributes) = line
             .split_once(": ")
-            .ok_or(anyhow!("Invalid input: '{}'", line))?;
+            .ok_or(anyhow!("Invalid input: '{line}'"))?;
 
         let id = sue
-            .split_once(" ")
-            .ok_or(anyhow!("Invalid input: '{}'", line))?
+            .split_once(' ')
+            .ok_or(anyhow!("Invalid input: '{line}'"))?
             .1;
 
         let id = id.parse::<usize>()?;
@@ -233,7 +233,7 @@ mod parse {
             .map(|attribute| {
                 let (key, value) = attribute
                     .split_once(": ")
-                    .ok_or(anyhow!("Invalid input: '{}'", line))?;
+                    .ok_or(anyhow!("Invalid input: '{line}'"))?;
 
                 let value = value.parse::<usize>()?;
 

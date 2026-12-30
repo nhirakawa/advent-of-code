@@ -2,9 +2,7 @@ use std::collections::HashSet;
 use std::iter::IntoIterator;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
-    let cubes = parse_input(input);
-
-    let mut cubes = cubes.clone();
+    let mut cubes = parse_input(input);
 
     for _ in 1..=6 {
         cubes.next_iteration();
@@ -13,7 +11,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     Ok(count_active_cubes(&cubes.cubes))
 }
 
-fn get_next_state(current_state: &ActiveState, number_of_active_neighbors: usize) -> ActiveState {
+fn get_next_state(current_state: ActiveState, number_of_active_neighbors: usize) -> ActiveState {
     match current_state {
         ActiveState::Active => match number_of_active_neighbors {
             2 | 3 => ActiveState::Active,
@@ -39,11 +37,11 @@ fn get_number_of_active_cubes(coordinates: &Coordinates, cubes: &Cubes) -> usize
     let mut active_counter = 0;
 
     for neighbor in neighbors {
-        let active_state = cubes
-            .cubes
-            .get(&neighbor)
-            .map(|_| ActiveState::Active)
-            .unwrap_or(ActiveState::Inactive);
+        let active_state = if cubes.cubes.contains(&neighbor) {
+            ActiveState::Active
+        } else {
+            ActiveState::Inactive
+        };
 
         if active_state == ActiveState::Active {
             active_counter += 1;
@@ -113,7 +111,6 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let cubes = parse_input(input);
 
     let cubes: HashSet<Coordinates> = cubes
-        .clone()
         .cubes
         .into_iter()
         .map(|coordinates| match coordinates {
@@ -157,15 +154,15 @@ impl Cubes {
         }
 
         for coordinates in cubes_to_consider {
-            let state = self
-                .cubes
-                .get(&coordinates)
-                .map(|_| ActiveState::Active)
-                .unwrap_or(ActiveState::Inactive);
+            let state = if self.cubes.contains(&coordinates) {
+                ActiveState::Active
+            } else {
+                ActiveState::Inactive
+            };
 
             let number_of_active_neighbors = get_number_of_active_cubes(&coordinates, self);
 
-            let next_state = get_next_state(&state, number_of_active_neighbors);
+            let next_state = get_next_state(state, number_of_active_neighbors);
 
             if next_state == ActiveState::Active {
                 after.insert(coordinates);
@@ -216,26 +213,26 @@ mod tests {
     #[test]
     fn test_get_next_state() {
         assert_eq!(
-            get_next_state(&ActiveState::Active, 1),
+            get_next_state(ActiveState::Active, 1),
             ActiveState::Inactive
         );
-        assert_eq!(get_next_state(&ActiveState::Active, 2), ActiveState::Active);
-        assert_eq!(get_next_state(&ActiveState::Active, 3), ActiveState::Active);
+        assert_eq!(get_next_state(ActiveState::Active, 2), ActiveState::Active);
+        assert_eq!(get_next_state(ActiveState::Active, 3), ActiveState::Active);
         assert_eq!(
-            get_next_state(&ActiveState::Active, 4),
+            get_next_state(ActiveState::Active, 4),
             ActiveState::Inactive
         );
 
         assert_eq!(
-            get_next_state(&ActiveState::Inactive, 2),
+            get_next_state(ActiveState::Inactive, 2),
             ActiveState::Inactive
         );
         assert_eq!(
-            get_next_state(&ActiveState::Inactive, 3),
+            get_next_state(ActiveState::Inactive, 3),
             ActiveState::Active
         );
         assert_eq!(
-            get_next_state(&ActiveState::Inactive, 4),
+            get_next_state(ActiveState::Inactive, 4),
             ActiveState::Inactive
         );
     }

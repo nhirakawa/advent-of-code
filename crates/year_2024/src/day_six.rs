@@ -37,7 +37,7 @@ fn find_loop(start: Coordinate, grid: &HashMap<Coordinate, PositionState>) -> bo
             return true;
         }
 
-        let next_position = next_position(&position, &direction);
+        let next_position = next_position(&position, direction);
 
         if let Some(position_state) = grid.get(&next_position) {
             match position_state {
@@ -72,7 +72,7 @@ fn find_positions(
     loop {
         positions.insert(position);
 
-        let next_position = next_position(&position, &direction);
+        let next_position = next_position(&position, direction);
 
         if let Some(position_state) = grid.get(&next_position) {
             match position_state {
@@ -97,7 +97,7 @@ fn find_positions(
     positions
 }
 
-fn next_position(current: &Coordinate, direction: &Direction) -> Coordinate {
+fn next_position(current: &Coordinate, direction: Direction) -> Coordinate {
     match direction {
         Direction::Up => (current.0, current.1 - 1),
         Direction::Right => (current.0 + 1, current.1),

@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use crate::day_ten::model::MachineEntry;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -48,7 +50,7 @@ mod model {
     }
 
     impl MachineEntry {
-        #[allow(unused)]
+        #[cfg(test)]
         pub fn new(
             lights: Lights,
             buttons: Buttons,
@@ -144,7 +146,7 @@ mod model {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> Result<Self, Self::Err> {
-            if !s.starts_with("[") {
+            if !s.starts_with('[') {
                 bail!("{s} must start with [");
             }
 
@@ -180,7 +182,7 @@ mod model {
     }
 
     impl Light {
-        pub fn toggle(&self) -> Self {
+        pub fn toggle(self) -> Self {
             match self {
                 Light::Off => Light::On,
                 Light::On => Light::Off,
@@ -195,7 +197,7 @@ mod model {
             match s {
                 "." => Ok(Light::Off),
                 "#" => Ok(Light::On),
-                _ => Err(anyhow!("Unknown light: {}", s)),
+                _ => Err(anyhow!("Unknown light: {s}")),
             }
         }
     }
@@ -246,11 +248,11 @@ mod model {
         type Err = anyhow::Error;
 
         fn from_str(s: &str) -> Result<Self, Self::Err> {
-            if !s.starts_with("(") {
+            if !s.starts_with('(') {
                 bail!("{s} must begin with (");
             }
 
-            if !s.ends_with(")") {
+            if !s.ends_with(')') {
                 bail!("{s} must end with (");
             }
 
@@ -322,6 +324,7 @@ mod search {
     use crate::day_ten::model::{Button, Light, Lights, MachineEntry};
     use anyhow::bail;
     use std::collections::{HashSet, VecDeque};
+    use std::iter;
 
     pub struct State {
         /// The current state of the lights
@@ -334,7 +337,7 @@ mod search {
 
     impl State {
         fn new(num_lights: usize) -> Self {
-            let lights = Lights::new((0..num_lights).map(|_| Light::Off).collect()).unwrap();
+            let lights = Lights::new(iter::repeat_n(Light::Off, num_lights).collect()).unwrap();
             let previous_positions = None;
             let total_presses = 0;
 
@@ -452,7 +455,7 @@ mod theorem {
         for (index, button) in machine_entry.buttons().iter().enumerate() {
             theorem_lines.push(format!("(declare-const x{index} Int)"));
             theorem_lines.push(format!("(assert (>= x{index} 0))"));
-            theorem_lines.push("".to_string());
+            theorem_lines.push(String::new());
 
             for position in button.positions() {
                 buttons_by_index
@@ -475,7 +478,7 @@ mod theorem {
             theorem_lines.push(assertion);
         }
 
-        theorem_lines.push("".to_string());
+        theorem_lines.push(String::new());
 
         let minimize = machine_entry
             .buttons()
@@ -486,7 +489,7 @@ mod theorem {
         let minimize = format!("(minimize (+ {minimize}))");
         theorem_lines.push(minimize);
 
-        theorem_lines.push("".to_string());
+        theorem_lines.push(String::new());
 
         theorem_lines.push("(check-sat)".to_string());
         theorem_lines.push("(get-objectives)".to_string());
@@ -515,6 +518,7 @@ mod theorem {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::model::*;
     use super::search;
     use std::str::FromStr;
@@ -553,7 +557,7 @@ mod tests {
     fn test_light_from_str() {
         assert_eq!(Light::from_str(".").unwrap(), Light::Off);
         assert_eq!(Light::from_str("#").unwrap(), Light::On);
-        assert!(Light::from_str("0").is_err());
+        assert_that!(Light::from_str("0")).is_err();
     }
 
     #[test]
@@ -578,7 +582,7 @@ mod tests {
         assert_eq!(
             JoltageRequirements::from_str("{10,11,11,5,10,5}").unwrap(),
             JoltageRequirements::new(vec![10, 11, 11, 5, 10, 5]).unwrap()
-        )
+        );
     }
 
     #[test]

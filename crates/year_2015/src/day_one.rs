@@ -1,10 +1,12 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::finish;
 use anyhow::bail;
 use nom::{branch::alt, bytes::complete::tag, combinator::value, multi::many1, IResult, Parser};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let list_of_parens = parse(input);
-    Ok(list_of_parens.iter().map(Parens::value).sum::<i64>())
+    Ok(list_of_parens.iter().map(|arg0: &Parens| Parens::value(*arg0)).sum::<i64>())
 }
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
@@ -28,7 +30,7 @@ enum Parens {
 }
 
 impl Parens {
-    fn value(&self) -> i64 {
+    fn value(self) -> i64 {
         match self {
             Parens::Open => 1,
             Parens::Close => -1,

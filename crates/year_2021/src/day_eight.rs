@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use log::warn;
 use nom::{
     branch::alt,
@@ -60,7 +62,7 @@ fn decode(segment_value: &SegmentOutput) -> usize {
 
     let mut signal_to_real_signals = HashMap::new();
 
-    for (signal, count) in counts_by_signal.iter() {
+    for (signal, count) in &counts_by_signal {
         if let Some(real_signal) = match *count {
             6 => Some(Signal::B),
             4 => Some(Signal::E),
@@ -146,7 +148,7 @@ fn decode(segment_value: &SegmentOutput) -> usize {
             let value = value * multiplier;
             decoded_number += value;
         } else {
-            warn!("no value found for {}", new_signal);
+            warn!("no value found for {new_signal}");
         }
     }
 
@@ -194,7 +196,7 @@ impl Display for SegmentValue {
         let mut sorted: Vec<Signal> = self.signals.iter().copied().collect();
         sorted.sort();
         for signal in sorted {
-            write!(f, "{}", signal)?;
+            write!(f, "{signal}")?;
         }
 
         Ok(())

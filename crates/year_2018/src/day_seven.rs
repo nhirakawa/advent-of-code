@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{
     cmp::Reverse,
     collections::{BinaryHeap, HashMap},
@@ -38,7 +40,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     ];
 
     for now in 0u16.. {
-        for worker in workers.iter_mut() {
+        for worker in &mut workers {
             if worker.finished_at <= now {
                 if worker.current_step != '-' {
                     debug!(
@@ -50,7 +52,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
                 if let Some(next_step) = queue.pop() {
                     worker.current_step = next_step;
-                    worker.finished_at = now + next_step as u8 as u16 + 60 - 65 + 1;
+                    worker.finished_at = now + u16::from(next_step as u8) + 60 - 65 + 1;
                     debug!(
                         "Worker {} will complete {} at {}",
                         worker.id, worker.current_step, worker.finished_at

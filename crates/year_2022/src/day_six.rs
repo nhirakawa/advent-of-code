@@ -23,15 +23,14 @@ fn ending_index_with_unique_characters(s: &str, length: usize) -> Option<usize> 
     char_indices
         .windows(length)
         .filter(|w| has_unique_characters(w))
-        .filter_map(|window| window.iter().last().map(|(index, _)| *index))
-        .next()
+        .find_map(|window| window.iter().last().map(|(index, _)| *index))
 }
 
 fn has_unique_characters(window: &[(usize, char)]) -> bool {
     let set = window
         .iter()
         .map(|(_, c)| c)
-        .cloned()
+        .copied()
         .collect::<HashSet<char>>();
 
     set.len() == window.len()

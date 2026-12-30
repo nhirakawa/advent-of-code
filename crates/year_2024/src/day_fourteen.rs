@@ -1,14 +1,16 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{collections::HashSet, io::Cursor};
 
 use anyhow::anyhow;
 use image::{ImageFormat, Rgba, RgbaImage};
 
 use nom::{
+    IResult, Parser,
     bytes::complete::tag,
     combinator::into,
     multi::separated_list1,
     sequence::{preceded, separated_pair},
-    IResult, Parser,
 };
 
 use common::{
@@ -171,7 +173,7 @@ impl Robots {
             * lower_right_quadrant_count
     }
 
-    #[allow(dead_code)]
+    #[expect(dead_code, reason = "May be useful for debugging")]
     pub fn render(&self) -> String {
         let mut grid =
             vec![vec![constants::empty_square(); self.width as usize]; self.height as usize];
@@ -189,16 +191,16 @@ impl Robots {
     pub fn render_as_image(&self) -> RgbaImage {
         let robot_size = 4;
 
-        let image_width = self.width as u32 * robot_size;
-        let image_height = self.height as u32 * robot_size;
+        let image_width = u32::from(self.width) * robot_size;
+        let image_height = u32::from(self.height) * robot_size;
 
         let mut image = RgbaImage::new(image_width, image_height);
 
         let mut seen = HashSet::new();
 
         for robot in &self.robots {
-            let x = robot.position.x as u32;
-            let y = robot.position.y as u32;
+            let x = u32::from(robot.position.x);
+            let y = u32::from(robot.position.y);
 
             seen.insert((x, y));
 
@@ -214,8 +216,8 @@ impl Robots {
 
         for x in 0..self.width {
             for y in 0..self.height {
-                let x = x as u32;
-                let y = y as u32;
+                let x = u32::from(x);
+                let y = u32::from(y);
 
                 if seen.contains(&(x, y)) {
                     continue;

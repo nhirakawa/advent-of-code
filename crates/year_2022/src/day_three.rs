@@ -1,4 +1,8 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::collections::HashSet;
+
+use anyhow::ensure;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let rucksack = split_into_rucksacks(input);
@@ -12,12 +16,11 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let rucksacks = split_into_rucksacks(input);
-    if !rucksacks.len().is_multiple_of(3) {
-        panic!(
-            "number of rucksacks ({}) not divisible by 3",
-            rucksacks.len()
-        )
-    }
+    ensure!(
+        rucksacks.len().is_multiple_of(3),
+        "number of rucksacks ({}) not divisible by 3",
+        rucksacks.len()
+    );
 
     Ok(rucksacks
         .chunks(3)
@@ -41,13 +44,13 @@ fn get_common_item_type_from_rucksacks(rucksacks: &[Rucksack]) -> char {
         .reduce(|accum, item| {
             accum
                 .intersection(&item)
-                .cloned()
+                .copied()
                 .collect::<HashSet<char>>()
         })
         .iter()
         .next()
-        .and_then(|s| s.iter().cloned().next())
-        .unwrap_or_else(|| panic!("could not find common item type for {:?}", rucksacks))
+        .and_then(|s| s.iter().copied().next())
+        .unwrap_or_else(|| panic!("could not find common item type for {rucksacks:?}"))
 }
 
 #[derive(Debug)]
@@ -60,9 +63,11 @@ impl From<&str> for Rucksack {
     fn from(raw: &str) -> Rucksack {
         let length = raw.len();
 
-        if !length.is_multiple_of(2) {
-            panic!()
-        }
+        // TODO(debt) - implement TryFrom instead of From and use ensure!
+        assert!(
+            length.is_multiple_of(2),
+            "a rucksack splits into two equal compartments"
+        );
 
         let first = raw.chars().take(length / 2).collect();
         let second = raw.chars().skip(length / 2).collect();
@@ -80,20 +85,20 @@ impl Rucksack {
     }
 
     fn get_common_item_type_from_compartments(&self) -> Option<char> {
-        let first_compartment: HashSet<char> = self.first_compartment.iter().cloned().collect();
-        let second_compartment: HashSet<char> = self.second_compartment.iter().cloned().collect();
+        let first_compartment: HashSet<char> = self.first_compartment.iter().copied().collect();
+        let second_compartment: HashSet<char> = self.second_compartment.iter().copied().collect();
 
         first_compartment
             .intersection(&second_compartment)
             .next()
-            .cloned()
+            .copied()
     }
 
     fn get_all_unique_items(&self) -> HashSet<char> {
-        let first: HashSet<char> = self.first_compartment.iter().cloned().collect();
-        let second: HashSet<char> = self.second_compartment.iter().cloned().collect();
+        let first: HashSet<char> = self.first_compartment.iter().copied().collect();
+        let second: HashSet<char> = self.second_compartment.iter().copied().collect();
 
-        first.union(&second).cloned().collect()
+        first.union(&second).copied().collect()
     }
 }
 

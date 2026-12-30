@@ -72,7 +72,7 @@ struct Shape {
 }
 
 impl Shape {
-    #[allow(unused)]
+    #[cfg(test)]
     fn new(id: usize, shape: [bool; 9]) -> Self {
         Self { id, shape }
     }
@@ -91,8 +91,8 @@ impl FromStr for Shape {
         let first = lines.next().ok_or_else(|| anyhow!("Empty shape"))?;
         let first = first.trim();
 
-        if !first.ends_with(":") {
-            bail!("Could not parse ID line: {}", first);
+        if !first.ends_with(':') {
+            bail!("Could not parse ID line: {first}");
         }
 
         let index_of_colon = first
@@ -113,7 +113,7 @@ impl FromStr for Shape {
                 } else if b == b'.' {
                     shape[index] = false;
                 } else {
-                    bail!("Unexpected character: {}", line);
+                    bail!("Unexpected character: {line}");
                 }
                 index += 1;
             }
@@ -151,7 +151,7 @@ struct Region {
 }
 
 impl Region {
-    #[allow(unused)]
+    #[cfg(test)]
     fn new(wide: usize, long: usize, counts: Vec<usize>) -> Self {
         Self { wide, long, counts }
     }

@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
     branch::alt,
     bytes::complete::tag,
@@ -131,7 +133,7 @@ impl TileFloorArtExhibit {
                 if black_adjacent_tiles == 2 {
                     new_black_tiles.insert(*tile_to_consider);
                 }
-            };
+            }
         }
 
         self.black_tiles = new_black_tiles;

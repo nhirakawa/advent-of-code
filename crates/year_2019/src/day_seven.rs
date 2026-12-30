@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use crate::computer::{self, Computer};
 use itertools::Itertools;
 
@@ -21,7 +23,7 @@ pub fn part_two(i: &str) -> anyhow::Result<impl ToString> {
     let mut max_output = 0;
 
     for permutation in initial_sequence.into_iter().permutations(5) {
-        let output = run_sequence_part_two(i, permutation);
+        let output = run_sequence_part_two(i, &permutation);
 
         max_output = max_output.max(output);
     }
@@ -41,13 +43,13 @@ fn run_sequence_part_one(i: &str, sequence: Vec<computer::Data>) -> computer::Da
 
         computer.step_until_output();
 
-        last_output = computer.get_outputs().last().cloned();
+        last_output = computer.get_outputs().last().copied();
     }
 
     last_output.unwrap()
 }
 
-fn run_sequence_part_two(program: &str, sequence: Vec<computer::Data>) -> computer::Data {
+fn run_sequence_part_two(program: &str, sequence: &[computer::Data]) -> computer::Data {
     let mut computers = Vec::with_capacity(sequence.len());
 
     for (i, data) in sequence.iter().enumerate() {
@@ -70,12 +72,13 @@ fn run_sequence_part_two(program: &str, sequence: Vec<computer::Data>) -> comput
 
         let all_are_blocked_on_input = computers.iter_mut().all(|c| c.is_blocked_on_input());
 
-        if all_are_blocked_on_input {
-            panic!("all are blocked on input");
-        }
+        // TODO(debt) - return a Result and use ensure!
+        assert!(!all_are_blocked_on_input, "all are blocked on input");
 
         for index in 0..computers.len() {
-            let computer = computers.get_mut(index).unwrap();
+            let computer = computers
+                .get_mut(index)
+                .expect("index is within 0..computers.len()");
 
             if computer.is_blocked_on_input() {
                 continue;
@@ -138,7 +141,7 @@ mod tests {
             "3,26,1001,26,-4,26,3,27,1002,27,2,27,1,27,26,27,4,27,1001,28,-1,28,1005,28,6,99,0,0,5";
 
         assert_eq!(
-            run_sequence_part_two(program, vec![9, 8, 7, 6, 5]),
+            run_sequence_part_two(program, &[9, 8, 7, 6, 5]),
             139629729
         );
     }

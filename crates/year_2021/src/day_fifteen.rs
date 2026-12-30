@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use log::{debug, info, trace};
 use nom::{
@@ -29,7 +31,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 fn scale(grid: &Grid, scalar: usize) -> Grid {
     let mut new_grid = HashMap::new();
 
-    for (vertex, weight) in grid.grid.iter() {
+    for (vertex, weight) in &grid.grid {
         for x_multiplier in 0..scalar {
             let x_step = vertex.x + (grid.x_size * x_multiplier);
 
@@ -49,7 +51,7 @@ fn scale(grid: &Grid, scalar: usize) -> Grid {
                     new_weight
                 };
 
-                debug!("new vertex {}, new weight {}", new_vertex, new_weight);
+                debug!("new vertex {new_vertex}, new weight {new_weight}");
 
                 new_grid.insert(new_vertex, new_weight);
             }
@@ -67,7 +69,7 @@ fn min_distance(grid: &Grid) -> usize {
         y: grid.y_size - 1,
     };
 
-    info!("lower right is {}", lower_right);
+    info!("lower right is {lower_right}");
 
     distances.get(&lower_right)
 }
@@ -92,11 +94,11 @@ fn dijkstra(grid: &Grid) -> Distances {
     }
 
     while let Some(WeightedVertex { vertex, weight }) = priority_queue.pop() {
-        debug!("min-distance-vertex is {}, weight is {}", vertex, weight);
+        debug!("min-distance-vertex is {vertex}, weight is {weight}");
 
         let neighbors = grid.neighbors(&vertex);
 
-        trace!("neighbors are {:?}", neighbors);
+        trace!("neighbors are {neighbors:?}");
 
         for (neighbor, neighbor_weight) in grid.neighbors(&vertex) {
             let alternate_distance = weight + neighbor_weight;
@@ -104,14 +106,12 @@ fn dijkstra(grid: &Grid) -> Distances {
             let current_neighbor_distance = distances[&neighbor];
 
             trace!(
-                "{} currently has distance {}",
-                neighbor, current_neighbor_distance
+                "{neighbor} currently has distance {current_neighbor_distance}"
             );
 
             if alternate_distance < current_neighbor_distance {
                 debug!(
-                    "updating distance for {} to {}",
-                    neighbor, alternate_distance
+                    "updating distance for {neighbor} to {alternate_distance}"
                 );
 
                 priority_queue.push(WeightedVertex {
@@ -122,7 +122,7 @@ fn dijkstra(grid: &Grid) -> Distances {
             }
         }
 
-        debug!("{:?}", priority_queue);
+        debug!("{priority_queue:?}");
     }
 
     Distances { d: distances }
@@ -373,7 +373,7 @@ mod tests {
         let grid = Grid::from(vec![vec![1, 3], vec![2, 4]]);
         let distances = dijkstra(&grid);
 
-        debug!("{:#?}", distances);
+        debug!("{distances:#?}");
 
         assert_eq!(distances.get(&Vertex::new(1, 0)), 3);
         assert_eq!(distances.get(&Vertex::new(0, 1)), 2);

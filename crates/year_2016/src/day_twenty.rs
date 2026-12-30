@@ -61,7 +61,7 @@ fn ranges(s: &str) -> anyhow::Result<Vec<RangeInclusive<u32>>> {
 
 fn range(s: &str) -> anyhow::Result<RangeInclusive<u32>> {
     let (start, end) = s
-        .split_once("-")
+        .split_once('-')
         .ok_or(anyhow!("Could not split IP address range {s} on '-'"))?;
 
     let start = start.parse()?;

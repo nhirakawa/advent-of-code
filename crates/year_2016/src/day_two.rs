@@ -20,7 +20,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         let mut key = PartOneKey::Five;
 
         for direction in directions {
-            key = key.next(&direction);
+            key = key.next(direction);
         }
 
         code.push(key);
@@ -38,7 +38,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let mut key = PartTwoKey::Five;
 
         for direction in directions {
-            key = key.next(&direction);
+            key = key.next(direction);
         }
 
         code.push(key);
@@ -61,7 +61,7 @@ enum PartOneKey {
 }
 
 impl PartOneKey {
-    fn next(&self, direction: &Direction) -> PartOneKey {
+    fn next(self, direction: Direction) -> PartOneKey {
         match (self, direction) {
             (PartOneKey::One, Direction::Down) => PartOneKey::Four,
             (PartOneKey::One, Direction::Right) => PartOneKey::Two,
@@ -87,7 +87,7 @@ impl PartOneKey {
             (PartOneKey::Eight, Direction::Left) => PartOneKey::Seven,
             (PartOneKey::Nine, Direction::Up) => PartOneKey::Six,
             (PartOneKey::Nine, Direction::Left) => PartOneKey::Eight,
-            _ => *self,
+            _ => self,
         }
     }
 }
@@ -106,7 +106,7 @@ impl Display for PartOneKey {
             PartOneKey::Nine => '9',
         };
 
-        write!(f, "{}", c)
+        write!(f, "{c}")
     }
 }
 
@@ -128,7 +128,7 @@ enum PartTwoKey {
 }
 
 impl PartTwoKey {
-    pub fn next(&self, direction: &Direction) -> PartTwoKey {
+    pub fn next(self, direction: Direction) -> PartTwoKey {
         match (self, direction) {
             (PartTwoKey::One, Direction::Down) => PartTwoKey::Three,
             (PartTwoKey::Two, Direction::Right) => PartTwoKey::Three,
@@ -162,7 +162,7 @@ impl PartTwoKey {
             (PartTwoKey::C, Direction::Up) => PartTwoKey::Eight,
             (PartTwoKey::C, Direction::Left) => PartTwoKey::B,
             (PartTwoKey::D, Direction::Up) => PartTwoKey::B,
-            _ => *self,
+            _ => self,
         }
     }
 }
@@ -185,7 +185,7 @@ impl Display for PartTwoKey {
             PartTwoKey::D => 'D',
         };
 
-        write!(f, "{}", c)
+        write!(f, "{c}")
     }
 }
 

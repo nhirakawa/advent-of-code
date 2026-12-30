@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::anyhow;
 use anyhow::Context;
 use itertools::Itertools;
@@ -89,7 +91,7 @@ fn split(n: u32) -> Vec<u32> {
 }
 
 fn parse(input: &str) -> anyhow::Result<(u32, u32)> {
-    if let Some((low, high)) = input.split("-").collect_tuple() {
+    if let Some((low, high)) = input.split('-').collect_tuple() {
         let low = low
             .parse()
             .with_context(|| format!("Could not parse {low} as u32"))?;

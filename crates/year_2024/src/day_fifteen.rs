@@ -1,11 +1,12 @@
-use core::panic;
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{
     collections::{HashSet, VecDeque},
     iter::FromIterator,
     ops::RangeInclusive,
 };
 
-use anyhow::bail;
+use anyhow::{bail, ensure};
 use itertools::Itertools;
 use log::debug;
 
@@ -13,7 +14,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let (mut warehouse_map, directions) = parse_warehouse_map_and_directions(input, Scale::Single)?;
 
     for direction in directions {
-        warehouse_map = move_robot(warehouse_map, &direction)?;
+        warehouse_map = move_robot(warehouse_map, direction)?;
     }
 
     Ok(warehouse_map.gps_coordinate_sum())
@@ -23,13 +24,13 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let (mut warehouse_map, directions) = parse_warehouse_map_and_directions(input, Scale::Double)?;
 
     for direction in directions {
-        warehouse_map = move_robot(warehouse_map, &direction)?;
+        warehouse_map = move_robot(warehouse_map, direction)?;
     }
 
     Ok(warehouse_map.gps_coordinate_sum())
 }
 
-fn next_coordinate(current: &Coordinate, direction: &Direction) -> Coordinate {
+fn next_coordinate(current: &Coordinate, direction: Direction) -> Coordinate {
     match direction {
         Direction::Up => (current.0, current.1 - 1),
         Direction::Right => (current.0 + 1, current.1),
@@ -38,14 +39,15 @@ fn next_coordinate(current: &Coordinate, direction: &Direction) -> Coordinate {
     }
 }
 
-fn move_robot(warehouse_map: WarehouseMap, direction: &Direction) -> anyhow::Result<WarehouseMap> {
+fn move_robot(warehouse_map: WarehouseMap, direction: Direction) -> anyhow::Result<WarehouseMap> {
     let number_of_obstacles_before = warehouse_map.obstacles.len();
 
     let (x, y) = warehouse_map.robot;
 
-    if !warehouse_map.walls.x_range.contains(&x) || !warehouse_map.walls.y_range.contains(&y) {
-        panic!("Robot out of bounds at {},{}", x, y);
-    }
+    ensure!(
+        warehouse_map.walls.x_range.contains(&x) && warehouse_map.walls.y_range.contains(&y),
+        "Robot out of bounds at {x},{y}"
+    );
 
     let new_robot = next_coordinate(&(x, y), direction);
 
@@ -118,7 +120,7 @@ fn move_robot(warehouse_map: WarehouseMap, direction: &Direction) -> anyhow::Res
 
 fn gather_obstacles(
     start: Coordinate,
-    direction: &Direction,
+    direction: Direction,
     warehouse_map: &WarehouseMap,
 ) -> Option<HashSet<Obstacle>> {
     let mut obstacles = HashSet::new();
@@ -192,7 +194,7 @@ impl Obstacle {
         }
     }
 
-    pub fn push(&self, direction: &Direction) -> Obstacle {
+    pub fn push(&self, direction: Direction) -> Obstacle {
         match self {
             Obstacle::Single(only) => Obstacle::Single(next_coordinate(only, direction)),
             Obstacle::Double(left, right) => Obstacle::Double(
@@ -306,9 +308,8 @@ struct Walls {
 
 impl Walls {
     pub fn new(walls: HashSet<Wall>) -> Self {
-        if walls.is_empty() {
-            panic!("Cannot construct Walls from empty set");
-        }
+        // TODO(debt) - return a Result (TryFrom instead of From) and use ensure!
+        assert!(!walls.is_empty(), "Cannot construct Walls from empty set");
 
         let max_x = walls.iter().flat_map(Wall::get_x_components).max().unwrap();
         let x_range = 0..=max_x;
@@ -354,7 +355,7 @@ impl WarehouseMap {
         self.obstacles.gps_coordinate_sum()
     }
 
-    #[allow(dead_code)]
+    #[expect(dead_code, reason = "May be useful for debugging")]
     pub fn render_to_string(&self) -> String {
         let mut result = String::new();
 
@@ -577,10 +578,10 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
     fn test_push_single_obstacle() {
         let obstacle = Obstacle::Single((1, 1));
 
-        assert_eq!(obstacle.push(&Direction::Up), Obstacle::Single((1, 0)));
-        assert_eq!(obstacle.push(&Direction::Right), Obstacle::Single((2, 1)));
-        assert_eq!(obstacle.push(&Direction::Down), Obstacle::Single((1, 2)));
-        assert_eq!(obstacle.push(&Direction::Left), Obstacle::Single((0, 1)));
+        assert_eq!(obstacle.push(Direction::Up), Obstacle::Single((1, 0)));
+        assert_eq!(obstacle.push(Direction::Right), Obstacle::Single((2, 1)));
+        assert_eq!(obstacle.push(Direction::Down), Obstacle::Single((1, 2)));
+        assert_eq!(obstacle.push(Direction::Left), Obstacle::Single((0, 1)));
     }
 
     #[test]
@@ -612,7 +613,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
 
         let mut warehouse_map = WarehouseMap::new(robot, obstacles, walls);
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Left).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Left).unwrap();
 
         assert_eq!(warehouse_map.robot, (2, 2));
         assert_eq!(
@@ -625,7 +626,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .into()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Up).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Up).unwrap();
 
         assert_eq!(warehouse_map.robot, (2, 1));
         assert_eq!(
@@ -637,7 +638,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Up).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Up).unwrap();
 
         assert_eq!(warehouse_map.robot, (2, 1));
         assert_eq!(
@@ -649,7 +650,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Right).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Right).unwrap();
 
         assert_eq!(warehouse_map.robot, (3, 1));
         assert_eq!(
@@ -661,7 +662,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Right).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Right).unwrap();
 
         assert_eq!(warehouse_map.robot, (4, 1));
         assert_eq!(
@@ -673,7 +674,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Right).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Right).unwrap();
 
         assert_eq!(warehouse_map.robot, (4, 1));
         assert_eq!(
@@ -685,7 +686,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Down).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Down).unwrap();
 
         assert_eq!(warehouse_map.robot, (4, 2));
         assert_eq!(
@@ -697,7 +698,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Down).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Down).unwrap();
 
         assert_eq!(warehouse_map.robot, (4, 2));
         assert_eq!(
@@ -709,7 +710,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Left).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Left).unwrap();
 
         assert_eq!(warehouse_map.robot, (3, 2));
         assert_eq!(
@@ -721,7 +722,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Down).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Down).unwrap();
 
         assert_eq!(warehouse_map.robot, (3, 3));
         assert_eq!(
@@ -733,7 +734,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Right).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Right).unwrap();
 
         assert_eq!(warehouse_map.robot, (4, 3));
         assert_eq!(
@@ -745,7 +746,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Right).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Right).unwrap();
 
         assert_eq!(warehouse_map.robot, (5, 3));
         assert_eq!(
@@ -757,7 +758,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Down).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Down).unwrap();
 
         assert_eq!(warehouse_map.robot, (5, 4));
         assert_eq!(
@@ -769,7 +770,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Left).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Left).unwrap();
 
         assert_eq!(warehouse_map.robot, (4, 4));
         assert_eq!(
@@ -781,7 +782,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
                 .collect()
         );
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Left).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Left).unwrap();
 
         assert_eq!(warehouse_map.robot, (4, 4));
         assert_eq!(
@@ -805,7 +806,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
 
         println!("Moving robot left");
 
-        warehouse_map = move_robot(warehouse_map, &Direction::Left).unwrap();
+        warehouse_map = move_robot(warehouse_map, Direction::Left).unwrap();
 
         assert_eq!(warehouse_map.robot, (9, 3));
 
@@ -826,7 +827,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
         assert_eq!(warehouse_map.robot, (4, 4));
 
         for direction in directions {
-            warehouse_map = move_robot(warehouse_map, &direction).unwrap();
+            warehouse_map = move_robot(warehouse_map, direction).unwrap();
         }
 
         assert_eq!(warehouse_map.robot, (3, 4));

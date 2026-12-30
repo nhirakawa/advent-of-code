@@ -32,7 +32,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
         // Log every 100 moves or so
         if i % 100 == 0 {
-            debug!("=== After {} moves ===", i);
+            debug!("=== After {i} moves ===");
             for cart in &track.carts {
                 debug!("Cart {}: {} (tick {})", cart.id, cart.position, cart.tick);
             }
@@ -40,8 +40,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
         if let Some((position, tick)) = track.find_collision() {
             debug!(
-                "COLLISION DETECTED at move {} at position {} (tick {})",
-                i, position, tick
+                "COLLISION DETECTED at move {i} at position {position} (tick {tick})"
             );
             return Ok(position);
         }
@@ -58,7 +57,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         // Log every 100 moves or so
         if i % 100 == 0 {
-            debug!("=== After {} moves ===", i);
+            debug!("=== After {i} moves ===");
             for cart in &track.carts {
                 debug!("Cart {}: {} (tick {})", cart.id, cart.position, cart.tick);
             }
@@ -66,8 +65,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         if let Some((position, tick)) = track.find_collision() {
             debug!(
-                "COLLISION DETECTED at move {} at position {} (tick {})",
-                i, position, tick
+                "COLLISION DETECTED at move {i} at position {position} (tick {tick})"
             );
             track.remove_carts(&position);
         }
@@ -106,7 +104,7 @@ impl Track {
             );
 
             if let Some(segment) = self.segments.get(&next_cart_to_move.position) {
-                next_cart_to_move.turn(&segment.shape);
+                next_cart_to_move.turn(segment.shape);
             } else {
                 error!("Cart {} is not on a segment", next_cart_to_move.id);
             }
@@ -197,7 +195,7 @@ impl Display for Track {
                         CartDirection::Down => '↓',
                         CartDirection::Right => '→',
                     };
-                    write!(f, "{}", cart_char)?;
+                    write!(f, "{cart_char}")?;
                 } else if let Some(segment) = self.segments.get(&pos) {
                     let segment_char = match segment.shape {
                         TrackSegmentShape::Vertical => '│',
@@ -206,7 +204,7 @@ impl Display for Track {
                         TrackSegmentShape::LeftToRightRising => '┘', // connects bottom-left to top-right
                         TrackSegmentShape::LeftToRightFalling => '┐', // connects top-left to bottom-right
                     };
-                    write!(f, "{}", segment_char)?;
+                    write!(f, "{segment_char}")?;
                 } else {
                     write!(f, " ")?;
                 }
@@ -274,7 +272,7 @@ impl AddAssign<CartDirection> for Position {
             CartDirection::Right => {
                 self.x += 1;
             }
-        };
+        }
     }
 }
 
@@ -345,7 +343,7 @@ impl Cart {
         self.tick += 1;
     }
 
-    fn turn(&mut self, shape: &TrackSegmentShape) {
+    fn turn(&mut self, shape: TrackSegmentShape) {
         match shape {
             TrackSegmentShape::Vertical => {}
             TrackSegmentShape::Horizontal => {}
@@ -369,7 +367,7 @@ impl Cart {
                 self.direction = self.direction + self.intersection_choice;
                 self.intersection_choice = self.intersection_choice.next();
             }
-        };
+        }
     }
 }
 
@@ -418,7 +416,7 @@ enum CartDirection {
 }
 
 impl CartDirection {
-    fn left(&self) -> CartDirection {
+    fn left(self) -> CartDirection {
         match self {
             CartDirection::Up => CartDirection::Left,
             CartDirection::Left => CartDirection::Down,
@@ -427,11 +425,11 @@ impl CartDirection {
         }
     }
 
-    fn straight(&self) -> CartDirection {
-        *self
+    fn straight(self) -> CartDirection {
+        self
     }
 
-    fn right(&self) -> CartDirection {
+    fn right(self) -> CartDirection {
         match self {
             CartDirection::Up => CartDirection::Right,
             CartDirection::Left => CartDirection::Up,
@@ -476,7 +474,7 @@ enum IntersectionChoice {
 }
 
 impl IntersectionChoice {
-    fn next(&self) -> Self {
+    fn next(self) -> Self {
         match self {
             IntersectionChoice::Left => IntersectionChoice::Stright,
             IntersectionChoice::Stright => IntersectionChoice::Right,
@@ -487,6 +485,7 @@ impl IntersectionChoice {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::*;
 
     #[test]
@@ -512,8 +511,8 @@ mod tests {
             TrackSegmentShape::LeftToRightFalling
         );
 
-        assert!(TrackSegmentShape::try_from('x').is_err());
-        assert!(TrackSegmentShape::try_from(' ').is_err());
+        assert_that!(TrackSegmentShape::try_from('x')).is_err();
+        assert_that!(TrackSegmentShape::try_from(' ')).is_err();
     }
 
     #[test]
@@ -523,8 +522,8 @@ mod tests {
         assert_eq!(CartDirection::try_from('v').unwrap(), CartDirection::Down);
         assert_eq!(CartDirection::try_from('>').unwrap(), CartDirection::Right);
 
-        assert!(CartDirection::try_from('x').is_err());
-        assert!(CartDirection::try_from('|').is_err());
+        assert_that!(CartDirection::try_from('x')).is_err();
+        assert_that!(CartDirection::try_from('|')).is_err();
     }
 
     #[test]
@@ -637,7 +636,7 @@ mod tests {
     #[test]
     fn test_position_display() {
         let pos = Position { x: 42, y: 13 };
-        assert_eq!(format!("{}", pos), "42,13");
+        assert_eq!(format!("{pos}"), "42,13");
     }
 
     #[test]
@@ -645,20 +644,20 @@ mod tests {
         let mut cart = Cart::from((1, (0, 0), CartDirection::Up));
 
         // Test turning on LeftToRightRising curve (/)
-        cart.turn(&TrackSegmentShape::LeftToRightRising);
+        cart.turn(TrackSegmentShape::LeftToRightRising);
         assert_eq!(cart.direction, CartDirection::Right);
 
         // Reset and test from different directions
         cart.direction = CartDirection::Left;
-        cart.turn(&TrackSegmentShape::LeftToRightRising);
+        cart.turn(TrackSegmentShape::LeftToRightRising);
         assert_eq!(cart.direction, CartDirection::Down);
 
         cart.direction = CartDirection::Down;
-        cart.turn(&TrackSegmentShape::LeftToRightRising);
+        cart.turn(TrackSegmentShape::LeftToRightRising);
         assert_eq!(cart.direction, CartDirection::Left);
 
         cart.direction = CartDirection::Right;
-        cart.turn(&TrackSegmentShape::LeftToRightRising);
+        cart.turn(TrackSegmentShape::LeftToRightRising);
         assert_eq!(cart.direction, CartDirection::Up);
     }
 
@@ -667,19 +666,19 @@ mod tests {
         let mut cart = Cart::from((1, (0, 0), CartDirection::Up));
 
         // Test turning on LeftToRightFalling curve (\)
-        cart.turn(&TrackSegmentShape::LeftToRightFalling);
+        cart.turn(TrackSegmentShape::LeftToRightFalling);
         assert_eq!(cart.direction, CartDirection::Left);
 
         cart.direction = CartDirection::Left;
-        cart.turn(&TrackSegmentShape::LeftToRightFalling);
+        cart.turn(TrackSegmentShape::LeftToRightFalling);
         assert_eq!(cart.direction, CartDirection::Up);
 
         cart.direction = CartDirection::Down;
-        cart.turn(&TrackSegmentShape::LeftToRightFalling);
+        cart.turn(TrackSegmentShape::LeftToRightFalling);
         assert_eq!(cart.direction, CartDirection::Right);
 
         cart.direction = CartDirection::Right;
-        cart.turn(&TrackSegmentShape::LeftToRightFalling);
+        cart.turn(TrackSegmentShape::LeftToRightFalling);
         assert_eq!(cart.direction, CartDirection::Down);
     }
 
@@ -689,17 +688,17 @@ mod tests {
         assert_eq!(cart.intersection_choice, IntersectionChoice::Left);
 
         // First intersection: turn left
-        cart.turn(&TrackSegmentShape::Intersection);
+        cart.turn(TrackSegmentShape::Intersection);
         assert_eq!(cart.direction, CartDirection::Left);
         assert_eq!(cart.intersection_choice, IntersectionChoice::Stright);
 
         // Second intersection: go straight
-        cart.turn(&TrackSegmentShape::Intersection);
+        cart.turn(TrackSegmentShape::Intersection);
         assert_eq!(cart.direction, CartDirection::Left);
         assert_eq!(cart.intersection_choice, IntersectionChoice::Right);
 
         // Third intersection: turn right
-        cart.turn(&TrackSegmentShape::Intersection);
+        cart.turn(TrackSegmentShape::Intersection);
         assert_eq!(cart.direction, CartDirection::Up);
         assert_eq!(cart.intersection_choice, IntersectionChoice::Left);
     }
@@ -710,10 +709,10 @@ mod tests {
         let original_direction = cart.direction;
 
         // Straight tracks shouldn't change direction
-        cart.turn(&TrackSegmentShape::Vertical);
+        cart.turn(TrackSegmentShape::Vertical);
         assert_eq!(cart.direction, original_direction);
 
-        cart.turn(&TrackSegmentShape::Horizontal);
+        cart.turn(TrackSegmentShape::Horizontal);
         assert_eq!(cart.direction, original_direction);
     }
 
@@ -739,17 +738,17 @@ mod tests {
 
     #[test]
     fn test_track_parsing_with_curves() {
-        let input = r#"/\
-\/"#;
+        let input = r"/\
+\/";
         let track = Track::from_str(input).unwrap();
 
         assert_eq!(track.segments.len(), 4);
         assert_eq!(track.carts.len(), 0);
 
-        let seg1 = track.segments.get(&Position { x: 0, y: 0 }).unwrap();
+        let seg1 = &track.segments[&Position { x: 0, y: 0 }];
         assert_eq!(seg1.shape, TrackSegmentShape::LeftToRightRising);
 
-        let seg2 = track.segments.get(&Position { x: 1, y: 0 }).unwrap();
+        let seg2 = &track.segments[&Position { x: 1, y: 0 }];
         assert_eq!(seg2.shape, TrackSegmentShape::LeftToRightFalling);
     }
 

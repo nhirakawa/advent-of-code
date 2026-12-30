@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use nom::{bytes::complete::tag, multi::separated_list1, Parser};
 use std::collections::HashMap;
@@ -27,7 +29,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 fn breed(number_of_fish_by_day: &HashMap<u8, usize>) -> HashMap<u8, usize> {
     let mut result = HashMap::new();
 
-    for (day, count) in number_of_fish_by_day.iter() {
+    for (day, count) in number_of_fish_by_day {
         if *day == 0 {
             *result.entry(6).or_insert(0) += count;
             *result.entry(8).or_insert(0) += count;

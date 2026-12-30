@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
     IResult, Parser,
     branch::alt,
@@ -57,7 +59,10 @@ fn bfs(start: &(usize, usize), elevation_map: &ElevationMap) -> usize {
 fn neighbors(coordinate: &(usize, usize), elevation_map: &ElevationMap) -> Vec<(usize, usize)> {
     let (x, y) = *coordinate;
 
-    let current_elevation = elevation_map.map.get(coordinate).unwrap();
+    let current_elevation = elevation_map
+        .map
+        .get(coordinate)
+        .expect("neighbors are only computed for coordinates on the map");
 
     vec![(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
         .into_iter()

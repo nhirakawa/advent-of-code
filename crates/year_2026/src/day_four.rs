@@ -79,7 +79,7 @@ impl Display for BarcodeColor {
             BarcodeColor::Blue => 'b',
             BarcodeColor::Violet => 'v',
         };
-        write!(f, "{}", c)
+        write!(f, "{c}")
     }
 }
 
@@ -158,7 +158,7 @@ impl FromStr for Barcode {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         s.chars()
-            .map(|s| BarcodeColor::try_from(s).map_err(|_| anyhow!("Invalid barcode color: {s}")))
+            .map(|s| BarcodeColor::try_from(s).with_context(|| format!("Invalid barcode color: {s}")))
             .collect::<Result<_, _>>()
     }
 }
@@ -166,7 +166,7 @@ impl FromStr for Barcode {
 impl Display for Barcode {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         for color in &self.0 {
-            write!(f, "{}", color)?;
+            write!(f, "{color}")?;
         }
         Ok(())
     }
@@ -198,6 +198,7 @@ impl<'a> IntoIterator for &'a Barcode {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::*;
 
     fn barcode(s: &str) -> Barcode {
@@ -247,6 +248,6 @@ mod tests {
         assert!(barcode("?vrv").matches_chunks(2).unwrap());
         assert!(barcode("?rv").matches_chunks(2).unwrap());
         assert!(barcode("rv?v").matches_chunks(2).unwrap());
-        assert!(barcode("").matches_chunks(1).is_err());
+        assert_that!(barcode("").matches_chunks(1)).is_err();
     }
 }

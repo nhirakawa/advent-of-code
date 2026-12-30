@@ -155,18 +155,12 @@ impl AsciiComputer {
             self.step();
         }
     }
-
-    #[allow(dead_code)]
-    fn flush(&mut self) {
-        println!("{}", self.buffer);
-        self.buffer.clear();
-    }
 }
 
 fn to_data(command: &str) -> Vec<Data> {
-    let mut literal = command.chars().map(|c| c as u8 as Data).collect_vec();
-    if literal[literal.len() - 1] != b'\n' as Data {
-        literal.push(b'\n' as Data);
+    let mut literal = command.chars().map(|c| Data::from(c as u8)).collect_vec();
+    if literal[literal.len() - 1] != Data::from(b'\n') {
+        literal.push(Data::from(b'\n'));
     }
     literal
 }

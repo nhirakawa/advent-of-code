@@ -9,20 +9,18 @@ use log::info;
 
 use super::base::{Day, Year};
 
-#[allow(dead_code)]
+#[derive(Clone, Copy)]
 pub struct DotConfig {
     pub output_format: OutputFormat,
     pub layout_engine: LayoutEngine,
 }
 
-#[allow(dead_code)]
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
 pub enum OutputFormat {
     Png,
     Svg,
 }
 
-#[allow(dead_code)]
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Hash)]
 pub enum LayoutEngine {
     Dot,
@@ -47,7 +45,6 @@ pub fn write<B: AsRef<[u8]>>(year: Year, day: Day, filename: &str, b: B) -> anyh
     output_writer.write(filename, b)
 }
 
-#[allow(dead_code)]
 #[derive(Debug, Clone, Copy)]
 pub struct OutputWriter {
     year: Year,
@@ -71,7 +68,7 @@ impl OutputWriter {
         dot: B,
         config: DotConfig,
     ) -> anyhow::Result<()> {
-        if filename.contains(".") {
+        if filename.contains('.') {
             bail!("Filename should not contain a file extension");
         }
 
@@ -82,7 +79,7 @@ impl OutputWriter {
 
         let dot_path = self.output_directory().join(filename.to_owned() + ".dot");
 
-        self.write_internal(&dot_path, dot)?;
+        Self::write_internal(&dot_path, dot)?;
 
         let file_path = self
             .output_directory()
@@ -97,9 +94,12 @@ impl OutputWriter {
             .arg(&file_path)
             .output()
         {
-            bail!("Could not run {program_name} for path {dot_path:?} - {process_output}",);
+            bail!(
+                "Could not run {program_name} for path {} - {process_output}",
+                dot_path.display()
+            );
         } else {
-            info!("Graph written to {file_path:?}");
+            info!("Graph written to {}", file_path.display());
         }
 
         Ok(())
@@ -107,10 +107,10 @@ impl OutputWriter {
 
     pub fn write<B: AsRef<[u8]>>(&self, filename: &str, bytes: B) -> anyhow::Result<()> {
         let file_path = self.output_directory().join(filename);
-        self.write_internal(&file_path, bytes)
+        Self::write_internal(&file_path, bytes)
     }
 
-    fn write_internal<B: AsRef<[u8]>>(&self, path: &Path, bytes: B) -> anyhow::Result<()> {
+    fn write_internal<B: AsRef<[u8]>>(path: &Path, bytes: B) -> anyhow::Result<()> {
         let directory = path
             .parent()
             .ok_or(anyhow!("Could not get parent directory"))?;

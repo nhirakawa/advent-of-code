@@ -2,16 +2,16 @@ use anyhow::bail;
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
-    find_hash_with_leading_zeros_parallel(input, &LeadingZeros::Five)
+    find_hash_with_leading_zeros_parallel(input, LeadingZeros::Five)
 }
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
-    find_hash_with_leading_zeros_parallel(input, &LeadingZeros::Six)
+    find_hash_with_leading_zeros_parallel(input, LeadingZeros::Six)
 }
 
 fn find_hash_with_leading_zeros_parallel(
     input: &str,
-    leading_zeros: &LeadingZeros,
+    leading_zeros: LeadingZeros,
 ) -> anyhow::Result<String> {
     let number_of_threads = 8;
     let single_thread_batch_size = 100_000;
@@ -37,11 +37,11 @@ fn find_hash_with_leading_zeros_parallel(
 
 fn find_hash_with_leading_zeros<I: IntoIterator<Item = usize>>(
     input: &str,
-    leading_zeros: &LeadingZeros,
+    leading_zeros: LeadingZeros,
     numbers: I,
 ) -> anyhow::Result<usize> {
     for i in numbers {
-        let digest = md5::compute(format!("{}{}", input, i)).0;
+        let digest = md5::compute(format!("{input}{i}")).0;
         if leading_zeros.matches(&digest) {
             return Ok(i);
         }
@@ -57,7 +57,7 @@ enum LeadingZeros {
 }
 
 impl LeadingZeros {
-    fn matches(&self, digest: &[u8; 16]) -> bool {
+    fn matches(self, digest: &[u8; 16]) -> bool {
         match self {
             LeadingZeros::Five => digest.starts_with(&[0, 0]) && digest[2] < 16,
             LeadingZeros::Six => digest.starts_with(&[0, 0, 0]),

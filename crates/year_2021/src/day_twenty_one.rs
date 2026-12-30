@@ -226,7 +226,10 @@ fn parse_starting_positions(s: &str) -> anyhow::Result<(usize, usize)> {
         bail!("Expected two lines, got {}", lines.len());
     }
 
-    #[allow(clippy::get_first)]
+    #[expect(
+        clippy::get_first,
+        reason = "get(0) is more readable when combined with get(1)"
+    )]
     let player_one_line = lines.get(0).expect("could not get first line");
     let player_two_line = lines.get(1).expect("could not get second line");
 

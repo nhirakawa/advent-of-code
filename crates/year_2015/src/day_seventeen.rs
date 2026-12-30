@@ -23,10 +23,11 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 }
 
 /// Returns the number of ways to fill the target amount of containers with the given container sizes.
+/// 
 /// The index is the index of the current container size being considered.
-/// The chosen_containers is the number of containers that have been chosen so far.
-/// The container_sizes is the list of container sizes as a usize - each bit represents whether the container at that index has been chosen.
-/// The target is the amount of liters that need to be filled.
+/// The `chosen_containers` is the number of containers that have been chosen so far.
+/// The `container_sizes` is the list of container sizes as a usize - each bit represents whether the container at that index has been chosen.
+/// The `target` is the amount of liters that need to be filled.
 fn count_containers(
     index: usize,
     chosen_containers: Vec<usize>,
@@ -51,7 +52,7 @@ fn count_containers(
     ));
 
     if container_sizes[index] <= target {
-        let mut chosen_containers = chosen_containers.clone();
+        let mut chosen_containers = chosen_containers;
         chosen_containers.push(index);
 
         filled_containers.extend(count_containers(

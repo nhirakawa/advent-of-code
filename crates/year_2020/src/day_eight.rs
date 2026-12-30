@@ -1,12 +1,12 @@
 use anyhow::bail;
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::not_line_ending,
     combinator::{map, map_res},
     multi::separated_list1,
     sequence::preceded,
-    IResult, Parser,
 };
 use std::collections::HashSet;
 
@@ -23,7 +23,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let instructions = parse_instructions(input)?;
 
-    let mut copy = instructions.to_owned();
+    let mut copy = instructions.clone();
 
     for (index, instruction) in instructions.iter().enumerate() {
         match instruction {
@@ -35,7 +35,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 let updated = Op::Jmp { value: *value };
                 copy[index] = updated;
             }
-            _ => {}
+            Op::Acc { .. } => {}
         }
 
         let (result, counter) = execute(&copy);
@@ -71,7 +71,7 @@ fn execute(instructions: &[Op]) -> (OperationResult, u32) {
         match current {
             Op::Acc { value } => {
                 accumulator += value;
-                program_counter += 1
+                program_counter += 1;
             }
             Op::Jmp { value } => {
                 program_counter = ((program_counter as i32) + value) as usize;

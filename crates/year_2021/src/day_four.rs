@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{spaces, unsigned_number};
 use nom::{
     bytes::complete::tag,
@@ -16,7 +18,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
     let first_winner = &bingo_subsystem.winners[0];
 
-    Ok(first_winner.last_called as u32 * first_winner.sum_uncalled_numbers())
+    Ok(u32::from(first_winner.last_called) * first_winner.sum_uncalled_numbers())
 }
 
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
@@ -26,7 +28,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let last_winner = &bingo_subsystem.winners[bingo_subsystem.winners.len() - 1];
 
-    Ok(last_winner.last_called as u32 * last_winner.sum_uncalled_numbers())
+    Ok(u32::from(last_winner.last_called) * last_winner.sum_uncalled_numbers())
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -65,7 +67,7 @@ impl BingoCard {
         self.coordinates_by_value
             .keys()
             .filter(|n| !self.called.contains(*n))
-            .map(|n| *n as u32)
+            .map(|n| u32::from(*n))
             .sum()
     }
 }
@@ -99,7 +101,7 @@ struct BingoSubsystem {
 impl BingoSubsystem {
     fn call_numbers(&mut self) {
         for number in &self.numbers {
-            for bingo_card in self.bingo_cards.iter_mut() {
+            for bingo_card in &mut self.bingo_cards {
                 if bingo_card.is_winner() {
                     continue;
                 }

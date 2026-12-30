@@ -1,12 +1,14 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{number, unsigned_number};
 use log::debug;
 use nom::{
+    IResult, Parser,
     bytes::complete::tag,
     character::complete::multispace0,
     combinator::{all_consuming, into, map, value},
     multi::separated_list1,
     sequence::{delimited, separated_pair, terminated},
-    IResult, Parser,
 };
 use std::{
     collections::{HashMap, HashSet},
@@ -56,7 +58,7 @@ fn find_absolute_coordinates_for_scanners_and_beacons(
     known_coordinates.extend(&scanner_0.beacons);
 
     while known_scanner_locations.len() < scanners.len() {
-        for scanner in scanners.iter() {
+        for scanner in scanners {
             if known_scanner_locations.contains_key(&scanner.id) {
                 continue;
             }
@@ -80,7 +82,7 @@ fn find_scanner_position_and_true_beacon_locations(
 ) -> Option<(Coordinate, Vec<Coordinate>)> {
     // check all rotations
     for rotation in Rotation::all() {
-        let current_scanner = other.rotate(&rotation);
+        let current_scanner = other.rotate(rotation);
 
         for scanner_0_coordinate in known_coordinates {
             for scanner_1_coordinate in &current_scanner.beacons {
@@ -119,26 +121,7 @@ impl ScannerView {
         ScannerView { id, beacons }
     }
 
-    #[allow(dead_code)]
-    fn fingerprints(&self) -> Vec<SegmentAndFingerprint> {
-        let mut fingerprints = Vec::new();
-
-        for (outer_index, outer) in self.beacons.iter().enumerate() {
-            for (inner_index, inner) in self.beacons.iter().enumerate() {
-                if inner_index <= outer_index {
-                    continue;
-                }
-
-                let fingerprint =
-                    SegmentAndFingerprint::new(*outer, *inner, Fingerprint::new(outer, inner));
-                fingerprints.push(fingerprint);
-            }
-        }
-
-        fingerprints
-    }
-
-    fn rotate(&self, rotation: &Rotation) -> ScannerView {
+    fn rotate(&self, rotation: Rotation) -> ScannerView {
         let beacons = self
             .beacons
             .iter()
@@ -149,42 +132,6 @@ impl ScannerView {
             id: self.id,
             beacons,
         }
-    }
-}
-
-#[derive(Debug, PartialEq)]
-struct SegmentAndFingerprint {
-    c1: Coordinate,
-    c2: Coordinate,
-    fingerprint: Fingerprint,
-}
-
-impl SegmentAndFingerprint {
-    fn new(c1: Coordinate, c2: Coordinate, fingerprint: Fingerprint) -> SegmentAndFingerprint {
-        SegmentAndFingerprint {
-            c1,
-            c2,
-            fingerprint,
-        }
-    }
-}
-
-#[derive(Debug, PartialEq)]
-struct Fingerprint {
-    l1_norm: i32,
-    l1_max: i32,
-}
-
-impl Fingerprint {
-    fn new(c1: &Coordinate, c2: &Coordinate) -> Fingerprint {
-        let l1_x = (c1.x - c2.x).abs();
-        let l1_y = (c1.y - c2.y).abs();
-        let l1_z = (c1.z - c2.z).abs();
-
-        let l1_norm = l1_x + l1_y + l1_z;
-        let l1_max = l1_x.max(l1_y).max(l1_z);
-
-        Fingerprint { l1_norm, l1_max }
     }
 }
 
@@ -206,7 +153,7 @@ impl Coordinate {
             + (self.z - other.z).unsigned_abs()
     }
 
-    fn rotate(&self, rotation: &Rotation) -> Coordinate {
+    fn rotate(&self, rotation: Rotation) -> Coordinate {
         let mut x = self.x;
         let mut y = self.y;
         let mut z = self.z;
@@ -233,7 +180,7 @@ impl Coordinate {
                 y *= -1;
                 z *= -1;
             }
-        };
+        }
 
         match rotation.coordinate_order {
             CoordinateOrder::XYZ => (x, y, z),
@@ -299,7 +246,7 @@ impl Rotation {
     }
 }
 
-#[allow(clippy::upper_case_acronyms)]
+#[expect(clippy::upper_case_acronyms, reason = "Coordinate axes are conventionally uppercase")]
 #[derive(Debug, PartialEq, Clone, Copy)]
 enum Negation {
     XYZ,
@@ -327,7 +274,10 @@ impl Negation {
     }
 }
 
-#[allow(clippy::upper_case_acronyms)]
+#[expect(
+    clippy::upper_case_acronyms,
+    reason = "Coordinate axes are conventionally uppercase"
+)]
 #[derive(Debug, PartialEq, Clone, Copy)]
 enum CoordinateOrder {
     XYZ,
@@ -396,7 +346,7 @@ mod tests {
 
     #[test]
     fn test_parse_coordinate() {
-        assert_eq!(coordinate("-7,0,8"), Ok(("", (-7, 0, 8).into())))
+        assert_eq!(coordinate("-7,0,8"), Ok(("", (-7, 0, 8).into())));
     }
 
     #[test]
@@ -405,7 +355,7 @@ mod tests {
 
         let rotation = Rotation::new(Negation::XYZ, CoordinateOrder::XZY);
 
-        let rotated = coordinate.rotate(&rotation);
+        let rotated = coordinate.rotate(rotation);
 
         assert_eq!(rotated, Coordinate::new(1, 3, 2));
     }

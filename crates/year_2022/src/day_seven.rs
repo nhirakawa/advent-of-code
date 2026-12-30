@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use anyhow::anyhow;
 use log::info;
@@ -45,7 +47,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let mut potentially_deleted_directory_sizes = vec![];
 
     for (name, size) in filesystem.directory_sizes {
-        info!("{} has size {}", name, size);
+        info!("{name} has size {size}");
         if size >= space_to_free {
             potentially_deleted_directory_sizes.push(size);
         }

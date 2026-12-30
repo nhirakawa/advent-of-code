@@ -66,7 +66,7 @@ impl BotSystem {
 
             ids.push(id);
             bots.insert(id, bot);
-            bot_values.insert(id, BotValues::new(id));
+            bot_values.insert(id, BotValues::new());
         }
 
         Ok(BotSystem {
@@ -102,7 +102,7 @@ impl BotSystem {
                 Target::Output(Output { id: low_id }) => {
                     self.outputs.insert(low_id, low);
                 }
-            };
+            }
 
             match bot.high {
                 Target::Bot(high_id) => {
@@ -111,7 +111,7 @@ impl BotSystem {
                 Target::Output(Output { id: low_id }) => {
                     self.outputs.insert(low_id, high);
                 }
-            };
+            }
         }
 
         Ok(())
@@ -134,17 +134,14 @@ impl BotSystem {
     }
 }
 
-#[allow(unused)]
 struct BotValues {
-    id: u8,
     first: Option<u8>,
     second: Option<u8>,
 }
 
 impl BotValues {
-    fn new(id: u8) -> BotValues {
+    fn new() -> BotValues {
         BotValues {
-            id,
             first: None,
             second: None,
         }
@@ -246,8 +243,8 @@ mod parse {
         sequence::{preceded, separated_pair},
     };
 
-    use common::parse::finish;
     use crate::day_ten::model::{Bot, Input, Instruction, Output, Target};
+    use common::parse::finish;
 
     pub fn parse_context(i: &str) -> anyhow::Result<(Vec<Input>, Vec<Bot>)> {
         let instructions = finish(instructions, i)?;
@@ -259,7 +256,7 @@ mod parse {
             match instruction {
                 Instruction::Input(input) => inputs.push(input),
                 Instruction::Bot(bot) => bots.push(bot),
-            };
+            }
         }
 
         Ok((inputs, bots))

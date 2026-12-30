@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{
     collections::{HashMap, HashSet},
     convert::{TryFrom, TryInto},
@@ -5,7 +7,7 @@ use std::{
     ops::{BitXor, Rem, Sub},
 };
 
-use anyhow::{anyhow, bail};
+use anyhow::{Context, anyhow, bail};
 use itertools::Itertools;
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -128,7 +130,7 @@ impl From<Digit> for i8 {
 
 impl From<Digit> for i32 {
     fn from(digit: Digit) -> i32 {
-        i8::from(digit) as i32
+        i32::from(i8::from(digit))
     }
 }
 
@@ -157,7 +159,7 @@ impl TryFrom<u128> for Digit {
             7 => Ok(Self::Seven),
             8 => Ok(Self::Eight),
             9 => Ok(Self::Nine),
-            _ => bail!("Invalid digit: {}", value),
+            _ => bail!("Invalid digit: {value}"),
         }
     }
 }
@@ -167,7 +169,7 @@ fn parse(input: &str) -> anyhow::Result<Vec<u128>> {
         .lines()
         .map(|line| {
             line.parse::<u128>()
-                .map_err(|_| anyhow::anyhow!("Failed to parse line: {}", line))
+                .with_context(|| format!("Failed to parse line: {line}"))
         })
         .collect()
 }
@@ -223,7 +225,7 @@ mod tests {
                 Digit::Four,
                 Digit::Two
             ]
-        )
+        );
     }
 
     #[test]

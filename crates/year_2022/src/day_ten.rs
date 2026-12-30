@@ -1,14 +1,16 @@
-use common::answer::*;
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
+use common::answer::PixelatedString;
 use common::constants::{empty_square, solid_square};
 use common::parse::{finish, number};
 use nom::Parser;
 use nom::{
+    IResult,
     branch::alt,
     bytes::complete::tag,
     combinator::{map, value},
     multi::separated_list1,
     sequence::preceded,
-    IResult,
 };
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -37,12 +39,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .as_chunks::<40>()
         .0
         .iter()
-        .map(|v| {
-            v.iter()
-                .map(|c| c.to_string())
-                .collect::<Vec<String>>()
-                .join("")
-        })
+        .map(|v| v.iter().collect::<String>())
         .collect::<Vec<String>>()
         .join("\n");
 

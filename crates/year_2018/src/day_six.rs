@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{unsigned_number, whitespace};
 use anyhow::anyhow;
 use log::info;
@@ -27,7 +29,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
             targets_by_distance.insert(coordinate.manhattan_distance(target), target);
         }
 
-        let min_distance = targets_by_distance.keys().cloned().min().unwrap();
+        let min_distance = targets_by_distance.keys().copied().min().unwrap();
 
         let min_distance_targets = targets_by_distance.get_vec(&min_distance);
 
@@ -173,7 +175,7 @@ mod tests {
 
     #[test]
     fn test_coordinate() {
-        assert_eq!(coordinate("275, 276"), Ok(("", (275, 276).into())))
+        assert_eq!(coordinate("275, 276"), Ok(("", (275, 276).into())));
     }
 
     #[test]

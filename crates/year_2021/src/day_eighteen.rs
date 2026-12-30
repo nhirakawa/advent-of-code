@@ -1,13 +1,15 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use log::debug;
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::multispace0,
     combinator::{all_consuming, into, map, value},
     multi::{many1, separated_list1},
     sequence::terminated,
-    IResult, Parser,
 };
 use std::fmt::Display;
 
@@ -22,8 +24,8 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let mut max_magnitude = 0;
 
-    for first in numbers.iter() {
-        for second in numbers.iter() {
+    for first in &numbers {
+        for second in &numbers {
             if first == second {
                 continue;
             }
@@ -73,18 +75,18 @@ fn add(first: &Number, second: &Number) -> Number {
 
 fn reduce(number: &Number) -> Number {
     let mut before = number.clone();
-    debug!("reducing {:?}", before);
+    debug!("reducing {before:?}");
     loop {
         let after = explode(&before);
         if before != after {
-            debug!("exploded {:?}", after);
+            debug!("exploded {after:?}");
             before = after;
             continue;
         }
 
         let after = split(&after);
         if before != after {
-            debug!("split    {:?}", after);
+            debug!("split    {after:?}");
             before = after;
             continue;
         }
@@ -105,7 +107,7 @@ fn explode(number: &Number) -> Number {
     let mut applied_count = 0;
     let mut skip_next_closing_bracket = false;
 
-    for symbol in number.symbols.iter() {
+    for symbol in &number.symbols {
         if let Symbol::Comma = symbol {
             if last_placed != Symbol::Comma {
                 result.push(*symbol);
@@ -135,12 +137,11 @@ fn explode(number: &Number) -> Number {
 
                     // look back to find a number
                     while let Some(popped) = result.pop() {
-                        debug!("checking {}", popped);
+                        debug!("checking {popped}");
                         if let Symbol::Number(left_number) = popped {
                             let new_left_number = left_number + current_number;
                             debug!(
-                                "found left number {}, new combined number is {}",
-                                left_number, new_left_number
+                                "found left number {left_number}, new combined number is {new_left_number}"
                             );
                             stack.push(Symbol::Number(new_left_number));
                             break;
@@ -208,8 +209,8 @@ fn split(number: &Number) -> Number {
                 applied = true;
                 result.push(Symbol::OpenBracket);
 
-                let first = (number as f32 / 2.0).floor() as u8;
-                let second = (number as f32 / 2.0).ceil() as u8;
+                let first = (f32::from(number) / 2.0).floor() as u8;
+                let second = (f32::from(number) / 2.0).ceil() as u8;
 
                 result.push(Symbol::Number(first));
                 result.push(Symbol::Comma);
@@ -237,8 +238,8 @@ fn magnitude(number: &Number) -> u64 {
             Symbol::OpenBracket => symbol_multiplier *= 3,
             Symbol::CloseBracket => symbol_multiplier /= 2,
             Symbol::Comma => symbol_multiplier = (symbol_multiplier * 2) / 3,
-            Symbol::Number(number) => magnitude += *number as u64 * symbol_multiplier as u64,
-        };
+            Symbol::Number(number) => magnitude += u64::from(*number) * symbol_multiplier as u64,
+        }
     }
 
     magnitude
@@ -264,11 +265,10 @@ impl core::fmt::Debug for Number {
         let out = self
             .symbols
             .iter()
-            .map(|s| s.to_string())
-            .collect::<Vec<String>>()
-            .join("");
+            .map(Symbol::to_string)
+            .collect::<String>();
 
-        write!(f, "{}", out)
+        write!(f, "{out}")
     }
 }
 
@@ -292,14 +292,14 @@ impl core::fmt::Debug for Symbol {
             Self::OpenBracket => write!(f, "["),
             Self::CloseBracket => write!(f, "]"),
             Self::Comma => write!(f, ","),
-            Self::Number(number) => write!(f, "{}", number),
+            Self::Number(number) => write!(f, "{number}"),
         }
     }
 }
 
 impl Display for Symbol {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self)
+        write!(f, "{self:?}")
     }
 }
 
@@ -392,7 +392,7 @@ mod tests {
                 Symbol::CloseBracket
             ]
             .into()
-        )
+        );
     }
 
     #[test]
@@ -444,7 +444,9 @@ mod tests {
 
     #[test]
     fn test_example() {
-        let numbers = parse_symbols("[[[0,[5,8]],[[1,7],[9,6]]],[[4,[1,2]],[[1,4],2]]]\n[[[5,[2,8]],4],[5,[[9,9],0]]]\n[6,[[[6,2],[5,6]],[[7,6],[4,7]]]]\n[[[6,[0,7]],[0,9]],[4,[9,[9,0]]]]\n[[[7,[6,4]],[3,[1,3]]],[[[5,5],1],9]]\n[[6,[[7,3],[3,2]]],[[[3,8],[5,7]],4]]\n[[[[5,4],[7,7]],8],[[8,3],8]]\n[[9,3],[[9,9],[6,[4,9]]]]\n[[2,[[7,7],7]],[[5,8],[[9,3],[0,2]]]]\n[[[[5,2],5],[8,[3,7]]],[[5,[7,5]],[4,4]]]");
+        let numbers = parse_symbols(
+            "[[[0,[5,8]],[[1,7],[9,6]]],[[4,[1,2]],[[1,4],2]]]\n[[[5,[2,8]],4],[5,[[9,9],0]]]\n[6,[[[6,2],[5,6]],[[7,6],[4,7]]]]\n[[[6,[0,7]],[0,9]],[4,[9,[9,0]]]]\n[[[7,[6,4]],[3,[1,3]]],[[[5,5],1],9]]\n[[6,[[7,3],[3,2]]],[[[3,8],[5,7]],4]]\n[[[[5,4],[7,7]],8],[[8,3],8]]\n[[9,3],[[9,9],[6,[4,9]]]]\n[[2,[[7,7],7]],[[5,8],[[9,3],[0,2]]]]\n[[[[5,2],5],[8,[3,7]]],[[5,[7,5]],[4,4]]]",
+        );
         debug!("{} numbers", numbers.len());
 
         let sum = iterated_add(&numbers);

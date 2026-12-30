@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use crate::computer::Computer;
 
 pub fn part_one(program: &str) -> anyhow::Result<impl ToString> {
@@ -60,7 +62,7 @@ impl ArcadeCabinet {
                             self.last_paddle_position = (x, y);
                         }
                         _ => {}
-                    };
+                    }
                 }
             }
 
@@ -110,7 +112,7 @@ impl From<i128> for TileType {
             2 => TileType::Block,
             3 => TileType::HorizontalPaddle,
             4 => TileType::Ball,
-            _ => panic!("cannot convert {} to TileType", i),
+            _ => panic!("cannot convert {i} to TileType"),
         }
     }
 }

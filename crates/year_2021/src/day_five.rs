@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use nom::bytes::complete::tag;
 use nom::combinator::{all_consuming, into};
@@ -18,8 +20,8 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
                     *counter.entry(point).or_insert(0) += 1;
                 }
             }
-            _ => {}
-        };
+            Slope::Diagonal { .. } => {}
+        }
     }
 
     Ok(counter.values().filter(|count| **count >= 2).count())

@@ -52,6 +52,7 @@ fn execute_spring_script(
     Ok(out_of_ascii_range[0])
 }
 
+#[derive(Clone, Copy)]
 enum SensorMode {
     Normal,
     Extended,
@@ -62,18 +63,18 @@ fn to_spring_script(program: Vec<&str>, sensor_mode: SensorMode) -> Vec<Data> {
 
     for instruction in program {
         data.append(&mut to_data(instruction));
-        data.push(b'\n' as Data);
+        data.push(Data::from(b'\n'));
     }
     let final_instruction = match sensor_mode {
         SensorMode::Normal => "WALK",
         SensorMode::Extended => "RUN",
     };
     data.append(&mut to_data(final_instruction));
-    data.push(b'\n' as Data);
+    data.push(Data::from(b'\n'));
 
     data
 }
 
 fn to_data(instruction: &str) -> Vec<Data> {
-    instruction.bytes().map(|b| b as Data).collect_vec()
+    instruction.bytes().map(Data::from).collect_vec()
 }

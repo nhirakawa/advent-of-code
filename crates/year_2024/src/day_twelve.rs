@@ -22,8 +22,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
         if is_in_another_region {
             debug!(
-                "Skipping coordinate {:?} as it is in another region",
-                coordinate
+                "Skipping coordinate {coordinate:?} as it is in another region"
             );
             continue;
         }
@@ -69,8 +68,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         if is_in_another_region {
             debug!(
-                "Skipping coordinate {:?} as it is in another region",
-                coordinate
+                "Skipping coordinate {coordinate:?} as it is in another region"
             );
             continue;
         }
@@ -98,7 +96,7 @@ fn flood_search(coordinate: Coordinate, grid: &Grid) -> anyhow::Result<(Region, 
         .get(&coordinate)
         .ok_or_else(|| anyhow::anyhow!("No plot found at coordinate {coordinate:?}"))?;
 
-    debug!("Flood search at {:?} ({plot})", coordinate);
+    debug!("Flood search at {coordinate:?} ({plot})");
 
     let mut visited = HashSet::new();
     let mut seen = HashSet::new();
@@ -254,18 +252,6 @@ impl Region {
     pub fn contains(&self, other_coordinate: &Coordinate) -> bool {
         self.coordinates.contains(other_coordinate)
     }
-
-    #[allow(dead_code)]
-    pub fn intersection(&self, other: &Region) -> HashSet<Coordinate> {
-        if self.plot != other.plot {
-            return HashSet::new();
-        }
-
-        self.coordinates
-            .intersection(&other.coordinates)
-            .copied()
-            .collect()
-    }
 }
 
 fn bfs_edges(
@@ -293,10 +279,10 @@ fn bfs_edges(
 
         if visited.insert(current) {
             let potential_neighbor_coordinates = [
-                (current.0 .0 + 1, current.0 .1),
-                (current.0 .0 - 1, current.0 .1),
-                (current.0 .0, current.0 .1 + 1),
-                (current.0 .0, current.0 .1 - 1),
+                (current.0.0 + 1, current.0.1),
+                (current.0.0 - 1, current.0.1),
+                (current.0.0, current.0.1 + 1),
+                (current.0.0, current.0.1 - 1),
             ];
 
             for neighbor in potential_neighbor_coordinates {

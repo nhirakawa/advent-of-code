@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use anyhow::anyhow;
 use log::debug;
@@ -24,7 +26,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         game.play_round();
     }
 
-    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().cloned().collect();
+    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().copied().collect();
 
     values.sort_unstable();
 
@@ -45,7 +47,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         game.play_round();
     }
 
-    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().cloned().collect();
+    let mut values: Vec<usize> = game.inspected_items_by_monkey.values().copied().collect();
 
     values.sort_unstable();
 
@@ -80,7 +82,7 @@ impl KeepAwayGame {
 
         let mut modulo = 1;
 
-        for monkey in monkeys.iter() {
+        for monkey in &monkeys {
             inspected_items_by_monkey.insert(monkey.id, 0);
 
             modulo *= monkey.test.divisible_by;
@@ -125,7 +127,7 @@ impl KeepAwayGame {
                 }
             }
 
-            for monkey in self.monkeys.iter_mut() {
+            for monkey in &mut self.monkeys {
                 monkey.items.extend(&new_items_for_monkeys[monkey.id]);
             }
         }
@@ -136,7 +138,7 @@ impl KeepAwayGame {
             debug!("== After round {} ==", self.round);
             for id in &self.monkey_ids {
                 let inspected_items = self.inspected_items_by_monkey[id];
-                debug!("Monkey {id} inspected {inspected_items} items",)
+                debug!("Monkey {id} inspected {inspected_items} items");
             }
 
             debug!("\n");

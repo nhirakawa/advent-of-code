@@ -101,7 +101,7 @@ impl AssembunnyInterpreter {
                     let output = self.resolve(argument);
                     self.outputs.push(output);
                 }
-            };
+            }
             self.program_counter += 1;
         }
 
@@ -247,7 +247,7 @@ impl FromStr for Instruction {
             bail!("Cannot parse instruction from empty string");
         }
 
-        let tokens = s.split(" ").collect_vec();
+        let tokens = s.split(' ').collect_vec();
 
         if tokens.len() < 2 {
             bail!("Expected at least 2 tokens, found {}", tokens.len());

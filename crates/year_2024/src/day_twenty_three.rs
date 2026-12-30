@@ -79,7 +79,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         }
 
         if current_clique.len() > largest_clique.len() {
-            largest_clique = current_clique.clone();
+            largest_clique.clone_from(&current_clique);
         }
     }
 
@@ -117,7 +117,7 @@ impl Computer {
         Self { first, second }
     }
 
-    fn starts_with_t(&self) -> bool {
+    fn starts_with_t(self) -> bool {
         self.first == 't'
     }
 
@@ -133,8 +133,8 @@ impl Computer {
         Ok(Self::new(first, second))
     }
 
-    #[allow(dead_code)]
-    fn as_index(&self) -> usize {
+    #[cfg(test)]
+    fn as_index(self) -> usize {
         (self.first as usize - 'a' as usize) * 26 + (self.second as usize - 'a' as usize)
     }
 }
@@ -151,8 +151,8 @@ fn parse(input: &str) -> anyhow::Result<LanParty> {
 
     for (line_number, line) in input.lines().enumerate() {
         let (first, second) = line
-            .split_once("-")
-            .ok_or(anyhow!("Could not parse line {}", line_number))?;
+            .split_once('-')
+            .ok_or(anyhow!("Could not parse line {line_number}"))?;
 
         let first = Computer::from_str(first)?;
         let second = Computer::from_str(second)?;

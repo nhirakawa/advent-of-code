@@ -1,11 +1,11 @@
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::char,
     combinator::{all_consuming, map, value},
     multi::many1,
     sequence::terminated,
-    IResult, Parser,
 };
 use std::cmp::Ordering;
 use std::collections::HashSet;
@@ -22,22 +22,18 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let min_seat_pointer = seat_pointers
         .clone()
         .into_iter()
-        .min_by_key(SeatPointer::get_seat_id)
         .map(|pointer| pointer.get_seat_id())
+        .min()
         .unwrap_or(0);
 
     let max_seat_pointer = seat_pointers
         .clone()
         .into_iter()
-        .max_by_key(SeatPointer::get_seat_id)
         .map(|pointer| pointer.get_seat_id())
+        .max()
         .unwrap_or(0);
 
-    let seat_ids: HashSet<u32> = seat_pointers
-        .clone()
-        .into_iter()
-        .map(|s| s.get_seat_id())
-        .collect();
+    let seat_ids: HashSet<u32> = seat_pointers.into_iter().map(|s| s.get_seat_id()).collect();
 
     let mut possible_solutions = Vec::new();
 
@@ -193,8 +189,8 @@ fn to_seat_pointer(directions: Vec<Direction>) -> SeatPointer {
         }
     }
 
-    assert!(row.0 == row.1);
-    assert!(column.0 == column.1);
+    assert_eq!(row.0, row.1, "the directions narrow the rows to a single row");
+    assert_eq!(column.0, column.1, "the directions narrow the columns to a single column");
 
     (row.0, column.0).into()
 }

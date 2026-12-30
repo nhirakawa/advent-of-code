@@ -25,7 +25,7 @@ fn sum_value(value: &Value, ignore_key: IgnoreKey) -> anyhow::Result<i64> {
             if let Some(number) = number.as_i64() {
                 Ok(number)
             } else {
-                bail!("Invalid number {}", number)
+                bail!("Invalid number {number}")
             }
         }
         Value::String(_) => Ok(0),
@@ -38,7 +38,7 @@ fn sum_value(value: &Value, ignore_key: IgnoreKey) -> anyhow::Result<i64> {
         }
         Value::Object(map) => {
             if ignore_key == IgnoreKey::Red {
-                for (_, value) in map.iter() {
+                for (_, value) in map {
                     if let Value::String(string) = value
                         && string == "red"
                     {
@@ -48,7 +48,7 @@ fn sum_value(value: &Value, ignore_key: IgnoreKey) -> anyhow::Result<i64> {
             }
 
             let mut sum = 0;
-            for (_, value) in map.iter() {
+            for (_, value) in map {
                 sum += sum_value(value, ignore_key)?;
             }
             Ok(sum)

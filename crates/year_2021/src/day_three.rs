@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use log::debug;
 use nom::{
     branch::alt,
@@ -27,7 +29,7 @@ fn calculate_gamma_and_epsilon(binary_numbers: &BinaryNumbers) -> (BinaryNumber,
         let mut ones = 0;
         let mut zeros = 0;
 
-        for number in binary_numbers.numbers.iter() {
+        for number in &binary_numbers.numbers {
             match number.get(index).unwrap() {
                 Bit::One => ones += 1,
                 Bit::Zero => zeros += 1,
@@ -96,11 +98,11 @@ fn life_support_rating_base(
     let mut ones = 0;
     let mut zeros = 0;
 
-    for number in binary_numbers.numbers.iter() {
+    for number in &binary_numbers.numbers {
         match number.get(index).unwrap() {
             Bit::One => ones += 1,
             Bit::Zero => zeros += 1,
-        };
+        }
     }
 
     let bit_to_keep = match (ones.cmp(&zeros), life_support_mode) {
@@ -114,8 +116,8 @@ fn life_support_rating_base(
 
     let mut numbers_to_keep = Vec::new();
 
-    for number in binary_numbers.numbers.iter() {
-        if number.get(index).cloned().unwrap() == bit_to_keep {
+    for number in &binary_numbers.numbers {
+        if number.get(index).copied().unwrap() == bit_to_keep {
             numbers_to_keep.push(number.clone());
         }
     }
@@ -138,9 +140,8 @@ struct BinaryNumbers {
 impl BinaryNumbers {
     fn new(numbers: Vec<BinaryNumber>) -> Self {
         let lengths: HashSet<usize> = numbers.iter().map(BinaryNumber::len).collect();
-        if lengths.len() != 1 {
-            panic!("{:?}", lengths)
-        }
+        // TODO(debt) - return a Result (map_res in the parser) and use ensure!
+        assert_eq!(lengths.len(), 1, "{lengths:?}");
 
         let cardinality = lengths.into_iter().next().unwrap();
 
@@ -187,7 +188,7 @@ impl Display for BinaryNumber {
             .collect::<Vec<&str>>()
             .join("");
 
-        write!(f, "{}", bit_string)
+        write!(f, "{bit_string}")
     }
 }
 
@@ -204,7 +205,7 @@ enum Bit {
 }
 
 impl Bit {
-    fn value(&self) -> i32 {
+    fn value(self) -> i32 {
         match &self {
             Bit::Zero => 0,
             Bit::One => 1,

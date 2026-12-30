@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use anyhow::anyhow;
 use multiset::HashMultiSet;
@@ -33,7 +35,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let most_slept_minute = minutes
         .distinct_elements()
         .max_by_key(|m| minutes.count_of(*m))
-        .cloned()
+        .copied()
         .ok_or(anyhow!("No minutes found"))?;
 
     Ok(guard_id * most_slept_minute)
@@ -51,7 +53,7 @@ fn highest_frequency(minutes: &HashMultiSet<usize>) -> usize {
     minutes
         .distinct_elements()
         .max_by_key(|minute| minutes.count_of(*minute))
-        .cloned()
+        .copied()
         .unwrap()
 }
 
@@ -93,7 +95,7 @@ fn get_minutes_slept_by_guard(records: &[Record]) -> HashMap<usize, HashMultiSet
 
     let mut minutes_slept_by_guard = HashMap::new();
 
-    for (guard_id, records) in records_by_guard.iter() {
+    for (guard_id, records) in &records_by_guard {
         if records.is_empty() {
             minutes_slept_by_guard.insert(*guard_id, HashMultiSet::new());
         } else {
@@ -259,7 +261,7 @@ mod tests {
                     guard_id: 10
                 }
             ))
-        )
+        );
     }
 
     #[test]
@@ -278,7 +280,7 @@ mod tests {
                     }
                 }
             ))
-        )
+        );
     }
 
     #[test]
@@ -297,7 +299,7 @@ mod tests {
                     }
                 }
             ))
-        )
+        );
     }
 
     #[test]
@@ -314,16 +316,16 @@ mod tests {
                     minute: 30
                 }
             ))
-        )
+        );
     }
 
     #[test]
     fn test_date() {
-        assert_eq!(date("1518-11-01"), Ok(("", (1518, 11, 1))))
+        assert_eq!(date("1518-11-01"), Ok(("", (1518, 11, 1))));
     }
 
     #[test]
     fn test_time() {
-        assert_eq!(time("23:58"), Ok(("", (23, 58))))
+        assert_eq!(time("23:58"), Ok(("", (23, 58))));
     }
 }

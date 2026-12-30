@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::bail;
 use itertools::Itertools;
 use std::collections::{HashSet, VecDeque};
@@ -57,7 +59,7 @@ enum KeyAlgorithm {
 struct Hash {
     index: usize,
     /// The hexadecimal representation of the key
-    #[allow(unused)]
+    #[cfg_attr(not(test), expect(dead_code, reason = "Only read in tests"))]
     key: String,
     /// The first char that is repeated 3 times in a row, if present
     same_char: Option<char>,
@@ -91,6 +93,10 @@ impl Hash {
                 repeated_chars.insert(a);
             }
 
+            #[expect(
+                clippy::nonminimal_bool,
+                reason = "Spelling out each triple reads better than the minimized form"
+            )]
             if same_char.is_none()
                 && ((a == b && b == c) || (b == c && c == d) || (c == d && d == e))
             {

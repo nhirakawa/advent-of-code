@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
     bytes::complete::{tag, take_until},
     character::complete::digit1,
@@ -19,7 +21,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
             let mut has_valid_rule = false;
 
             for rule in &rules_and_tickets.rules.rules {
-                if rule.is_field_valid(field) {
+                if rule.is_field_valid(*field) {
                     has_valid_rule = true;
                     break;
                 }
@@ -76,7 +78,7 @@ fn assign_rules_to_fields(rules_and_tickets: &RulesAndTickets) -> HashMap<usize,
             for ticket in &valid_tickets {
                 let field = ticket[field_index];
 
-                if !rule.is_field_valid(&field) {
+                if !rule.is_field_valid(field) {
                     is_valid_for_field = false;
                 }
             }
@@ -134,9 +136,9 @@ struct Rule {
 }
 
 impl Rule {
-    pub fn is_field_valid(&self, field: &u64) -> bool {
+    pub fn is_field_valid(&self, field: u64) -> bool {
         for range in &self.ranges {
-            if range.contains(field) {
+            if range.contains(&field) {
                 return true;
             }
         }
@@ -166,7 +168,7 @@ impl Rules {
             let mut is_field_valid = false;
 
             for rule in &self.rules {
-                if rule.is_field_valid(field) {
+                if rule.is_field_valid(*field) {
                     is_field_valid = true;
                 }
             }
@@ -344,11 +346,11 @@ mod tests {
             ranges: vec![1..=3, 5..=7],
         };
 
-        assert!(rule.is_field_valid(&1));
-        assert!(rule.is_field_valid(&2));
-        assert!(rule.is_field_valid(&3));
-        assert!(!rule.is_field_valid(&4));
-        assert!(rule.is_field_valid(&5));
+        assert!(rule.is_field_valid(1));
+        assert!(rule.is_field_valid(2));
+        assert!(rule.is_field_valid(3));
+        assert!(!rule.is_field_valid(4));
+        assert!(rule.is_field_valid(5));
     }
 
     #[test]

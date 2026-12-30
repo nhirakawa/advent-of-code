@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use anyhow::{anyhow, bail};
 use log::debug;
@@ -64,7 +66,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         debug!("{lower} - {lower_value} ... {upper} - {upper_value}");
 
-        let midpoint = (lower + upper) / 2;
+        let midpoint = lower.midpoint(upper);
 
         if lower_value.abs_diff(value_to_match) > upper_value.abs_diff(value_to_match) {
             lower = midpoint - 1;
@@ -116,8 +118,8 @@ fn evaluate_and_return_values_at_root(input: &str, humn_value: u128) -> (u128, u
     equations.results.insert("humn".to_string(), humn_value);
     equations.evaluate();
 
-    let lhs_value = equations.results.get(lhs_equation).cloned().unwrap_or(0);
-    let rhs_value = equations.results.get(rhs_equation).cloned().unwrap_or(0);
+    let lhs_value = equations.results.get(lhs_equation).copied().unwrap_or(0);
+    let rhs_value = equations.results.get(rhs_equation).copied().unwrap_or(0);
 
     (lhs_value, rhs_value)
 }
@@ -131,7 +133,7 @@ impl Equations {
     fn new(equations: Vec<Equation>) -> Equations {
         let mut results = HashMap::new();
 
-        for equation in equations.iter() {
+        for equation in &equations {
             if let Expression::Constant { value } = equation.expression {
                 results.insert(equation.result.clone(), value);
             }
@@ -246,7 +248,7 @@ enum Operator {
 }
 
 impl Operator {
-    fn apply(&self, lhs: u128, rhs: u128) -> Option<u128> {
+    fn apply(self, lhs: u128, rhs: u128) -> Option<u128> {
         match self {
             Operator::Multiply => lhs.checked_mul(rhs),
             Operator::Subtract => lhs.checked_sub(rhs),

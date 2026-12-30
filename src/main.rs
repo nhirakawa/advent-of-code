@@ -1,3 +1,8 @@
+#![expect(
+    clippy::unwrap_used,
+    reason = "TODO(debt) - replace unwrap with ? or expect"
+)]
+
 extern crate clap;
 
 use ansi_term::Color::Red;
@@ -139,7 +144,7 @@ fn main() -> anyhow::Result<()> {
                 part_two,
             } = runner;
 
-            let day_result = run_solution(&year, &day, part_one, part_two);
+            let day_result = run_solution(year, day, part_one, part_two);
 
             let DayResult {
                 parts,
@@ -147,7 +152,7 @@ fn main() -> anyhow::Result<()> {
                 day: _day,
             } = day_result;
 
-            collect_test_results(&year, &day, &parts, &mut test_results);
+            collect_test_results(year, day, &parts, &mut test_results);
         }
 
         display_test_summary(&test_results);
@@ -160,7 +165,7 @@ fn main() -> anyhow::Result<()> {
                 part_two,
             } = runner;
 
-            let day_result = run_solution(&year, &day, part_one, part_two);
+            let day_result = run_solution(year, day, part_one, part_two);
 
             let DayResult {
                 parts,
@@ -168,7 +173,7 @@ fn main() -> anyhow::Result<()> {
                 day: _day,
             } = day_result;
 
-            display_results(&year, &day, &parts);
+            display_results(year, day, parts);
         }
     }
 
@@ -223,8 +228,8 @@ fn run_day(year: Year, day: Day) -> DayRunner {
 }
 
 fn run_solution(
-    year: &Year,
-    day: &Day,
+    year: Year,
+    day: Day,
     part_one: Option<fn(&str) -> anyhow::Result<String>>,
     part_two: Option<fn(&str) -> anyhow::Result<String>>,
 ) -> DayResult {
@@ -251,26 +256,26 @@ fn run_solution(
             });
 
             DayResult {
-                year: *year,
-                day: *day,
+                year,
+                day,
                 parts: Ok((part_one, part_two)),
             }
         }
         Err(e) => DayResult {
-            year: *year,
-            day: *day,
+            year,
+            day,
             parts: Err(e),
         },
     }
 }
 
-fn read_input(year: &Year, day: &Day) -> anyhow::Result<String> {
+fn read_input(year: Year, day: Day) -> anyhow::Result<String> {
     let path = format!("input/year-{year}/day-{day}.txt");
     std::fs::read_to_string(&path).with_context(|| format!("Could not read {path}"))
 }
 
-fn read_expected_output(year: &Year, day: &Day, part: &Part) -> anyhow::Result<String> {
-    let path = format!("output/year-{year}/day-{day}/part-{part}.txt",);
+fn read_expected_output(year: Year, day: Day, part: Part) -> anyhow::Result<String> {
+    let path = format!("output/year-{year}/day-{day}/part-{part}.txt");
     std::fs::read_to_string(&path)
         .with_context(|| format!("Could not read expected output from {path}"))
 }
@@ -370,15 +375,15 @@ fn get_runners(run_mode: &RunMode) -> Vec<DayRunner> {
     }
 }
 
-fn is_last_day(year: &Year, day: &Day) -> bool {
+fn is_last_day(year: Year, day: Day) -> bool {
     let last_day = if year.as_u32() >= 2025 { 12 } else { 25 };
     day.as_u8() == last_day
 }
 
 fn display_results(
-    year: &Year,
-    day: &Day,
-    parts: &anyhow::Result<(Option<PartAnswer>, Option<PartAnswer>)>,
+    year: Year,
+    day: Day,
+    parts: anyhow::Result<(Option<PartAnswer>, Option<PartAnswer>)>,
 ) {
     match parts {
         Ok((part_one, part_two)) => {
@@ -403,7 +408,7 @@ fn display_results(
     }
 }
 
-fn handle_part_display(year: &Year, day: &Day, part: &Option<PartAnswer>) {
+fn handle_part_display(year: Year, day: Day, part: Option<PartAnswer>) {
     match part {
         Some(PartAnswer {
             part,
@@ -439,8 +444,8 @@ fn handle_part_display(year: &Year, day: &Day, part: &Option<PartAnswer>) {
 }
 
 fn collect_test_results(
-    year: &Year,
-    day: &Day,
+    year: Year,
+    day: Day,
     parts: &anyhow::Result<(Option<PartAnswer>, Option<PartAnswer>)>,
     test_results: &mut TestResults,
 ) {
@@ -451,7 +456,7 @@ fn collect_test_results(
             duration: _,
         }) = part_one
         {
-            collect_test_for_part(year, day, part, solution, test_results);
+            collect_test_for_part(year, day, *part, solution, test_results);
         }
 
         if let Some(PartAnswer {
@@ -460,15 +465,15 @@ fn collect_test_results(
             duration: _,
         }) = part_two
         {
-            collect_test_for_part(year, day, part, solution, test_results);
+            collect_test_for_part(year, day, *part, solution, test_results);
         }
     }
 }
 
 fn collect_test_for_part(
-    year: &Year,
-    day: &Day,
-    part: &Part,
+    year: Year,
+    day: Day,
+    part: Part,
     solution: &str,
     test_results: &mut TestResults,
 ) {
@@ -476,9 +481,9 @@ fn collect_test_for_part(
         && solution.trim() != expected.trim()
     {
         test_results.violations.push(TestViolation {
-            year: *year,
-            day: *day,
-            part: *part,
+            year,
+            day,
+            part,
             expected: expected.trim().to_string(),
             actual: solution.trim().to_string(),
         });

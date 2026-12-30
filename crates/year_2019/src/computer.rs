@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use log::{debug, trace};
 use nom::{
     IResult, Parser,
@@ -84,8 +86,8 @@ impl Display for Instruction {
                     third.get_address()
                 )
             }
-            _s => {
-                write!(f, "{:?}", _s)
+            other => {
+                write!(f, "{other:?}")
             }
         }
     }
@@ -148,8 +150,8 @@ impl Memory {
         self.0[key] = value;
     }
 
-    fn get(&self, key: &usize) -> Option<&Data> {
-        self.0.get(*key)
+    fn get(&self, key: usize) -> Option<&Data> {
+        self.0.get(key)
     }
 }
 
@@ -253,17 +255,17 @@ impl Computer {
     }
 
     fn fetch_instruction(&self) -> Instruction {
-        let raw = self.memory.get(&self.program_counter).cloned().unwrap_or(0);
+        let raw = self.memory.get(self.program_counter).copied().unwrap_or(0);
         let op_code = raw % 100;
         let first_parameter_mode = (raw / 100) % 10;
         let second_parameter_mode = (raw / 1_000) % 10;
-        let _third_parameter_mode = (raw / 10_000) % 10;
+        let third_parameter_mode = (raw / 10_000) % 10;
 
         match op_code {
             1 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::Add {
                     first,
@@ -274,7 +276,7 @@ impl Computer {
             2 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::Multiply {
                     first,
@@ -305,7 +307,7 @@ impl Computer {
             7 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::LessThan {
                     first,
@@ -316,7 +318,7 @@ impl Computer {
             8 => {
                 let first = self.fetch_parameter(self.program_counter + 1, first_parameter_mode);
                 let second = self.fetch_parameter(self.program_counter + 2, second_parameter_mode);
-                let third = self.fetch_parameter(self.program_counter + 3, _third_parameter_mode);
+                let third = self.fetch_parameter(self.program_counter + 3, third_parameter_mode);
 
                 Instruction::Equal {
                     first,
@@ -330,7 +332,7 @@ impl Computer {
                 Instruction::AdjustRelativeBase { only }
             }
             99 => Instruction::Halt,
-            _ => panic!("Could not interpret {:?} as an instruction", op_code),
+            _ => panic!("Could not interpret {op_code:?} as an instruction"),
         }
     }
 
@@ -342,7 +344,7 @@ impl Computer {
                 Parameter::Position(parameter)
             }
             1 => {
-                let value = self.memory.get(&program_counter).cloned().unwrap_or(0);
+                let value = self.memory.get(program_counter).copied().unwrap_or(0);
 
                 let parameter = ImmediateParameter {
                     program_counter,
@@ -353,11 +355,11 @@ impl Computer {
             }
             2 => {
                 let base = self.relative_base;
-                let offset = self.memory.get(&program_counter).cloned().unwrap_or(0);
+                let offset = self.memory.get(program_counter).copied().unwrap_or(0);
 
                 let address = (base + offset) as usize;
 
-                let value = self.memory.get(&address).cloned().unwrap_or(0);
+                let value = self.memory.get(address).copied().unwrap_or(0);
 
                 let parameter = RelativeParameter {
                     base,
@@ -368,13 +370,13 @@ impl Computer {
 
                 Parameter::Relative(parameter)
             }
-            _ => panic!("{} is not a valid parameter mode", mode),
+            _ => panic!("{mode} is not a valid parameter mode"),
         }
     }
 
     fn fetch_position_parameter(&self, program_counter: usize) -> PositionParameter {
-        let pointer = self.memory.get(&program_counter).cloned().unwrap_or(0) as usize;
-        let value = self.memory.get(&pointer).cloned().unwrap_or(0);
+        let pointer = self.memory.get(program_counter).copied().unwrap_or(0) as usize;
+        let value = self.memory.get(pointer).copied().unwrap_or(0);
 
         PositionParameter {
             program_counter,
@@ -479,7 +481,7 @@ impl Computer {
             Instruction::Halt => {
                 self.is_halted = true;
             }
-        };
+        }
     }
 
     pub fn step_until_blocked(&mut self) {

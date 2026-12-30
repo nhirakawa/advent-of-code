@@ -12,7 +12,7 @@ use common::math;
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let junction_boxes = JunctionBoxes::from_str(input)?;
     let mut circuits = Circuits::new(junction_boxes.0.clone());
-    let connections = collect_junction_connections(junction_boxes.clone());
+    let connections = collect_junction_connections(junction_boxes);
 
     let mut ordered_connections = OrderedConnections::from(connections);
 
@@ -33,7 +33,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let junction_boxes = JunctionBoxes::from_str(input)?;
     let mut circuits = Circuits::new(junction_boxes.0.clone());
-    let connections = collect_junction_connections(junction_boxes.clone());
+    let connections = collect_junction_connections(junction_boxes);
 
     let mut ordered_connections = OrderedConnections::from(connections);
 
@@ -280,6 +280,7 @@ impl FromStr for JunctionBoxes {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::*;
 
     #[test]
@@ -288,8 +289,8 @@ mod tests {
             JunctionBox::from_str("162,817,812").unwrap(),
             JunctionBox([162, 817, 812])
         );
-        assert!(JunctionBox::from_str("162,817, 812").is_err());
-        assert!(JunctionBox::from_str("162,817,asdf").is_err());
+        assert_that!(JunctionBox::from_str("162,817, 812")).is_err();
+        assert_that!(JunctionBox::from_str("162,817,asdf")).is_err();
     }
 
     #[test]
@@ -390,7 +391,7 @@ mod tests {
 
         let mut circuits = Circuits::new(junction_boxes.clone());
 
-        let connections = collect_junction_connections(junction_boxes.clone());
+        let connections = collect_junction_connections(junction_boxes);
 
         let mut ordered_connections = OrderedConnections::from(connections);
 

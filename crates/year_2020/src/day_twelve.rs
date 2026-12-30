@@ -113,7 +113,7 @@ enum ActionType {
 fn parse_actions(s: &str) -> Actions {
     let mut actions = Vec::new();
 
-    for line in s.trim().split('\n') {
+    for line in s.lines() {
         let (action_type, value) = line.split_at(1);
         let action_type = match action_type {
             "N" => Some(ActionType::North),

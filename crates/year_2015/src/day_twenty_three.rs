@@ -55,21 +55,21 @@ impl Computer {
                 match register {
                     Register::A => self.register_a /= 2,
                     Register::B => self.register_b /= 2,
-                };
+                }
                 self.program_counter += 1;
             }
             Instruction::Triple(register) => {
                 match register {
                     Register::A => self.register_a *= 3,
                     Register::B => self.register_b *= 3,
-                };
+                }
                 self.program_counter += 1;
             }
             Instruction::Increment(register) => {
                 match register {
                     Register::A => self.register_a += 1,
                     Register::B => self.register_b += 1,
-                };
+                }
                 self.program_counter += 1;
             }
             Instruction::JumpOffset(offset) => {
@@ -109,7 +109,7 @@ impl Computer {
                     self.program_counter += 1;
                 }
             }
-        };
+        }
 
         false
     }
@@ -121,7 +121,7 @@ impl FromStr for Computer {
         let mut instructions = Vec::new();
         for line in s.lines() {
             let instruction =
-                Instruction::from_str(line).with_context(|| format!("Invalid line: {}", line))?;
+                Instruction::from_str(line).with_context(|| format!("Invalid line: {line}"))?;
             instructions.push(instruction);
         }
         Ok(Self::new(instructions))
@@ -142,7 +142,7 @@ impl FromStr for Register {
         } else if let "b" = s {
             Ok(Register::B)
         } else {
-            bail!("Invalid register: {}", s)
+            bail!("Invalid register: {s}")
         }
     }
 }
@@ -161,7 +161,7 @@ impl FromStr for Instruction {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (instruction, operands) = s
             .split_once(' ')
-            .ok_or_else(|| anyhow!("Invalid instruction: {}", s))?;
+            .ok_or_else(|| anyhow!("Invalid instruction: {s}"))?;
 
         if let "hlf" = instruction {
             let register = operands.trim();
@@ -206,7 +206,7 @@ impl FromStr for Instruction {
         } else if let "jio" = instruction {
             let (register, offset) = operands
                 .split_once(", ")
-                .ok_or_else(|| anyhow!("Invalid instruction: {}", s))?;
+                .ok_or_else(|| anyhow!("Invalid instruction: {s}"))?;
 
             let register = register.trim();
             let register = register
@@ -220,7 +220,7 @@ impl FromStr for Instruction {
 
             Ok(Instruction::JumpIfOne(register, offset))
         } else {
-            bail!("Invalid instruction: {}", s)
+            bail!("Invalid instruction: {s}")
         }
     }
 }

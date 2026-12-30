@@ -1,11 +1,13 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::{digit1, multispace0},
     combinator::{map, map_res, value},
     multi::many1,
     sequence::{preceded, terminated},
-    IResult, Parser,
 };
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -45,7 +47,10 @@ fn evaluate_expression(expression: &[Token], addition_has_higher_precedence: boo
     evaluate_reverse_polish_expression(shunting_yard(expression, addition_has_higher_precedence))
 }
 
-#[allow(clippy::branches_sharing_code)]
+#[expect(
+    clippy::branches_sharing_code,
+    reason = "Add and Multiply are similar enough to share implementations"
+)]
 fn shunting_yard(
     tokens: &[Token],
     addition_has_higher_precedence: bool,

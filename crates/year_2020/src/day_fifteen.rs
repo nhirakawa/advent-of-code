@@ -38,8 +38,8 @@ impl SpokenNumbers {
         this
     }
 
-    pub fn has_been_spoken_more_than_once(&self, integer: &u32) -> bool {
-        self.second_most_recent.contains_key(integer)
+    pub fn has_been_spoken_more_than_once(&self, integer: u32) -> bool {
+        self.second_most_recent.contains_key(&integer)
     }
 
     fn speak_number(&mut self, integer: u32) {
@@ -51,27 +51,33 @@ impl SpokenNumbers {
         };
 
         self.last_spoken = integer;
-        self.max_spoken = self.max_spoken.max(self.last_spoken)
+        self.max_spoken = self.max_spoken.max(self.last_spoken);
     }
 
     pub fn get_next_number(&self) -> u32 {
-        if !self.has_been_spoken_more_than_once(&self.last_spoken) {
-            0
-        } else {
-            let most_recent = self.most_recent.get(&self.last_spoken).unwrap();
-            let second_most_recent = self.second_most_recent.get(&self.last_spoken).unwrap();
+        if self.has_been_spoken_more_than_once(self.last_spoken) {
+            let most_recent = self
+                .most_recent
+                .get(&self.last_spoken)
+                .expect("last_spoken has been spoken before");
+            let second_most_recent = self
+                .second_most_recent
+                .get(&self.last_spoken)
+                .expect("last_spoken has been spoken more than once");
 
             *most_recent - *second_most_recent
+        } else {
+            0
         }
     }
 
     pub fn speak_next_number(&mut self) {
-        self.speak_number(self.get_next_number())
+        self.speak_number(self.get_next_number());
     }
 
     pub fn fast_forward_to_turn_number(&mut self, turn_number: u32) {
         while self.turn_number < turn_number {
-            self.speak_next_number()
+            self.speak_next_number();
         }
     }
 }

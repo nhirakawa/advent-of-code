@@ -28,7 +28,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .iter()
         .filter_map(|block| match block {
             Block::File { id } => Some(*id),
-            _ => None,
+            Block::Free => None,
         })
         .unique()
         .collect_vec();
@@ -38,15 +38,14 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let size = range_of_block.end() - range_of_block.start() + 1;
 
         debug!(
-            "Moving file {} with size {} ({:?})",
-            id, size, range_of_block
+            "Moving file {id} with size {size} ({range_of_block:?})"
         );
 
         if let Some(range) = find_free_space(&range_of_block, &blocks) {
-            debug!("Found free space: {:?}", range);
+            debug!("Found free space: {range:?}");
             blocks = move_file(*id, range_of_block, range, &blocks);
         } else {
-            debug!("No free space found for file {}", id);
+            debug!("No free space found for file {id}");
         }
     }
 
@@ -113,10 +112,11 @@ fn is_compact(blocks: &Blocks) -> bool {
     blocks.iter().tuple_windows().all(|(first, second, third)| {
         matches!(
             (first, second, third),
-            (Block::File { .. }, Block::File { .. }, Block::File { .. })
-                | (Block::File { .. }, Block::File { .. }, Block::Free)
-                | (Block::File { .. }, Block::Free, Block::Free)
-                | (Block::Free, Block::Free, Block::Free)
+            (
+                Block::File { .. },
+                Block::File { .. },
+                Block::File { .. } | Block::Free
+            ) | (Block::File { .. } | Block::Free, Block::Free, Block::Free)
         )
     })
 }

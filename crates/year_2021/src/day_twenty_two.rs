@@ -74,7 +74,7 @@ impl FromStr for State {
         match s {
             "on" => Ok(State::On),
             "off" => Ok(State::Off),
-            _ => Err(anyhow!("Invalid state: {}", s)),
+            _ => Err(anyhow!("Invalid state: {s}")),
         }
     }
 }
@@ -179,7 +179,7 @@ impl Cuboid {
 impl FromStr for Cuboid {
     type Err = anyhow::Error;
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let (state, rest) = s.split_once(" ").ok_or(anyhow!("Invalid input - no ' '"))?;
+        let (state, rest) = s.split_once(' ').ok_or(anyhow!("Invalid input - no ' '"))?;
         let state = State::from_str(state)?;
         let volume = parse_volume(rest)?;
 
@@ -235,13 +235,13 @@ impl SignedVolume {
 
 fn parse_volume(s: &str) -> anyhow::Result<Volume> {
     let (first, rest) = s
-        .split_once(",")
+        .split_once(',')
         .ok_or(anyhow!("Input does not contain ','"))?;
     let (second, third) = rest
-        .split_once(",")
+        .split_once(',')
         .ok_or(anyhow!("Input does not contain second ','"))?;
 
-    if third.contains(",") {
+    if third.contains(',') {
         bail!("Invalid input - remaining input contains ','");
     }
 
@@ -268,10 +268,10 @@ fn parse_range(s: &str) -> anyhow::Result<RangeInclusive<isize>> {
         .ok_or(anyhow!("Input does not contain '..'"))?;
     let first = first
         .parse()
-        .with_context(|| format!("Input not a number: {}", first))?;
+        .with_context(|| format!("Input not a number: {first}"))?;
     let second = second
         .parse()
-        .with_context(|| format!("Input not a number: {}", second))?;
+        .with_context(|| format!("Input not a number: {second}"))?;
 
     let min = isize::min(first, second);
     let max = isize::max(first, second);

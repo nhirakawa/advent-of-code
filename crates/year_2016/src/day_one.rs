@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use anyhow::bail;
 use nom::{
@@ -42,7 +44,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 CardinalDirection::East => current_location.0 += 1,
                 CardinalDirection::South => current_location.1 -= 1,
                 CardinalDirection::West => current_location.0 -= 1,
-            };
+            }
 
             if !seen_locations.insert(current_location) {
                 return Ok(current_location.0.abs() + current_location.1.abs());
@@ -77,7 +79,7 @@ enum CardinalDirection {
 }
 
 impl CardinalDirection {
-    fn apply(&self, direction: &Direction) -> Self {
+    fn apply(self, direction: &Direction) -> Self {
         match (self, *direction) {
             (CardinalDirection::North, Direction::Left(_)) => CardinalDirection::West,
             (CardinalDirection::East, Direction::Left(_)) => CardinalDirection::North,

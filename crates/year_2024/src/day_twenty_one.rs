@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::fmt::Write;
 use std::{
     collections::{HashMap, HashSet, VecDeque},
@@ -20,7 +22,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         let mut min_len_sum = 0;
 
         for (from, to) in door_code.into_iter().tuple_windows() {
-            let shortest_directional_paths = from.shortest_directional_paths_to(to);
+            let shortest_directional_paths = from.shortest_directional_paths_to(*to);
 
             let mut min_len = usize::MAX;
 
@@ -55,7 +57,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let mut min_len_sum = 0;
 
         for (from, to) in door_code.into_iter().tuple_windows() {
-            let shortest_directional_paths = from.shortest_directional_paths_to(to);
+            let shortest_directional_paths = from.shortest_directional_paths_to(*to);
 
             let mut min_len = usize::MAX;
 
@@ -112,7 +114,7 @@ fn find_shortest_path_len_directional_keypad<K: IntoIterator<Item = DirectionalK
         let min_len = if let Some(min_len) = memo.get(&memo_state).copied() {
             min_len
         } else {
-            let shortest_directional_paths = from.shortest_directional_paths_to(&to);
+            let shortest_directional_paths = from.shortest_directional_paths_to(to);
 
             let mut min_len = usize::MAX;
 
@@ -176,7 +178,7 @@ enum NumericKeypad {
 }
 
 impl NumericKeypad {
-    fn move_to(&self, direction: &Direction) -> Option<NumericKeypad> {
+    fn move_to(self, direction: Direction) -> Option<NumericKeypad> {
         match (self, direction) {
             (NumericKeypad::Seven, Direction::Up) => None,
             (NumericKeypad::Seven, Direction::Right) => Some(NumericKeypad::Eight),
@@ -225,14 +227,14 @@ impl NumericKeypad {
         }
     }
 
-    fn shortest_directional_paths_to(&self, other: &Self) -> Vec<Vec<DirectionalKeypad>> {
+    fn shortest_directional_paths_to(self, other: Self) -> Vec<Vec<DirectionalKeypad>> {
         if self == other {
             return vec![vec![DirectionalKeypad::Activate]];
         }
 
         let mut queue = VecDeque::new();
 
-        queue.push_back((0, *self, vec![]));
+        queue.push_back((0, self, vec![]));
 
         let mut minimum_distance = usize::MAX;
         let mut shortest_paths = vec![];
@@ -248,7 +250,7 @@ impl NumericKeypad {
                 continue;
             }
 
-            if key == *other {
+            if key == other {
                 // If current distance is less than the minimum distance we've found so far, clear the state
                 if distance < minimum_distance {
                     minimum_distance = distance;
@@ -268,7 +270,7 @@ impl NumericKeypad {
             }
 
             for next_direction in Direction::values() {
-                if let Some(next_key) = key.move_to(&next_direction) {
+                if let Some(next_key) = key.move_to(next_direction) {
                     let next_distance = distance + 1;
                     let mut next_directions = directions.clone();
                     next_directions.push(next_direction);
@@ -333,7 +335,7 @@ enum DirectionalKeypad {
 }
 
 impl DirectionalKeypad {
-    fn move_to(&self, direction: &Direction) -> Option<DirectionalKeypad> {
+    fn move_to(self, direction: Direction) -> Option<DirectionalKeypad> {
         match (self, direction) {
             (DirectionalKeypad::Up, Direction::Up) => None,
             (DirectionalKeypad::Up, Direction::Right) => Some(DirectionalKeypad::Activate),
@@ -358,14 +360,14 @@ impl DirectionalKeypad {
         }
     }
 
-    fn shortest_directional_paths_to(&self, other: &Self) -> Vec<Vec<DirectionalKeypad>> {
+    fn shortest_directional_paths_to(self, other: Self) -> Vec<Vec<DirectionalKeypad>> {
         if self == other {
             return vec![vec![DirectionalKeypad::Activate]];
         }
 
         let mut queue = VecDeque::new();
 
-        queue.push_back((0, *self, vec![]));
+        queue.push_back((0, self, vec![]));
 
         let mut minimum_distance = usize::MAX;
 
@@ -382,7 +384,7 @@ impl DirectionalKeypad {
                 continue;
             }
 
-            if key == *other {
+            if key == other {
                 // If current distance is less than the minimum distance we've found so far, clear the state
                 if distance < minimum_distance {
                     minimum_distance = distance;
@@ -402,7 +404,7 @@ impl DirectionalKeypad {
             }
 
             for next_direction in Direction::values() {
-                if let Some(next_key) = key.move_to(&next_direction) {
+                if let Some(next_key) = key.move_to(next_direction) {
                     let next_distance = distance + 1;
                     let mut next_directions = directions.clone();
                     next_directions.push(next_direction);
@@ -467,7 +469,7 @@ fn parse(input: &str) -> anyhow::Result<Vec<DoorCode>> {
     let mut door_codes = Vec::new();
 
     for line in input.lines() {
-        if !line.ends_with("A") {
+        if !line.ends_with('A') {
             bail!("Line '{line}' does not end with 'A'");
         }
 
@@ -496,7 +498,7 @@ mod tests {
     #[test]
     fn test_move_numeric_keypad() {
         let key = NumericKeypad::Activate;
-        let shortest_paths = key.shortest_directional_paths_to(&NumericKeypad::Zero);
+        let shortest_paths = key.shortest_directional_paths_to(NumericKeypad::Zero);
 
         assert_eq!(shortest_paths.len(), 1);
         assert_eq!(
@@ -505,7 +507,7 @@ mod tests {
         );
 
         let key = NumericKeypad::Zero;
-        let shortest_paths = key.shortest_directional_paths_to(&NumericKeypad::Two);
+        let shortest_paths = key.shortest_directional_paths_to(NumericKeypad::Two);
 
         assert_eq!(shortest_paths.len(), 1);
         assert_eq!(
@@ -514,7 +516,7 @@ mod tests {
         );
 
         let key = NumericKeypad::Two;
-        let shortest_paths = key.shortest_directional_paths_to(&NumericKeypad::Nine);
+        let shortest_paths = key.shortest_directional_paths_to(NumericKeypad::Nine);
 
         assert_eq!(shortest_paths.len(), 3);
         assert!(shortest_paths.contains(&vec![

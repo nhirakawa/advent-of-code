@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use nom::{
     IResult, Parser,
@@ -24,7 +26,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         .iter()
         .map(|coordinate| height_map.get(coordinate))
         .flat_map(Option::into_iter)
-        .map(|height| (height + 1) as u32)
+        .map(|height| u32::from(height + 1))
         .sum::<u32>())
 }
 
@@ -63,7 +65,7 @@ fn build_height_map(grid: &[Row]) -> HeightMap {
 fn find_lowest_points(height_map: &HeightMap) -> HashSet<Coordinate> {
     let mut lowest_points = HashSet::new();
 
-    for ((x, y), height) in height_map.iter() {
+    for ((x, y), height) in height_map {
         let lower_than_surrounding = vec![
             height_map.get(&(x - 1, *y)),
             height_map.get(&(x + 1, *y)),
@@ -131,6 +133,6 @@ mod tests {
 
     #[test]
     fn test_digit() {
-        assert_eq!(digit("123"), Ok(("23", 1)))
+        assert_eq!(digit("123"), Ok(("23", 1)));
     }
 }

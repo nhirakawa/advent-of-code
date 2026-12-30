@@ -45,7 +45,7 @@ where
 {
     match all_consuming(terminated(parser, multispace0)).parse(input) {
         Ok((_, output)) => Ok(output),
-        Err(e) => Err(anyhow::anyhow!("Parse error: {:?}", e)),
+        Err(e) => Err(anyhow::anyhow!("Parse error: {e:?}")),
     }
 }
 

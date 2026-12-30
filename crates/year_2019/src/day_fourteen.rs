@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use log::debug;
 use nom::bytes::complete::tag;
@@ -33,8 +35,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         let midpoint = ((upper_bound - lower_bound) / 2) + lower_bound;
 
         debug!(
-            "lower: {},  mid: {}, upper: {}",
-            lower_bound, midpoint, upper_bound
+            "lower: {lower_bound},  mid: {midpoint}, upper: {upper_bound}"
         );
 
         let mut reactor =
@@ -42,7 +43,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
         let was_produced_midpoint = reactor.produce_fuel(midpoint);
 
-        debug!("can produce {} fuel: {}", midpoint, was_produced_midpoint);
+        debug!("can produce {midpoint} fuel: {was_produced_midpoint}");
 
         if was_produced_midpoint {
             lower_bound = midpoint;
@@ -51,7 +52,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         }
     }
 
-    debug!("upper: {}, lower: {}", upper_bound, lower_bound);
+    debug!("upper: {upper_bound}, lower: {lower_bound}");
 
     debug!(
         "can produce for {}: {}",
@@ -71,9 +72,11 @@ fn index_reactions_by_output_name(reactions: &[Reaction]) -> HashMap<String, Rea
     let mut reactions_by_output_name = HashMap::new();
 
     for reaction in reactions {
-        if reactions_by_output_name.contains_key(&reaction.output.name) {
-            panic!("index already contains {:?}", reaction);
-        }
+        // TODO(debt) - return a Result (through Reactor::with_initial_ore and its callers) and use ensure!
+        assert!(
+            !reactions_by_output_name.contains_key(&reaction.output.name),
+            "index already contains {reaction:?}"
+        );
 
         reactions_by_output_name.insert(reaction.output.name.clone(), reaction.clone());
     }
@@ -114,7 +117,7 @@ impl Reactor {
         let amount_before_reaction = self
             .available_reactants
             .get("FUEL")
-            .cloned()
+            .copied()
             .unwrap_or(Quantity::Limited(0));
 
         self.produce("FUEL", amount);
@@ -132,11 +135,11 @@ impl Reactor {
         let available_quantity = self
             .available_reactants
             .get(output_name)
-            .cloned()
+            .copied()
             .unwrap_or(Quantity::Limited(0));
 
         if available_quantity.has_required_amount(amount) {
-            debug!("{} {} already available", amount, output_name);
+            debug!("{amount} {output_name} already available");
             return true;
         }
 
@@ -150,17 +153,16 @@ impl Reactor {
         let amount_needed = available_quantity.get_amount_missing(amount).unwrap();
 
         debug!(
-            "{} {} needed and {:?} {} already exists - need {} {}",
-            amount, output_name, available_quantity, output_name, amount_needed, output_name
+            "{amount} {output_name} needed and {available_quantity:?} {output_name} already exists - need {amount_needed} {output_name}"
         );
 
         let reaction = self
             .reactions_by_output_name
             .get(output_name)
-            .unwrap_or_else(|| panic!("could not get reaction for {}", output_name))
+            .unwrap_or_else(|| panic!("could not get reaction for {output_name}"))
             .ensure_output(amount_needed);
 
-        for input in reaction.inputs.iter() {
+        for input in &reaction.inputs {
             debug!("producing {} as input for {}", input.name, output_name);
             let enough_input = self.produce(&input.name, input.quantity);
 
@@ -171,7 +173,7 @@ impl Reactor {
 
         // TODO - make this more robust
         // we may have accidentally consumed some intermediate resource when producing above - ensure again
-        for input in reaction.inputs.iter() {
+        for input in &reaction.inputs {
             debug!("producing {} as input for {}", input.name, output_name);
             let enough_input = self.produce(&input.name, input.quantity);
 
@@ -180,15 +182,14 @@ impl Reactor {
             }
         }
 
-        for input in reaction.inputs.iter() {
+        for input in &reaction.inputs {
             self.consume(&input.name, input.quantity);
         }
 
         // this is wrong - we may produce more than what we need
         let new_available_reactant = &available_quantity + reaction.output.quantity;
         debug!(
-            "{:?} {} was just produced",
-            new_available_reactant, output_name
+            "{new_available_reactant:?} {output_name} was just produced"
         );
         self.available_reactants
             .insert(output_name.to_string(), new_available_reactant);
@@ -197,15 +198,14 @@ impl Reactor {
     }
 
     fn consume(&mut self, name: &str, amount: usize) {
-        let available_quantity = self.available_reactants.get(name).cloned().unwrap();
+        let available_quantity = self.available_reactants.get(name).copied().unwrap();
 
         debug!(
-            "consuming {} {}, {:?} {} available",
-            amount, name, available_quantity, name
+            "consuming {amount} {name}, {available_quantity:?} {name} available"
         );
 
         let new_available_reactant = &available_quantity - amount;
-        let new_used_reactant = self.used_reactants.get(name).cloned().unwrap_or(0) + amount;
+        let new_used_reactant = self.used_reactants.get(name).copied().unwrap_or(0) + amount;
 
         self.available_reactants
             .insert(name.to_string(), new_available_reactant);
@@ -262,7 +262,7 @@ impl Debug for Quantity {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Quantity::Unlimited => write!(f, "Unlimited"),
-            Quantity::Limited(amount) => write!(f, "{}", amount),
+            Quantity::Limited(amount) => write!(f, "{amount}"),
         }
     }
 }
@@ -326,7 +326,7 @@ impl Display for Reaction {
         let inputs = self
             .inputs
             .iter()
-            .map(|f| format!("{}", f))
+            .map(|f| format!("{f}"))
             .collect::<Vec<String>>()
             .join(", ");
 
@@ -348,8 +348,8 @@ struct Chemical {
 }
 
 impl Chemical {
-    fn new<S: ToString>(quantity: usize, name: S) -> Chemical {
-        let name = name.to_string();
+    fn new(quantity: usize, name: impl Into<String>) -> Chemical {
+        let name = name.into();
 
         Chemical { quantity, name }
     }
@@ -372,7 +372,7 @@ impl Mul<usize> for &Chemical {
     }
 }
 
-impl<S: ToString> From<(usize, S)> for Chemical {
+impl<S: Into<String>> From<(usize, S)> for Chemical {
     fn from(tuple: (usize, S)) -> Chemical {
         let (quantity, name) = tuple;
         Chemical::new(quantity, name)
@@ -419,7 +419,7 @@ mod tests {
                 "",
                 Reaction::new(vec![Chemical::new(10, "ORE")], Chemical::new(10, "A"))
             ))
-        )
+        );
     }
 
     #[test]
@@ -474,15 +474,15 @@ mod tests {
 
         assert!(!reactor.produce("A", 1));
         assert_eq!(
-            reactor.available_reactants.get("ORE").cloned(),
+            reactor.available_reactants.get("ORE").copied(),
             Some(Quantity::Limited(1))
         );
         assert_eq!(
-            reactor.available_reactants.get("A").cloned(),
+            reactor.available_reactants.get("A").copied(),
             Some(Quantity::Limited(0))
         );
-        assert_eq!(reactor.used_reactants.get("ORE").cloned(), Some(10));
-        assert_eq!(reactor.used_reactants.get("A").cloned(), Some(1));
+        assert_eq!(reactor.used_reactants.get("ORE").copied(), Some(10));
+        assert_eq!(reactor.used_reactants.get("A").copied(), Some(1));
     }
 
     #[test]

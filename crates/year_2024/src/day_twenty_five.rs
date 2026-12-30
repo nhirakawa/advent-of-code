@@ -8,13 +8,13 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
     println!("Number of keys: {}", keys.len());
     println!("Number of locks: {}", locks.len());
-    println!("Number of combinations: {}", number_of_combinations);
+    println!("Number of combinations: {number_of_combinations}");
 
     let mut count = 0;
 
     for key in &keys {
         for lock in &locks {
-            if are_compatible(key, lock) {
+            if are_compatible(*key, *lock) {
                 count += 1;
             }
         }
@@ -23,7 +23,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     Ok(count)
 }
 
-fn are_compatible(key: &Key, lock: &Lock) -> bool {
+fn are_compatible(key: Key, lock: Lock) -> bool {
     for i in 0..35 {
         if key.0[i] && lock.0[i] {
             return false;

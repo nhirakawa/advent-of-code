@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use crate::computer::Computer;
 use log::debug;
 use std::collections::{HashMap, HashSet, VecDeque};
@@ -19,7 +21,7 @@ pub fn part_two(program: &str) -> anyhow::Result<impl ToString> {
 
     let search_costs = breadth_first_search(&area_map, oxygen_coordinates);
 
-    let number_of_minutes_to_fill = search_costs.values().max().cloned().unwrap();
+    let number_of_minutes_to_fill = search_costs.values().max().copied().unwrap();
 
     Ok(number_of_minutes_to_fill)
 }
@@ -61,7 +63,7 @@ fn breadth_first_search(
         }
 
         distances.insert(coordinate, cost);
-        debug!("checking {:?}", coordinate);
+        debug!("checking {coordinate:?}");
 
         [
             Direction::North,
@@ -79,10 +81,10 @@ fn breadth_first_search(
     distances
 }
 
-#[allow(dead_code)]
 #[derive(Debug)]
 enum Navigator {
     Computer(Computer),
+    #[cfg_attr(not(test), expect(dead_code, reason = "Only constructed in tests"))]
     Debug(DebugNavigator),
 }
 
@@ -98,7 +100,7 @@ impl Navigator {
         }
     }
 
-    #[allow(dead_code)]
+    #[expect(dead_code, reason = "Might use for testing someday")]
     fn set_current_position(&mut self, position: (isize, isize)) {
         if let Navigator::Debug(debug) = self {
             debug.current = position;
@@ -116,7 +118,7 @@ struct Robot {
 }
 
 impl Robot {
-    #[allow(dead_code)]
+    #[cfg(test)]
     fn new(navigator: Navigator) -> Robot {
         let area_map = HashMap::new();
         let current_position = (0, 0);
@@ -173,7 +175,7 @@ impl Robot {
             }
 
             if status == Status::Open || status == Status::OxygenSystem {
-                debug!("moving {:?} to {:?}", direction, next_position);
+                debug!("moving {direction:?} to {next_position:?}");
 
                 self.moves.push((self.current_position, direction));
                 self.current_position = next_position;
@@ -189,8 +191,7 @@ impl Robot {
                 Direction::East => Direction::West,
             };
             debug!(
-                "robot is stuck - moving {:?} back to {:?}",
-                reverse_direction, last_position
+                "robot is stuck - moving {reverse_direction:?} back to {last_position:?}"
             );
             self.navigator.advance(reverse_direction);
             self.current_position = last_position;
@@ -200,41 +201,6 @@ impl Robot {
 
         false
     }
-
-    // #[allow(dead_code)]
-    // fn print_area_map(&self) {
-    //     let mut min_x = isize::MAX;
-    //     let mut min_y = isize::MAX;
-
-    //     let mut max_x = isize::MIN;
-    //     let mut max_y = isize::MIN;
-
-    //     for (x, y) in self.area_map.keys().copied() {
-    //         min_x = min_x.min(x);
-    //         max_x = max_x.max(x);
-
-    //         min_y = min_y.min(y);
-    //         max_y = max_y.max(y);
-    //     }
-
-    //     for x in min_x..=max_x {
-    //         for y in min_y..=max_y {
-    //             let out = if x == 0 && y == 0 {
-    //                 "S"
-    //             } else {
-    //                 match self.area_map.get(&(x, y)) {
-    //                     Some(Status::Open) => " ",
-    //                     Some(Status::Wall) => "\u{2588}",
-    //                     Some(Status::OxygenSystem) => "O",
-    //                     None => "",
-    //                 }
-    //             };
-
-    //             pr0int!("{}", out);
-    //         }
-    //         pr0xintln!();
-    //     }
-    // }
 }
 
 #[derive(Debug)]
@@ -243,7 +209,7 @@ struct DebugNavigator {
 }
 
 impl DebugNavigator {
-    #[allow(dead_code)]
+    #[cfg(test)]
     fn new() -> Self {
         let current = (0, 0);
         Self { current }
@@ -312,7 +278,7 @@ enum Direction {
 }
 
 impl Direction {
-    fn apply(&self, c: (isize, isize)) -> (isize, isize) {
+    fn apply(self, c: (isize, isize)) -> (isize, isize) {
         let (x, y) = c;
 
         match self {
@@ -336,7 +302,10 @@ impl From<u8> for Direction {
     }
 }
 
-#[allow(clippy::from_over_into)]
+#[expect(
+    clippy::from_over_into,
+    reason = "Direction is local to the file; computer::Data is not"
+)]
 impl Into<crate::computer::Data> for Direction {
     fn into(self) -> crate::computer::Data {
         match self {
@@ -377,10 +346,9 @@ impl From<i128> for Status {
     }
 }
 
-#[allow(clippy::from_over_into)]
-impl Into<u8> for Status {
-    fn into(self) -> u8 {
-        match self {
+impl From<Status> for u8 {
+    fn from(value: Status) -> Self {
+        match value {
             Status::Wall => 0,
             Status::Open => 1,
             Status::OxygenSystem => 2,

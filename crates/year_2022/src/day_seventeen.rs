@@ -1,7 +1,9 @@
-use common::parse::finish;
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::anyhow;
+use common::parse::finish;
 use log::{debug, trace};
-use nom::{branch::alt, bytes::complete::tag, combinator::value, multi::many1, IResult, Parser};
+use nom::{IResult, Parser, branch::alt, bytes::complete::tag, combinator::value, multi::many1};
 use std::collections::{HashMap, HashSet};
 
 // NOTES
@@ -91,8 +93,8 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .copied()
         .ok_or(anyhow!("End of cycle not found"))?;
 
-    debug!("Height at start of cycle: {}", height_before_start_of_cycle);
-    debug!("Height at end of cycle: {}", height_after_end_of_cycle);
+    debug!("Height at start of cycle: {height_before_start_of_cycle}");
+    debug!("Height at end of cycle: {height_after_end_of_cycle}");
 
     let cycle_delta = height_after_end_of_cycle - height_before_start_of_cycle;
     debug!("Each cycle adds {cycle_delta} units of height");
@@ -104,7 +106,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         "{number_of_cycles} cycles of {length_of_cycle} rocks plus {warmup} warmup is {warmup_plus_many_cycles} rocks fallen"
     );
     let rocks_remaining = 1_000_000_000_000 - warmup_plus_many_cycles;
-    debug!("{rocks_remaining} rocks remaining for 1_000_000_000",);
+    debug!("{rocks_remaining} rocks remaining for 1_000_000_000");
 
     let warmup_height = heights_after_rocks_fallen[&warmup];
     let cycles_height = number_of_cycles * cycle_delta;
@@ -152,7 +154,7 @@ impl TetrisGame {
         loop {
             let wind_direction = self.next_direction();
 
-            debug!("-- wind is blowing {:?}", wind_direction);
+            debug!("-- wind is blowing {wind_direction:?}");
 
             current_rock = self.blow_with_wind(&current_rock, wind_direction);
 
@@ -172,7 +174,10 @@ impl TetrisGame {
     }
 
     fn next_direction(&mut self) -> WindDirection {
-        let wind_direction = self.wind_directions.get(self.current_wind_index).unwrap();
+        let wind_direction = self
+            .wind_directions
+            .get(self.current_wind_index)
+            .expect("current_wind_index wraps at wind_directions.len()");
 
         self.current_wind_index = (self.current_wind_index + 1) % self.wind_directions.len();
 
@@ -266,7 +271,7 @@ impl ShapeType {
         ShapeType::Horizontal
     }
 
-    fn next(&self) -> ShapeType {
+    fn next(self) -> ShapeType {
         match self {
             ShapeType::Horizontal => ShapeType::Cross,
             ShapeType::Cross => ShapeType::El,
@@ -298,8 +303,8 @@ impl Shape {
 
         Shape {
             offsets,
-            height,
             bottom_edge,
+            height,
         }
     }
 

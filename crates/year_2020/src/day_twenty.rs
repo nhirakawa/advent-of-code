@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
     IResult, Parser,
     branch::alt,
@@ -36,25 +38,23 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let mut image_tile = Tile::new(0, image_tile);
 
-    let monster: HashMap<(usize, usize), ()> = vec![
-        ((0, 18), ()),
-        ((1, 0), ()),
-        ((1, 5), ()),
-        ((1, 6), ()),
-        ((1, 11), ()),
-        ((1, 12), ()),
-        ((1, 17), ()),
-        ((1, 18), ()),
-        ((1, 19), ()),
-        ((2, 1), ()),
-        ((2, 4), ()),
-        ((2, 7), ()),
-        ((2, 10), ()),
-        ((2, 13), ()),
-        ((2, 16), ()),
-    ]
-    .into_iter()
-    .collect();
+    let monster = [
+        (0, 18),
+        (1, 0),
+        (1, 5),
+        (1, 6),
+        (1, 11),
+        (1, 12),
+        (1, 17),
+        (1, 18),
+        (1, 19),
+        (2, 1),
+        (2, 4),
+        (2, 7),
+        (2, 10),
+        (2, 13),
+        (2, 16),
+    ];
 
     let monster_height = 3;
     let monster_width = 20;
@@ -74,7 +74,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         for delta_x in 0..image_tile.length - monster_height {
             for delta_y in 0..image_tile.length - monster_width {
                 let adjusted_monster: HashSet<(usize, usize)> = monster
-                    .keys()
+                    .iter()
                     .map(|(x, y)| (*x + delta_x, *y + delta_y))
                     .collect();
 
@@ -85,8 +85,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                     let pixel = image_tile
                         .pixels
                         .get(&coordinates)
-                        .map(|s| s.as_str())
-                        .unwrap_or("");
+                        .map_or("", String::as_str);
 
                     if pixel == "#" {
                         monster_hits.insert(coordinates);
@@ -128,7 +127,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     Ok(rocks)
 }
 
-// #[allow(dead_code)]
+// #[expect(dead_code)]
 // fn print_layout(tile_layout: &HashMap<(usize, usize), Tile>, tiles: &Tiles) {
 //     pr0intln!();
 
@@ -153,7 +152,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 //     }
 // }
 
-// #[allow(dead_code)]
+// #[expect(dead_code)]
 // fn print_layout_without_borders(tile_layout: &HashMap<(usize, usize), Tile>, tiles: &Tiles) {
 //     pr0intln!();
 
@@ -178,7 +177,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 //     }
 // }
 
-// #[allow(dead_code)]
+// #[expect(dead_code)]
 // fn print_layout_without_borders_and_gaps(
 //     tile_layout: &HashMap<(usize, usize), Tile>,
 //     tiles: &Tiles,
@@ -251,17 +250,16 @@ fn get_tile_layout(top_left: &Tile, tiles: &Tiles) -> HashMap<(usize, usize), Ti
             };
 
             let next_tile_id =
-                get_other_tile_with_border(&previous_tile.id, &border_to_find, tiles);
-            if next_tile_id.is_none() {
+                get_other_tile_with_border(previous_tile.id, &border_to_find, tiles);
+            // TODO(debt) - return a Result and use ok_or_else/ensure!
+            let next_tile_id = next_tile_id.unwrap_or_else(|| {
                 panic!(
-                    "Could not get next tile for tile {} (row {}, column {}, border {})",
-                    previous_tile.id, row, column, border_to_find
-                );
-            }
+                    "Could not get next tile for tile {} (row {row}, column {column}, border {border_to_find})",
+                    previous_tile.id
+                )
+            });
 
-            let next_tile_id = next_tile_id.unwrap();
-
-            let mut next_tile = tiles.get(&next_tile_id).clone();
+            let mut next_tile = tiles.get(next_tile_id).clone();
 
             for _ in 0..4 {
                 let borders = next_tile.get_borders();
@@ -322,7 +320,7 @@ fn get_tile_layout(top_left: &Tile, tiles: &Tiles) -> HashMap<(usize, usize), Ti
     tile_set
 }
 
-fn get_other_tile_with_border(this_tile_id: &usize, border: &str, tiles: &Tiles) -> Option<usize> {
+fn get_other_tile_with_border(this_tile_id: usize, border: &str, tiles: &Tiles) -> Option<usize> {
     let forward = tiles.get_tile_ids_with_matching_border(border);
     let reverse = tiles.get_tile_ids_with_matching_border(&reverse(border));
 
@@ -330,7 +328,7 @@ fn get_other_tile_with_border(this_tile_id: &usize, border: &str, tiles: &Tiles)
 
     all_ids
         .into_iter()
-        .filter(|n| *n != this_tile_id)
+        .filter(|n| **n != this_tile_id)
         .copied()
         .next()
 }
@@ -401,10 +399,10 @@ fn find_top_left(corner_ids: (usize, usize, usize, usize), tiles: &Tiles) -> &Ti
     let (first, second, third, fourth) = corner_ids;
 
     let corner_tiles = vec![
-        tiles.get(&first),
-        tiles.get(&second),
-        tiles.get(&third),
-        tiles.get(&fourth),
+        tiles.get(first),
+        tiles.get(second),
+        tiles.get(third),
+        tiles.get(fourth),
     ];
 
     for tile in corner_tiles {
@@ -442,7 +440,7 @@ fn reverse(s: &str) -> String {
     s.chars().rev().collect()
 }
 
-#[allow(unused)]
+#[expect(unused, reason = "May be useful for debugging")]
 #[derive(Debug, PartialEq)]
 struct Image {
     pixels: HashMap<(usize, usize), String>,
@@ -490,9 +488,7 @@ impl Tile {
 
         assert!(
             max_row == max_column,
-            "max row = {}, max column = {}",
-            max_row,
-            max_column
+            "max row = {max_row}, max column = {max_column}"
         );
 
         let length = max_row + 1;
@@ -620,8 +616,10 @@ struct Tiles {
 }
 
 impl Tiles {
-    fn get(&self, id: &usize) -> &Tile {
-        self.tiles_by_id.get(id).unwrap()
+    fn get(&self, id: usize) -> &Tile {
+        self.tiles_by_id
+            .get(&id)
+            .expect("tile IDs only come from this set of tiles")
     }
 
     fn values(&self) -> Values<'_, usize, Tile> {
@@ -633,7 +631,9 @@ impl Tiles {
     }
 
     fn get_tile_ids_with_matching_border(&self, border: &str) -> &HashSet<usize> {
-        self.tile_ids_by_border.get(border).unwrap()
+        self.tile_ids_by_border
+            .get(border)
+            .expect("every tile border, and its reverse, is indexed")
     }
 }
 
@@ -670,7 +670,11 @@ impl From<Vec<Tile>> for Tiles {
 
         let image_width = (tiles_by_id.len() as f64).sqrt() as usize;
 
-        assert!(image_width * image_width == tiles_by_id.len());
+        assert_eq!(
+            image_width * image_width,
+            tiles_by_id.len(),
+            "the tiles form a square image"
+        );
 
         Self {
             tiles_by_id,
@@ -772,7 +776,7 @@ mod tests {
     fn test_tile_display() {
         let tile = tile("Tile 2311:\n..##.#..#.\n##..#.....\n#...##..#.\n####.#...#\n##.##.###.\n##...#.###\n.#.#.#..##\n..#....#..\n###...#.#.\n..###..###").unwrap().1;
 
-        let display = format!("{}", tile);
+        let display = format!("{tile}");
 
         assert_eq!(
             display,

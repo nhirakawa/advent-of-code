@@ -1,11 +1,13 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::bail;
 use nom::{
+    IResult, Parser,
     bytes::complete::tag,
     character::complete::alpha1,
     combinator::{all_consuming, map},
     multi::separated_list1,
     sequence::terminated,
-    IResult, Parser,
 };
 use std::collections::HashMap;
 
@@ -55,10 +57,10 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 let outer_char = outer.get(i..=i).unwrap();
                 let inner_char = inner.get(i..=i).unwrap();
 
-                if outer_char != inner_char {
-                    differences += 1;
-                } else {
+                if outer_char == inner_char {
                     same.push(inner_char.to_string());
+                } else {
+                    differences += 1;
                 }
             }
 

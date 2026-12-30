@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::unsigned_number;
 use nom::{
     branch::alt,
@@ -39,7 +41,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 x += unit;
                 y += unit * aim;
             }
-        };
+        }
     }
 
     Ok(x * y)

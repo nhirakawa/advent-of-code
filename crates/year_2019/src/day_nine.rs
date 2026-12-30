@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use crate::computer::{self, Computer};
 
 pub fn part_one(i: &str) -> anyhow::Result<impl ToString> {
@@ -14,10 +16,9 @@ fn run_computer(i: &str, input: computer::Data) -> computer::Data {
     computer.step_until_halt();
     let outputs = computer.get_outputs();
     for i in 0..outputs.len() - 1 {
-        if outputs[i] != 0 {
-            panic!("found abnormal output in {:?}", outputs);
-        }
+        // TODO(debt) - return a Result and use ensure!
+        assert_eq!(outputs[i], 0, "found abnormal output in {outputs:?}");
     }
 
-    outputs.last().cloned().unwrap()
+    outputs.last().copied().unwrap()
 }

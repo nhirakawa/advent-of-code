@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use nom::{
     branch::alt,
@@ -270,7 +272,7 @@ mod tests {
                     PacketValue::Integer(2)
                 ])
             ))
-        )
+        );
     }
 
     #[test]

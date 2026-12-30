@@ -56,7 +56,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     while op_code_map.len() != 16 {
         let mut modification_made = false;
-        for (sample, valid_op_codes) in deduction_inputs.iter() {
+        for (sample, valid_op_codes) in &deduction_inputs {
             let op_code = sample.get_op_code();
 
             let valid_op_codes: HashSet<_> = valid_op_codes
@@ -152,7 +152,7 @@ impl FromStr for Sample {
     type Err = anyhow::Error;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let lines = s.split("\n").collect_vec();
+        let lines = s.split('\n').collect_vec();
 
         if lines.len() != 3 {
             bail!("Expected 3 lines, found {} - {lines:?}", lines.len());
@@ -163,7 +163,7 @@ impl FromStr for Sample {
             .map(str::trim_start)
             .and_then(|s| s.strip_circumfix("[", "]"))
             .ok_or_else(|| anyhow!("Invalid before registers - '{}'", lines[0]))?;
-        let before = before.replace(",", "");
+        let before = before.replace(',', "");
         let before = parse_integer_array(&before)?;
         let before = Registers(before);
 
@@ -174,7 +174,7 @@ impl FromStr for Sample {
             .map(str::trim_start)
             .and_then(|s| s.strip_circumfix("[", "]"))
             .ok_or_else(|| anyhow!("Invalid after registers - '{}'", lines[2]))?;
-        let after = after.replace(",", "");
+        let after = after.replace(',', "");
         let after = parse_integer_array(&after)?;
         let after = Registers(after);
 
@@ -343,6 +343,7 @@ fn parse_integer_array(s: &str) -> anyhow::Result<[usize; 4]> {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use strum::IntoEnumIterator;
 
     use super::*;
@@ -496,9 +497,9 @@ mod tests {
 
     #[test]
     fn test_parse_integer_array_invalid() {
-        assert!(parse_integer_array("9 2 1").is_err());
-        assert!(parse_integer_array("9 2 1 2 5").is_err());
-        assert!(parse_integer_array("9 2 x 2").is_err());
+        assert_that!(parse_integer_array("9 2 1")).is_err();
+        assert_that!(parse_integer_array("9 2 1 2 5")).is_err();
+        assert_that!(parse_integer_array("9 2 x 2")).is_err();
     }
 
     #[test]
@@ -513,9 +514,9 @@ mod tests {
 
     #[test]
     fn test_sample_from_str_invalid() {
-        assert!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2").is_err());
-        assert!(Sample::from_str("[3, 2, 1, 1]\n9 2 1 2\nAfter:  [3, 2, 2, 1]").is_err());
-        assert!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2\n[3, 2, 2, 1]").is_err());
+        assert_that!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2")).is_err();
+        assert_that!(Sample::from_str("[3, 2, 1, 1]\n9 2 1 2\nAfter:  [3, 2, 2, 1]")).is_err();
+        assert_that!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2\n[3, 2, 2, 1]")).is_err();
     }
 
     #[test]

@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{collections::HashSet, convert::TryFrom};
 
 use anyhow::{anyhow, bail};
@@ -126,9 +128,7 @@ impl<'a> Computer<'a> {
 
         trace!(
             "{}: Executing instruction: {} with operand: {}",
-            self.instruction_pointer,
-            instruction,
-            operand
+            self.instruction_pointer, instruction, operand
         );
 
         let instruction = Instruction::try_from((*instruction, *operand))?;
@@ -284,7 +284,7 @@ impl TryFrom<(u8, u8)> for Instruction {
             7 => Ok(Self::Cdv {
                 operand: ComboOperand::try_from(operand)?,
             }),
-            _ => bail!("Invalid instruction: {}", instruction),
+            _ => bail!("Invalid instruction: {instruction}"),
         }
     }
 }
@@ -301,10 +301,9 @@ enum LiteralOperand {
     Literal7,
 }
 
-#[allow(clippy::from_over_into)]
-impl Into<u8> for LiteralOperand {
-    fn into(self) -> u8 {
-        match self {
+impl From<LiteralOperand> for u8 {
+    fn from(value: LiteralOperand) -> Self {
+        match value {
             LiteralOperand::Literal0 => 0,
             LiteralOperand::Literal1 => 1,
             LiteralOperand::Literal2 => 2,
@@ -317,10 +316,9 @@ impl Into<u8> for LiteralOperand {
     }
 }
 
-#[allow(clippy::from_over_into)]
-impl Into<usize> for LiteralOperand {
-    fn into(self) -> usize {
-        match self {
+impl From<LiteralOperand> for usize {
+    fn from(value: LiteralOperand) -> Self {
+        match value {
             LiteralOperand::Literal0 => 0,
             LiteralOperand::Literal1 => 1,
             LiteralOperand::Literal2 => 2,
@@ -333,10 +331,9 @@ impl Into<usize> for LiteralOperand {
     }
 }
 
-#[allow(clippy::from_over_into)]
-impl Into<u128> for LiteralOperand {
-    fn into(self) -> u128 {
-        match self {
+impl From<LiteralOperand> for u128 {
+    fn from(value: LiteralOperand) -> Self {
+        match value {
             LiteralOperand::Literal0 => 0,
             LiteralOperand::Literal1 => 1,
             LiteralOperand::Literal2 => 2,
@@ -362,7 +359,7 @@ impl TryFrom<u8> for LiteralOperand {
             5 => Ok(Self::Literal5),
             6 => Ok(Self::Literal6),
             7 => Ok(Self::Literal7),
-            _ => bail!("Invalid value for LiteralOperand: {}", value),
+            _ => bail!("Invalid value for LiteralOperand: {value}"),
         }
     }
 }
@@ -392,7 +389,7 @@ impl TryFrom<u8> for ComboOperand {
             5 => Ok(Self::RegisterB),
             6 => Ok(Self::RegisterC),
             7 => Ok(Self::Reserved),
-            _ => bail!("Invalid value for ComboOperand: {}", value),
+            _ => bail!("Invalid value for ComboOperand: {value}"),
         }
     }
 }
@@ -417,7 +414,6 @@ fn parse(i: &str) -> anyhow::Result<(u128, u128, u128, Vec<u8>)> {
 
 #[cfg(test)]
 mod tests {
-
     use super::*;
 
     #[test]

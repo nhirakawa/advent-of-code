@@ -21,7 +21,7 @@ pub fn part_two(program: &str) -> anyhow::Result<impl ToString> {
             let color = solution
                 .grid
                 .get(&coordinate)
-                .cloned()
+                .copied()
                 .unwrap_or(Color::Black);
 
             let symbol = match color {
@@ -95,7 +95,7 @@ impl RobotPainter {
     fn get_current_color(&self) -> Option<Color> {
         let coordinates = self.current_coordinates();
 
-        self.grid.get(&coordinates).cloned()
+        self.grid.get(&coordinates).copied()
     }
 
     fn set_current_color(&mut self, color: Color) {
@@ -120,21 +120,21 @@ impl From<computer::Data> for Color {
         match value {
             0 => Color::Black,
             1 => Color::White,
-            _ => panic!("cannot convert {} to color", value),
+            _ => panic!("cannot convert {value} to color"),
         }
     }
 }
 
-#[allow(clippy::from_over_into)]
-impl Into<computer::Data> for Color {
-    fn into(self) -> computer::Data {
-        match self {
-            Color::White => 1,
+impl From<Color> for computer::Data {
+    fn from(value: Color) -> Self {
+        match value {
             Color::Black => 0,
+            Color::White => 1,
         }
     }
 }
 
+#[derive(Clone, Copy)]
 enum Turn {
     Left,
     Right,
@@ -145,7 +145,7 @@ impl From<computer::Data> for Turn {
         match data {
             0 => Turn::Left,
             1 => Turn::Right,
-            _ => panic!("Could not convert {} to Turn", data),
+            _ => panic!("Could not convert {data} to Turn"),
         }
     }
 }
@@ -179,7 +179,7 @@ impl Position {
             Direction::Right => self.x += 1,
             Direction::Down => self.y -= 1,
             Direction::Left => self.x -= 1,
-        };
+        }
     }
 }
 

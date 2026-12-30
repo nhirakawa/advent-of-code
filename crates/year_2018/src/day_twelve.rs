@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{
     collections::{HashSet, hash_set},
     ops::RangeInclusive,
@@ -49,7 +51,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         .iter()
         .map(|(_, pots)| pots)
         .tuple_windows()
-        .filter_map(|(first, second, third, fourth, fifth)| {
+        .find_map(|(first, second, third, fourth, fifth)| {
             let first_first_order_difference = second.sum() - first.sum();
             let second_first_order_difference = third.sum() - second.sum();
             let third_first_order_difference = fourth.sum() - third.sum();
@@ -64,7 +66,6 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
                 None
             }
         })
-        .next()
         .ok_or(anyhow!("No cycle found"))?;
 
     let sum_after_1000 = pots
@@ -86,7 +87,7 @@ fn next_state(state: &Pots, rules: &[Rule]) -> Pots {
         let pots = state.get_at(index);
 
         for rule in rules {
-            if rule.matches(&pots) && rule.output == Pot::Plant {
+            if rule.matches(pots) && rule.output == Pot::Plant {
                 next_state.insert(index);
             }
         }
@@ -151,8 +152,8 @@ struct Rule {
 }
 
 impl Rule {
-    fn matches(&self, input: &[Pot; 5]) -> bool {
-        &self.input == input
+    fn matches(self, input: [Pot; 5]) -> bool {
+        self.input == input
     }
 }
 
@@ -176,8 +177,8 @@ mod parse {
         sequence::{preceded, separated_pair},
     };
 
-    use common::parse::finish;
     use crate::day_twelve::{Pot, Pots, Rule};
+    use common::parse::finish;
 
     pub fn parse(input: &str) -> Result<(Pots, Vec<Rule>)> {
         finish(
@@ -250,7 +251,7 @@ mod parse {
             assert_eq!(
                 initial_state().parse("initial state: ##.###").unwrap().1,
                 [0, 1, 3, 4, 5,].into()
-            )
+            );
         }
     }
 }

@@ -94,9 +94,12 @@ mod tests {
         assert!(count_possibilities("bggr", &towels, &mut HashMap::new()) > 0);
         assert!(count_possibilities("gbbr", &towels, &mut HashMap::new()) > 0);
         assert!(count_possibilities("rrbgbr", &towels, &mut HashMap::new()) > 0);
-        assert!(count_possibilities("ubwu", &towels, &mut HashMap::new()) == 0);
+        assert_eq!(count_possibilities("ubwu", &towels, &mut HashMap::new()), 0);
         assert!(count_possibilities("bwurrg", &towels, &mut HashMap::new()) > 0);
         assert!(count_possibilities("brgr", &towels, &mut HashMap::new()) > 0);
-        assert!(count_possibilities("bbrgwb", &towels, &mut HashMap::new()) == 0);
+        assert_eq!(
+            count_possibilities("bbrgwb", &towels, &mut HashMap::new()),
+            0
+        );
     }
 }

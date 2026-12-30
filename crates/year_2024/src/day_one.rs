@@ -4,8 +4,8 @@ use itertools::Itertools;
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let (mut left, mut right) = parse_numbers(input)?;
 
-    left.sort();
-    right.sort();
+    left.sort_unstable();
+    right.sort_unstable();
 
     let answer = left
         .iter()
@@ -21,14 +21,14 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     let answer = left
         .iter()
-        .map(|u| u * count_occurrences(u, &right))
+        .map(|u| u * count_occurrences(*u, &right))
         .sum::<u32>();
 
     Ok(answer)
 }
 
-fn count_occurrences<'a, I: IntoIterator<Item = &'a u32>>(target: &u32, numbers: I) -> u32 {
-    numbers.into_iter().filter(|n| *n == target).count() as u32
+fn count_occurrences<'a, I: IntoIterator<Item = &'a u32>>(target: u32, numbers: I) -> u32 {
+    numbers.into_iter().filter(|n| **n == target).count() as u32
 }
 
 fn parse_numbers(input: &str) -> anyhow::Result<(Vec<u32>, Vec<u32>)> {
@@ -40,7 +40,7 @@ fn parse_numbers(input: &str) -> anyhow::Result<(Vec<u32>, Vec<u32>)> {
         let tokens = line.split_whitespace().collect_vec();
 
         if tokens.len() != 2 {
-            bail!("Could not parse line: {}", line);
+            bail!("Could not parse line: {line}");
         }
 
         let left_token = tokens[0].parse::<u32>().map_err(anyhow::Error::from)?;

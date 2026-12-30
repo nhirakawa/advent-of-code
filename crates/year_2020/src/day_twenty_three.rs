@@ -1,6 +1,6 @@
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let labels = parse_labels(input)?;
-    let mut cups = Cups::new(labels);
+    let mut cups = Cups::new(&labels);
 
     for _ in 0..100 {
         cups.shuffle();
@@ -15,7 +15,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     cups.extend(labels);
     cups.extend(10..=1_000_000);
 
-    let mut cups = Cups::new(cups);
+    let mut cups = Cups::new(&cups);
 
     for _i in 0..10_000_000 {
         cups.shuffle();
@@ -44,7 +44,7 @@ struct Cups {
 }
 
 impl Cups {
-    fn new(labels: Vec<Label>) -> Cups {
+    fn new(labels: &[Label]) -> Cups {
         let current = labels[0];
 
         let mut linked_list = vec![0; labels.len() + 1];
@@ -109,7 +109,7 @@ mod tests {
 
     #[test]
     fn test_shuffle() {
-        let mut cups = Cups::new(vec![3, 8, 9, 1, 2, 5, 4, 6, 7]); // initial
+        let mut cups = Cups::new(&[3, 8, 9, 1, 2, 5, 4, 6, 7]); // initial
 
         cups.shuffle(); // move 1
 
@@ -126,14 +126,14 @@ mod tests {
 
     #[test]
     fn test_label_string() {
-        let cups = Cups::new(vec![3, 8, 9, 1, 2, 5, 4, 6, 7]);
+        let cups = Cups::new(&[3, 8, 9, 1, 2, 5, 4, 6, 7]);
 
         assert_eq!(cups.get_label_string(), "25467389".to_string());
     }
 
     #[test]
     fn test_shuffle_ten_times() {
-        let mut cups = Cups::new(vec![3, 8, 9, 1, 2, 5, 4, 6, 7]);
+        let mut cups = Cups::new(&[3, 8, 9, 1, 2, 5, 4, 6, 7]);
 
         for _ in 0..10 {
             cups.shuffle();
@@ -144,7 +144,7 @@ mod tests {
 
     #[test]
     fn test_shuffle_one_hundred_times() {
-        let mut cups = Cups::new(vec![3, 8, 9, 1, 2, 5, 4, 6, 7]);
+        let mut cups = Cups::new(&[3, 8, 9, 1, 2, 5, 4, 6, 7]);
 
         for _ in 0..100 {
             cups.shuffle();
@@ -161,7 +161,7 @@ mod tests {
         labels.extend(input);
         labels.extend(10..=1_000_000);
 
-        let mut cups = Cups::new(labels);
+        let mut cups = Cups::new(&labels);
 
         for _ in 0..10_000_000 {
             cups.shuffle();

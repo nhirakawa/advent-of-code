@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::finish;
 use nom::{
     IResult, Parser,
@@ -20,7 +22,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     Ok(strategy_guide.iter().map(score_part_two).sum::<u32>())
 }
 
-fn get_choice_for_outcome(them: &Choice, outcome: &Outcome) -> Choice {
+fn get_choice_for_outcome(them: Choice, outcome: Outcome) -> Choice {
     match outcome {
         Outcome::Loss => them.loss(),
         Outcome::Draw => them.draw(),
@@ -29,17 +31,17 @@ fn get_choice_for_outcome(them: &Choice, outcome: &Outcome) -> Choice {
 }
 
 fn score_part_one(round: &Round) -> u32 {
-    score(&round.them, &round.me)
+    score(round.them, round.me)
 }
 
 fn score_part_two(round: &Round) -> u32 {
     score(
-        &round.them,
-        &get_choice_for_outcome(&round.them, &round.outcome),
+        round.them,
+        get_choice_for_outcome(round.them, round.outcome),
     )
 }
 
-fn score(them: &Choice, me: &Choice) -> u32 {
+fn score(them: Choice, me: Choice) -> u32 {
     let outcome_score = if me.is_win(them) {
         6
     } else if me.is_draw(them) {
@@ -85,15 +87,15 @@ enum Choice {
 }
 
 impl Choice {
-    fn is_win(&self, other: &Self) -> bool {
-        self.loss() == *other
+    fn is_win(self, other: Self) -> bool {
+        self.loss() == other
     }
 
-    fn is_draw(&self, other: &Self) -> bool {
-        self.draw() == *other
+    fn is_draw(self, other: Self) -> bool {
+        self.draw() == other
     }
 
-    fn win(&self) -> Choice {
+    fn win(self) -> Choice {
         match self {
             Choice::Rock => Choice::Paper,
             Choice::Paper => Choice::Scissors,
@@ -101,11 +103,11 @@ impl Choice {
         }
     }
 
-    fn draw(&self) -> Choice {
-        *self
+    fn draw(self) -> Choice {
+        self
     }
 
-    fn loss(&self) -> Choice {
+    fn loss(self) -> Choice {
         match self {
             Choice::Rock => Choice::Scissors,
             Choice::Paper => Choice::Rock,
@@ -159,47 +161,47 @@ mod tests {
     #[test]
     fn test_get_choice_for_outcome() {
         assert_eq!(
-            get_choice_for_outcome(&Choice::Rock, &Outcome::Win),
+            get_choice_for_outcome(Choice::Rock, Outcome::Win),
             Choice::Paper
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Rock, &Outcome::Draw),
+            get_choice_for_outcome(Choice::Rock, Outcome::Draw),
             Choice::Rock
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Rock, &Outcome::Loss),
+            get_choice_for_outcome(Choice::Rock, Outcome::Loss),
             Choice::Scissors
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Paper, &Outcome::Win),
+            get_choice_for_outcome(Choice::Paper, Outcome::Win),
             Choice::Scissors
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Paper, &Outcome::Draw),
+            get_choice_for_outcome(Choice::Paper, Outcome::Draw),
             Choice::Paper
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Paper, &Outcome::Loss),
+            get_choice_for_outcome(Choice::Paper, Outcome::Loss),
             Choice::Rock
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Scissors, &Outcome::Win),
+            get_choice_for_outcome(Choice::Scissors, Outcome::Win),
             Choice::Rock
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Scissors, &Outcome::Draw),
+            get_choice_for_outcome(Choice::Scissors, Outcome::Draw),
             Choice::Scissors
         );
 
         assert_eq!(
-            get_choice_for_outcome(&Choice::Scissors, &Outcome::Loss),
+            get_choice_for_outcome(Choice::Scissors, Outcome::Loss),
             Choice::Paper
         );
     }
@@ -207,9 +209,9 @@ mod tests {
     #[test]
     fn test_is_win() {
         let choice = Choice::Scissors;
-        assert_that!(choice.is_win(&Choice::Paper)).is_true();
-        assert_that!(choice.is_win(&Choice::Rock)).is_false();
-        assert_that!(choice.is_win(&choice)).is_false();
+        assert_that!(choice.is_win(Choice::Paper)).is_true();
+        assert_that!(choice.is_win(Choice::Rock)).is_false();
+        assert_that!(choice.is_win(choice)).is_false();
     }
 
     #[test]

@@ -30,7 +30,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
 fn race(mut reindeer_list: Vec<Reindeer>, time: usize) -> anyhow::Result<Vec<Reindeer>> {
     for _ in 0..time {
-        for reindeer in reindeer_list.iter_mut() {
+        for reindeer in &mut reindeer_list {
             if reindeer.moving_time_remaining > 0 {
                 reindeer.moving_time_remaining -= 1;
                 reindeer.distance_travelled += reindeer.speed;
@@ -53,7 +53,7 @@ fn race(mut reindeer_list: Vec<Reindeer>, time: usize) -> anyhow::Result<Vec<Rei
             .max()
             .ok_or_else(|| anyhow!("No reindeer found"))?;
 
-        for reindeer in reindeer_list.iter_mut() {
+        for reindeer in &mut reindeer_list {
             if reindeer.distance_travelled == max_distance {
                 reindeer.score += 1;
             }

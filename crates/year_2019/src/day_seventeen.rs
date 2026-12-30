@@ -45,7 +45,9 @@ pub fn part_one(program: &str) -> anyhow::Result<impl ToString> {
     // intersections cannot be at borders
     for x in 1..max_x - 1 {
         for y in 1..max_y - 1 {
-            let status = map.get(&(x, y)).unwrap();
+            let status = map
+                .get(&(x, y))
+                .expect("the camera output is a rectangular grid");
 
             if *status != '#' {
                 continue;

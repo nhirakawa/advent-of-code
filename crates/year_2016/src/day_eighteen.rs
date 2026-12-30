@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::fmt::{Display, Formatter};
 use std::iter::successors;
 use std::ops::BitXor;

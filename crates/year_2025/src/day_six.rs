@@ -25,7 +25,7 @@ enum Operator {
 }
 
 impl Operator {
-    fn apply(&self, first: Term, second: Term) -> Term {
+    fn apply(self, first: Term, second: Term) -> Term {
         match self {
             Operator::Add => first + second,
             Operator::Multiply => first * second,
@@ -73,7 +73,7 @@ struct Expression {
     operator: Operator,
     /// The terms when parsed as horizontal strings (left-to-right, top-to-bottom)
     horizontal_terms: Vec<Term>,
-    /// The terms when parsed as vertical strings (right_to_left, top_to_bottom)
+    /// The terms when parsed as vertical strings (right-to-left, top-to-bottom)
     vertical_terms: Vec<Term>,
 }
 
@@ -255,7 +255,7 @@ fn unify(digits: &[u8]) -> Term {
     let mut sum = 0;
 
     for (index, digit) in digits.iter().enumerate() {
-        sum += *digit as Term * 10u64.pow(digits.len() as u32 - index as u32 - 1)
+        sum += Term::from(*digit) * 10u64.pow(digits.len() as u32 - index as u32 - 1);
     }
 
     sum

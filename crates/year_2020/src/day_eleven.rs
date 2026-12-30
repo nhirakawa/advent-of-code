@@ -16,9 +16,9 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     Ok(count_occupied_seats(&stabilized))
 }
 
-fn part_one_inner<'a>(
-    coordinate: &'a Coordinate,
-    layout: &'a HashMap<Coordinate, PositionType>,
+fn part_one_inner(
+    coordinate: Coordinate,
+    layout: &HashMap<Coordinate, PositionType>,
 ) -> Vec<PositionType> {
     let immediate_neighbors = vec![
         layout.get(&(coordinate.0 + 1, coordinate.1)), // right
@@ -41,7 +41,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 }
 
 fn part_two_inner(
-    coordinate: &Coordinate,
+    coordinate: Coordinate,
     layout: &HashMap<Coordinate, PositionType>,
 ) -> Vec<PositionType> {
     let mut positions = Vec::new();
@@ -67,7 +67,7 @@ fn part_two_inner(
 }
 
 fn get_first_seat_in_line(
-    coordinate: &Coordinate,
+    coordinate: Coordinate,
     layout: &HashMap<Coordinate, PositionType>,
     delta: (i32, i32),
 ) -> Option<PositionType> {
@@ -75,7 +75,7 @@ fn get_first_seat_in_line(
 
     match layout.get(&current) {
         None => None,
-        Some(PositionType::Floor) => get_first_seat_in_line(&current, layout, delta),
+        Some(PositionType::Floor) => get_first_seat_in_line(current, layout, delta),
         Some(position_type) => Some(*position_type),
     }
 }
@@ -96,7 +96,7 @@ fn count_occupied_seats(layout: &HashMap<Coordinate, PositionType>) -> u64 {
 fn run_until_stabilized(
     layout: &HashMap<Coordinate, PositionType>,
     occupied_seats_to_flip: u32,
-    f: fn(&Coordinate, &HashMap<Coordinate, PositionType>) -> Vec<PositionType>,
+    f: fn(Coordinate, &HashMap<Coordinate, PositionType>) -> Vec<PositionType>,
 ) -> (u32, HashMap<Coordinate, PositionType>) {
     let mut before = layout.clone();
     let mut counter = 0;
@@ -113,21 +113,21 @@ fn run_until_stabilized(
     }
 }
 
-fn run_one_iteration<'a, F>(
-    layout: &'a HashMap<Coordinate, PositionType>,
+fn run_one_iteration<F>(
+    layout: &HashMap<Coordinate, PositionType>,
     occupied_seats_to_flip: u32,
     f: F,
 ) -> HashMap<Coordinate, PositionType>
 where
-    F: Fn(&'a Coordinate, &'a HashMap<Coordinate, PositionType>) -> Vec<PositionType>,
+    F: Fn(Coordinate, &HashMap<Coordinate, PositionType>) -> Vec<PositionType>,
 {
     let mut after = HashMap::new();
 
     for (coordinate, position_type) in layout {
-        let neighbors = f(coordinate, layout);
+        let neighbors = f(*coordinate, layout);
 
         let next_position_type =
-            get_new_position(position_type, &neighbors, occupied_seats_to_flip);
+            get_new_position(*position_type, &neighbors, occupied_seats_to_flip);
 
         after.insert(*coordinate, next_position_type);
     }
@@ -136,11 +136,11 @@ where
 }
 
 fn get_new_position(
-    position_type: &PositionType,
+    position_type: PositionType,
     neighbors: &[PositionType],
     occupied_seats_to_flip: u32,
 ) -> PositionType {
-    if *position_type == PositionType::Floor {
+    if position_type == PositionType::Floor {
         return PositionType::Floor;
     }
 
@@ -152,12 +152,12 @@ fn get_new_position(
         }
     }
 
-    if *position_type == PositionType::OccupiedSeat && occupied_seats >= occupied_seats_to_flip {
+    if position_type == PositionType::OccupiedSeat && occupied_seats >= occupied_seats_to_flip {
         PositionType::EmptySeat
-    } else if *position_type == PositionType::EmptySeat && occupied_seats == 0 {
+    } else if position_type == PositionType::EmptySeat && occupied_seats == 0 {
         PositionType::OccupiedSeat
     } else {
-        *position_type
+        position_type
     }
 }
 
@@ -189,7 +189,7 @@ mod tests {
     #[test]
     fn test_get_new_position() {
         let new_position = get_new_position(
-            &PositionType::OccupiedSeat,
+            PositionType::OccupiedSeat,
             &[PositionType::EmptySeat, PositionType::EmptySeat],
             2,
         );
@@ -197,7 +197,7 @@ mod tests {
         assert_eq!(new_position, PositionType::OccupiedSeat);
 
         let new_position = get_new_position(
-            &PositionType::OccupiedSeat,
+            PositionType::OccupiedSeat,
             &[PositionType::OccupiedSeat, PositionType::EmptySeat],
             2,
         );
@@ -205,7 +205,7 @@ mod tests {
         assert_eq!(new_position, PositionType::OccupiedSeat);
 
         let new_position = get_new_position(
-            &PositionType::OccupiedSeat,
+            PositionType::OccupiedSeat,
             &[PositionType::OccupiedSeat, PositionType::EmptySeat],
             1,
         );
@@ -303,18 +303,18 @@ mod tests {
         let layout = parse_layout(
             ".......#.\n...#.....\n.#.......\n.........\n..#L....#\n....#....\n.........\n#........\n...#.....",
         );
-        let first_seat = get_first_seat_in_line(&(3, 4), &layout, (1, -1));
+        let first_seat = get_first_seat_in_line((3, 4), &layout, (1, -1));
         assert_eq!(first_seat, Some(PositionType::OccupiedSeat));
 
         let layout = parse_layout(".............\n.L.L.#.#.#.#.\n.............");
-        let first_seat = get_first_seat_in_line(&(1, 1), &layout, (1, 0));
+        let first_seat = get_first_seat_in_line((1, 1), &layout, (1, 0));
         assert_eq!(first_seat, Some(PositionType::EmptySeat));
 
-        let first_seat = get_first_seat_in_line(&(1, 1), &layout, (0, 1));
+        let first_seat = get_first_seat_in_line((1, 1), &layout, (0, 1));
         assert_eq!(first_seat, None);
 
         let layout = parse_layout(".##.##.\n#.#.#.#\n##...##\n...L...\n##...##\n#.#.#.#\n.##.##.");
-        let first_seat = get_first_seat_in_line(&(4, 4), &layout, (1, 1));
+        let first_seat = get_first_seat_in_line((4, 4), &layout, (1, 1));
         assert_eq!(first_seat, None);
     }
 }

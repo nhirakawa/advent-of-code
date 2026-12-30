@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use common::parse::{finish, unsigned_number};
 use log::debug;
 use nom::{
@@ -32,7 +34,7 @@ struct FallingSand {
 
 impl FallingSand {
     fn new(rocks: HashSet<(usize, usize)>, include_rock_bottom: bool) -> FallingSand {
-        let greatest_y = rocks.iter().map(|(_, y)| y).max().cloned().unwrap();
+        let greatest_y = rocks.iter().map(|(_, y)| y).max().copied().unwrap();
 
         let mut rocks = rocks;
 

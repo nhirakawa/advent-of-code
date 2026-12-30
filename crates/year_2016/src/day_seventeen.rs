@@ -11,6 +11,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     bfs(input, Mode::Longest).map(|s| s.len())
 }
 
+#[derive(Clone, Copy)]
 enum Mode {
     Shortest,
     Longest,
@@ -148,8 +149,8 @@ struct Path {
 }
 
 impl Path {
-    fn from_passcode<S: ToString>(passcode: S) -> Self {
-        let passcode = passcode.to_string();
+    fn from_passcode(passcode: impl Into<String>) -> Self {
+        let passcode = passcode.into();
         Path {
             passcode,
             ..Default::default()

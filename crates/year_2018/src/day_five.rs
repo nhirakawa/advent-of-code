@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::anyhow;
 use regex::Regex;
 
@@ -59,7 +61,7 @@ mod tests {
     fn test_react() {
         let regex = build_regex();
         let polymer = "aA";
-        assert_eq!(react(polymer, &regex), "".to_string());
+        assert_eq!(react(polymer, &regex), "");
         let polymer = "bAaBc";
         assert_eq!(react(polymer, &regex), "bBc".to_string());
     }

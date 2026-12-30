@@ -27,7 +27,7 @@ fn visit_houses<D: IntoIterator<Item = Direction>>(directions: D) -> HashSet<Pos
     visited.insert(current);
 
     for direction in directions {
-        current = direction.apply(&current);
+        current = direction.apply(current);
         visited.insert(current);
     }
 
@@ -47,7 +47,7 @@ fn directions(input: &str) -> anyhow::Result<Vec<Direction>> {
         } {
             directions.push(direction);
         } else {
-            bail!("Invalid character in input: {}", c);
+            bail!("Invalid character in input: {c}");
         }
     }
 
@@ -65,7 +65,7 @@ enum Direction {
 }
 
 impl Direction {
-    fn apply(&self, position: &Position) -> Position {
+    fn apply(self, position: Position) -> Position {
         match self {
             Direction::Up => (position.0, position.1 - 1),
             Direction::Right => (position.0 + 1, position.1),

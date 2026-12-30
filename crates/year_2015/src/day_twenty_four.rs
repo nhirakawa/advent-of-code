@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::bail;
 use itertools::Itertools;
 
@@ -15,7 +17,11 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
         bail!("empty buckets");
     }
 
-    let quantum_entanglement = buckets.into_iter().map(|bucket| quantum_entanglement(&bucket)).min().unwrap();
+    let quantum_entanglement = buckets
+        .into_iter()
+        .map(|bucket| quantum_entanglement(&bucket))
+        .min()
+        .unwrap();
 
     Ok(quantum_entanglement)
 }
@@ -34,7 +40,11 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
         bail!("empty buckets");
     }
 
-    let quantum_entanglement = buckets.into_iter().map(|bucket| quantum_entanglement(&bucket)).min().unwrap();
+    let quantum_entanglement = buckets
+        .into_iter()
+        .map(|bucket| quantum_entanglement(&bucket))
+        .min()
+        .unwrap();
 
     Ok(quantum_entanglement)
 }
@@ -81,7 +91,10 @@ fn partition_into_buckets(
             .copied()
             .combinations(size)
             .filter(|group_indices| {
-                group_indices.iter().map(|&i| sorted_weights[i]).sum::<usize>()
+                group_indices
+                    .iter()
+                    .map(|&i| sorted_weights[i])
+                    .sum::<usize>()
                     == target_bucket_weight
             })
             .filter(|group_indices| {
@@ -115,12 +128,6 @@ fn can_partition_into_equal_groups(
     number_of_buckets: usize,
     target_weight: usize,
 ) -> bool {
-    if number_of_buckets == 0 {
-        return weights.is_empty();
-    }
-
-    let mut buckets = vec![Vec::new(); number_of_buckets];
-
     fn backtrack(
         index: usize,
         weights: &[usize],
@@ -165,6 +172,12 @@ fn can_partition_into_equal_groups(
 
         false
     }
+
+    if number_of_buckets == 0 {
+        return weights.is_empty();
+    }
+
+    let mut buckets = vec![Vec::new(); number_of_buckets];
 
     backtrack(0, weights, target_weight, &mut buckets)
 }

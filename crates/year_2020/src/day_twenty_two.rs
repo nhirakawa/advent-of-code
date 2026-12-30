@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use nom::{
     branch::alt,
     bytes::complete::tag,
@@ -132,7 +134,7 @@ impl Deck {
     }
 
     fn push_back(&mut self, card: u64) {
-        self.cards.push_back(card)
+        self.cards.push_back(card);
     }
 
     fn is_empty(&self) -> bool {

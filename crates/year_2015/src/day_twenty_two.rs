@@ -423,7 +423,7 @@ impl Spell {
         ]
     }
 
-    fn cost(&self) -> usize {
+    fn cost(self) -> usize {
         match self {
             Self::MagicMissile => 53,
             Self::Drain => 73,

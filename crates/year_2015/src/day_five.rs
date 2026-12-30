@@ -23,7 +23,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 }
 
 fn count_nice_strings(input: &str, rule: fn(&str) -> bool) -> usize {
-    input.trim().split("\n").filter(|s| rule(s)).count()
+    input.lines().filter(|s| rule(s)).count()
 }
 
 // Part one rules

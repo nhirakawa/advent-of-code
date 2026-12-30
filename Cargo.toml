@@ -4,6 +4,9 @@ edition.workspace = true
 name = "advent-of-code"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 ansi_term.workspace = true
 anyhow.workspace = true
@@ -34,6 +37,73 @@ default-members = [".", "crates/*"]
 authors = ["Nick Hirakawa <nickhirakawa@gmail.com>"]
 edition = "2024"
 version = "0.1.0"
+
+[workspace.lints.clippy]
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+assertions_on_result_states = "warn"
+assigning_clones = "warn"
+cast_lossless = "warn"
+cloned_instead_of_copied = "warn"
+dbg_macro = "warn"
+default_trait_access = "warn"
+doc_markdown = "warn"
+empty_enum_variants_with_brackets = "warn"
+empty_structs_with_brackets = "warn"
+explicit_iter_loop = "warn"
+filter_map_next = "warn"
+format_push_string = "warn"
+get_unwrap = "warn"
+if_not_else = "warn"
+implicit_clone = "warn"
+inconsistent_struct_constructor = "warn"
+infinite_loop = "warn"
+inline_always = "warn"
+items_after_statements = "warn"
+lossy_float_literal = "warn"
+manual_assert = "warn"
+manual_assert_eq = "warn"
+manual_midpoint = "warn"
+manual_string_new = "warn"
+map_err_ignore = "warn"
+map_unwrap_or = "warn"
+map_with_unused_argument_over_ranges = "warn"
+match_wildcard_for_single_variants = "warn"
+missing_assert_message = "warn"
+mixed_read_write_in_expression = "warn"
+needless_pass_by_value = "warn"
+needless_raw_string_hashes = "warn"
+needless_raw_strings = "warn"
+nonminimal_bool = "warn"
+precedence_bits = "warn"
+redundant_clone = "warn"
+redundant_type_annotations = "warn"
+ref_option = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+return_and_then = "warn"
+semicolon_if_nothing_returned = "warn"
+single_char_pattern = "warn"
+stable_sort_primitive = "warn"
+str_split_at_newline = "warn"
+string_lit_chars_any = "warn"
+tests_outside_test_module = "warn"
+todo = "warn"
+trivially_copy_pass_by_ref = "warn"
+try_err = "warn"
+unimplemented = "warn"
+uninlined_format_args = "warn"
+unnecessary_debug_formatting = "warn"
+unnecessary_join = "warn"
+unnecessary_self_imports = "warn"
+unnecessary_semicolon = "warn"
+unnecessary_trailing_comma = "warn"
+unnested_or_patterns = "warn"
+unused_self = "warn"
+unwrap_used = "warn"
+used_underscore_binding = "warn"
+verbose_file_reads = "warn"
+wildcard_imports = "warn"
+zero_sized_map_values = "warn"
 
 [workspace.dependencies]
 common = { path = "crates/common" }

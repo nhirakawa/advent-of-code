@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use itertools::Itertools;
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
@@ -133,7 +135,7 @@ mod tests {
                 (13, 9)
             ]
             .into()
-        )
+        );
     }
 
     #[test]

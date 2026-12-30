@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use std::{
     collections::{HashMap, VecDeque},
     str::FromStr,
@@ -185,7 +187,7 @@ mod tests {
             [
                 19, 2, 20, 10, 21, 5, 22, 11, 1, 12, 6, 13, 3, 4, 7, 15, 0, 16, 8, 17, 14, 18,
             ]
-        )
+        );
     }
 
     #[test]

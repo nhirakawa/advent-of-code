@@ -1,3 +1,5 @@
+#![expect(clippy::unwrap_used, reason = "TODO(debt) - replace unwrap with ? or expect")]
+
 use anyhow::anyhow;
 use multimap::MultiMap;
 use nom::{
@@ -142,7 +144,7 @@ fn _write_dot(orbits: &[(String, String)]) {
     writeln!(file, "digraph orbits {{").unwrap();
 
     for (planet, satellite) in orbits {
-        writeln!(file, "\t\"orbit_{}\" -> \"orbit_{}\";", planet, satellite).unwrap();
+        writeln!(file, "\t\"orbit_{planet}\" -> \"orbit_{satellite}\";").unwrap();
     }
 
     write!(file, "}}").unwrap();

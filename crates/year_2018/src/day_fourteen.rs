@@ -83,7 +83,7 @@ impl Recipes {
             (first_new_recipe, None) => {
                 self.scoreboard.push(first_new_recipe);
             }
-        };
+        }
 
         let first_elf = (self.first_elf + 1 + first_elf_recipe as usize) % self.scoreboard.len();
         let second_elf = (self.second_elf + 1 + second_elf_recipe as usize) % self.scoreboard.len();

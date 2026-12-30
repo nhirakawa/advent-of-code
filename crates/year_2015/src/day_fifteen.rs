@@ -5,9 +5,9 @@ use log::{debug, trace};
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let ingredients = parse::parse(input)?;
 
-    debug!("Ingredients: {:?}", ingredients);
+    debug!("Ingredients: {ingredients:?}");
 
-    let max_score = mix_ingredients(&ingredients, &CalorieConstraint::None);
+    let max_score = mix_ingredients(&ingredients, CalorieConstraint::None);
 
     Ok(max_score)
 }
@@ -15,9 +15,9 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
     let ingredients = parse::parse(input)?;
 
-    debug!("Ingredients: {:?}", ingredients);
+    debug!("Ingredients: {ingredients:?}");
 
-    let max_score = mix_ingredients(&ingredients, &CalorieConstraint::MealReplacement);
+    let max_score = mix_ingredients(&ingredients, CalorieConstraint::MealReplacement);
 
     Ok(max_score)
 }
@@ -28,7 +28,7 @@ enum CalorieConstraint {
     MealReplacement,
 }
 
-fn mix_ingredients(ingredients: &[Ingredient], calorire_constraint: &CalorieConstraint) -> i32 {
+fn mix_ingredients(ingredients: &[Ingredient], calorire_constraint: CalorieConstraint) -> i32 {
     let mut max_score = 0;
 
     let mut stack = vec![DfsState {
@@ -43,10 +43,10 @@ fn mix_ingredients(ingredients: &[Ingredient], calorire_constraint: &CalorieCons
             continue;
         }
 
-        trace!("Evaluating {:?}", state);
+        trace!("Evaluating {state:?}");
 
         if state.remaining_teaspoons == 0 {
-            let score = calculate_score(state.counts.clone(), ingredients, calorire_constraint);
+            let score = calculate_score(&state.counts, ingredients, calorire_constraint);
             max_score = i32::max(max_score, score);
             continue;
         }
@@ -76,17 +76,16 @@ struct DfsState {
 }
 
 fn calculate_score(
-    counts: Vec<usize>,
+    counts: &[usize],
     ingredients: &[Ingredient],
-    calorire_constraint: &CalorieConstraint,
+    calorire_constraint: CalorieConstraint,
 ) -> i32 {
     let total_count = counts.iter().sum::<usize>();
 
-    if total_count != 100 {
-        panic!("Expected 100, got {}", total_count);
-    }
+    // TODO(debt) - return a Result (through mix_ingredients) and use ensure!
+    assert_eq!(total_count, 100, "a recipe uses exactly 100 teaspoons");
 
-    trace!("Counts: {:?}", counts);
+    trace!("Counts: {counts:?}");
 
     let mut total_capacity = 0;
     let mut total_durability = 0;
@@ -115,10 +114,10 @@ fn calculate_score(
     let total_flavor = i32::max(total_flavor, 0);
     let total_texture = i32::max(total_texture, 0);
 
-    trace!("Capacity: {}", total_capacity);
-    trace!("Durability: {}", total_durability);
-    trace!("Flavor: {}", total_flavor);
-    trace!("Texture: {}", total_texture);
+    trace!("Capacity: {total_capacity}");
+    trace!("Durability: {total_durability}");
+    trace!("Flavor: {total_flavor}");
+    trace!("Texture: {total_texture}");
 
     total_capacity * total_durability * total_flavor * total_texture
 }
@@ -164,7 +163,7 @@ mod parse {
         for line in input.lines() {
             let (name, rest) = line
                 .split_once(": ")
-                .ok_or(anyhow!("Could not extract name from {}", line))?;
+                .ok_or(anyhow!("Could not extract name from {line}"))?;
 
             let properties = rest.split(", ").collect::<Vec<_>>();
 
@@ -177,13 +176,13 @@ mod parse {
             }
 
             let capacity = properties[0]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract capacity from {}", properties[0]))?
                 .1
                 .parse::<i32>()?;
 
             let durability = properties[1]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!(
                     "Could not extract durability from {}",
                     properties[1]
@@ -192,19 +191,19 @@ mod parse {
                 .parse::<i32>()?;
 
             let flavor = properties[2]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract flavor from {}", properties[2]))?
                 .1
                 .parse::<i32>()?;
 
             let texture = properties[3]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract texture from {}", properties[3]))?
                 .1
                 .parse::<i32>()?;
 
             let calories = properties[4]
-                .split_once(" ")
+                .split_once(' ')
                 .ok_or(anyhow!("Could not extract calories from {}", properties[4]))?
                 .1
                 .parse::<i32>()?;
