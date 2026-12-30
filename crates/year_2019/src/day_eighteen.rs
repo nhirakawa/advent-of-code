@@ -132,7 +132,7 @@ impl Keychain {
     fn or(self, c: char) -> anyhow::Result<Self> {
         if c.is_ascii_lowercase() {
             let shift = c as u8 - b'a';
-            Ok(Self(self.0 | 1 << shift))
+            Ok(Self(self.0 | (1 << shift)))
         } else {
             bail!("Invalid char '{c}'")
         }
@@ -353,7 +353,7 @@ mod tests {
     fn test_keychain_from_str() {
         let keychain =
             Keychain::try_from(['a', 's', 'd', 'f'].into_iter().collect::<HashSet<_>>()).unwrap();
-        assert_eq!(keychain.0, 1 << 0 | 1 << 3 | 1 << 5 | 1 << 18);
+        assert_eq!(keychain.0, (1 << 0) | (1 << 3) | (1 << 5) | (1 << 18));
     }
 
     #[test]
