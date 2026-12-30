@@ -324,6 +324,7 @@ mod search {
     use crate::day_ten::model::{Button, Light, Lights, MachineEntry};
     use anyhow::bail;
     use std::collections::{HashSet, VecDeque};
+    use std::iter;
 
     pub struct State {
         /// The current state of the lights
@@ -336,7 +337,7 @@ mod search {
 
     impl State {
         fn new(num_lights: usize) -> Self {
-            let lights = Lights::new((0..num_lights).map(|_| Light::Off).collect()).unwrap();
+            let lights = Lights::new(iter::repeat_n(Light::Off, num_lights).collect()).unwrap();
             let previous_positions = None;
             let total_presses = 0;
 
