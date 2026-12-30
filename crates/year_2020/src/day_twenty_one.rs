@@ -161,7 +161,7 @@ mod tests {
 
     #[test]
     fn test_allergen() {
-        assert_eq!(allergen("eggs"), Ok(("", "eggs".into())))
+        assert_eq!(allergen("eggs"), Ok(("", "eggs".into())));
     }
 
     #[test]
@@ -169,7 +169,7 @@ mod tests {
         assert_eq!(
             allergen_list("(contains dairy, fish)"),
             Ok(("", vec!["dairy".into(), "fish".into()]))
-        )
+        );
     }
 
     #[test]

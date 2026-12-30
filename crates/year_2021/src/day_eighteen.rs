@@ -391,7 +391,7 @@ mod tests {
                 Symbol::CloseBracket
             ]
             .into()
-        )
+        );
     }
 
     #[test]

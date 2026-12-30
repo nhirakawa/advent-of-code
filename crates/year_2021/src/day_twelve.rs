@@ -282,7 +282,7 @@ mod tests {
             ]
             .into_iter()
             .collect()
-        )
+        );
     }
 
     #[test]

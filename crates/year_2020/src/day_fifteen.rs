@@ -51,7 +51,7 @@ impl SpokenNumbers {
         };
 
         self.last_spoken = integer;
-        self.max_spoken = self.max_spoken.max(self.last_spoken)
+        self.max_spoken = self.max_spoken.max(self.last_spoken);
     }
 
     pub fn get_next_number(&self) -> u32 {
@@ -66,12 +66,12 @@ impl SpokenNumbers {
     }
 
     pub fn speak_next_number(&mut self) {
-        self.speak_number(self.get_next_number())
+        self.speak_number(self.get_next_number());
     }
 
     pub fn fast_forward_to_turn_number(&mut self, turn_number: u32) {
         while self.turn_number < turn_number {
-            self.speak_next_number()
+            self.speak_next_number();
         }
     }
 }

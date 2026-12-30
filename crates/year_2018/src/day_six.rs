@@ -173,7 +173,7 @@ mod tests {
 
     #[test]
     fn test_coordinate() {
-        assert_eq!(coordinate("275, 276"), Ok(("", (275, 276).into())))
+        assert_eq!(coordinate("275, 276"), Ok(("", (275, 276).into())));
     }
 
     #[test]

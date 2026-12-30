@@ -344,7 +344,7 @@ mod tests {
 
     #[test]
     fn test_parse_coordinate() {
-        assert_eq!(coordinate("-7,0,8"), Ok(("", (-7, 0, 8).into())))
+        assert_eq!(coordinate("-7,0,8"), Ok(("", (-7, 0, 8).into())));
     }
 
     #[test]

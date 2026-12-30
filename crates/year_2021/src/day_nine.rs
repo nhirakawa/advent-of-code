@@ -131,6 +131,6 @@ mod tests {
 
     #[test]
     fn test_digit() {
-        assert_eq!(digit("123"), Ok(("23", 1)))
+        assert_eq!(digit("123"), Ok(("23", 1)));
     }
 }

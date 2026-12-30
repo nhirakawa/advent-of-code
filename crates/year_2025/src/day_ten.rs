@@ -578,7 +578,7 @@ mod tests {
         assert_eq!(
             JoltageRequirements::from_str("{10,11,11,5,10,5}").unwrap(),
             JoltageRequirements::new(vec![10, 11, 11, 5, 10, 5]).unwrap()
-        )
+        );
     }
 
     #[test]

@@ -270,7 +270,7 @@ mod tests {
                     PacketValue::Integer(2)
                 ])
             ))
-        )
+        );
     }
 
     #[test]

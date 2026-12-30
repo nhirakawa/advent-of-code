@@ -421,7 +421,7 @@ mod tests {
                 "",
                 Reaction::new(vec![Chemical::new(10, "ORE")], Chemical::new(10, "A"))
             ))
-        )
+        );
     }
 
     #[test]

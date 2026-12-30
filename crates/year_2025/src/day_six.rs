@@ -255,7 +255,7 @@ fn unify(digits: &[u8]) -> Term {
     let mut sum = 0;
 
     for (index, digit) in digits.iter().enumerate() {
-        sum += Term::from(*digit) * 10u64.pow(digits.len() as u32 - index as u32 - 1)
+        sum += Term::from(*digit) * 10u64.pow(digits.len() as u32 - index as u32 - 1);
     }
 
     sum

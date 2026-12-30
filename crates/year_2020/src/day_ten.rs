@@ -91,5 +91,5 @@ fn parse_integers(input: &str) -> Vec<u64> {
 
 // TODO implement this with counting/radix sort
 fn sort(numbers: &mut [u64]) {
-    numbers.sort_unstable()
+    numbers.sort_unstable();
 }

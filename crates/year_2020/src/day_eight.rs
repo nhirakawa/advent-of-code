@@ -71,7 +71,7 @@ fn execute(instructions: &[Op]) -> (OperationResult, u32) {
         match current {
             Op::Acc { value } => {
                 accumulator += value;
-                program_counter += 1
+                program_counter += 1;
             }
             Op::Jmp { value } => {
                 program_counter = ((program_counter as i32) + value) as usize;

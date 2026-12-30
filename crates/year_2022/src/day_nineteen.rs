@@ -229,7 +229,7 @@ fn next_search_state(
 
         let amount_remaining = amount_available - amount_required;
 
-        resources.push((resource, amount_remaining))
+        resources.push((resource, amount_remaining));
     }
 
     Some(SearchState::new(resources, time_remaining, robots))

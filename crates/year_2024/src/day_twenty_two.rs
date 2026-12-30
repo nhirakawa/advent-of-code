@@ -223,7 +223,7 @@ mod tests {
                 Digit::Four,
                 Digit::Two
             ]
-        )
+        );
     }
 
     #[test]

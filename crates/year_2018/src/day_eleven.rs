@@ -133,7 +133,7 @@ mod tests {
                 (13, 9)
             ]
             .into()
-        )
+        );
     }
 
     #[test]

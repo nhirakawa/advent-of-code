@@ -230,6 +230,6 @@ mod tests {
                 .iter()
                 .cloned()
                 .collect()
-        )
+        );
     }
 }

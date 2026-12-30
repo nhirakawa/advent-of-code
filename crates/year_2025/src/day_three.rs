@@ -79,7 +79,7 @@ fn unify(digits: &[u8]) -> u64 {
     let mut sum = 0;
 
     for (index, digit) in digits.iter().enumerate() {
-        sum += u64::from(*digit) * 10u64.pow(digits.len() as u32 - index as u32 - 1)
+        sum += u64::from(*digit) * 10u64.pow(digits.len() as u32 - index as u32 - 1);
     }
 
     sum
@@ -120,7 +120,7 @@ mod tests {
         assert_eq!(
             "987654321111111".parse::<BatteryBank>().unwrap(),
             BatteryBank(vec![9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1])
-        )
+        );
     }
 
     #[test]

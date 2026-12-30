@@ -8,7 +8,7 @@ pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
 
     for trailhead in trailheads {
         let (unique_summits, _) = count_summits(trailhead, &map)?;
-        sum += unique_summits
+        sum += unique_summits;
     }
 
     Ok(sum)
@@ -21,7 +21,7 @@ pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
 
     for trailhead in trailheads {
         let (_, unique_paths) = count_summits(trailhead, &map)?;
-        sum += unique_paths
+        sum += unique_paths;
     }
 
     Ok(sum)

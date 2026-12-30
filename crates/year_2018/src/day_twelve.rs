@@ -249,7 +249,7 @@ mod parse {
             assert_eq!(
                 initial_state().parse("initial state: ##.###").unwrap().1,
                 [0, 1, 3, 4, 5,].into()
-            )
+            );
         }
     }
 }

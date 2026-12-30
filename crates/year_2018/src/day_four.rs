@@ -259,7 +259,7 @@ mod tests {
                     guard_id: 10
                 }
             ))
-        )
+        );
     }
 
     #[test]
@@ -278,7 +278,7 @@ mod tests {
                     }
                 }
             ))
-        )
+        );
     }
 
     #[test]
@@ -297,7 +297,7 @@ mod tests {
                     }
                 }
             ))
-        )
+        );
     }
 
     #[test]
@@ -314,16 +314,16 @@ mod tests {
                     minute: 30
                 }
             ))
-        )
+        );
     }
 
     #[test]
     fn test_date() {
-        assert_eq!(date("1518-11-01"), Ok(("", (1518, 11, 1))))
+        assert_eq!(date("1518-11-01"), Ok(("", (1518, 11, 1))));
     }
 
     #[test]
     fn test_time() {
-        assert_eq!(time("23:58"), Ok(("", (23, 58))))
+        assert_eq!(time("23:58"), Ok(("", (23, 58))));
     }
 }

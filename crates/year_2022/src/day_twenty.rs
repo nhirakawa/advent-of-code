@@ -473,7 +473,7 @@ mod tests {
                 ]
                 .into()
             )
-        )
+        );
     }
 
     #[test]

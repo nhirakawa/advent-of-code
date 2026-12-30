@@ -73,7 +73,7 @@ fn parse_integers(i: &str) -> anyhow::Result<Vec<u64>> {
             .map_err(anyhow::Error::from)
             .unwrap_or_else(|_| panic!("cannot parse {} as int", line));
 
-        numbers.push(number)
+        numbers.push(number);
     }
 
     Ok(numbers)
