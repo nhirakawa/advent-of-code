@@ -198,6 +198,7 @@ impl<'a> IntoIterator for &'a Barcode {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::*;
 
     fn barcode(s: &str) -> Barcode {
@@ -247,6 +248,6 @@ mod tests {
         assert!(barcode("?vrv").matches_chunks(2).unwrap());
         assert!(barcode("?rv").matches_chunks(2).unwrap());
         assert!(barcode("rv?v").matches_chunks(2).unwrap());
-        assert!(barcode("").matches_chunks(1).is_err());
+        assert_that!(barcode("").matches_chunks(1)).is_err();
     }
 }

@@ -280,6 +280,7 @@ impl FromStr for JunctionBoxes {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::*;
 
     #[test]
@@ -288,8 +289,8 @@ mod tests {
             JunctionBox::from_str("162,817,812").unwrap(),
             JunctionBox([162, 817, 812])
         );
-        assert!(JunctionBox::from_str("162,817, 812").is_err());
-        assert!(JunctionBox::from_str("162,817,asdf").is_err());
+        assert_that!(JunctionBox::from_str("162,817, 812")).is_err();
+        assert_that!(JunctionBox::from_str("162,817,asdf")).is_err();
     }
 
     #[test]

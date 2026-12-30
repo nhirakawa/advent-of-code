@@ -517,6 +517,7 @@ mod theorem {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::model::*;
     use super::search;
     use std::str::FromStr;
@@ -555,7 +556,7 @@ mod tests {
     fn test_light_from_str() {
         assert_eq!(Light::from_str(".").unwrap(), Light::Off);
         assert_eq!(Light::from_str("#").unwrap(), Light::On);
-        assert!(Light::from_str("0").is_err());
+        assert_that!(Light::from_str("0")).is_err();
     }
 
     #[test]

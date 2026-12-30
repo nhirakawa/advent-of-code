@@ -485,6 +485,7 @@ impl IntersectionChoice {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use super::*;
 
     #[test]
@@ -510,8 +511,8 @@ mod tests {
             TrackSegmentShape::LeftToRightFalling
         );
 
-        assert!(TrackSegmentShape::try_from('x').is_err());
-        assert!(TrackSegmentShape::try_from(' ').is_err());
+        assert_that!(TrackSegmentShape::try_from('x')).is_err();
+        assert_that!(TrackSegmentShape::try_from(' ')).is_err();
     }
 
     #[test]
@@ -521,8 +522,8 @@ mod tests {
         assert_eq!(CartDirection::try_from('v').unwrap(), CartDirection::Down);
         assert_eq!(CartDirection::try_from('>').unwrap(), CartDirection::Right);
 
-        assert!(CartDirection::try_from('x').is_err());
-        assert!(CartDirection::try_from('|').is_err());
+        assert_that!(CartDirection::try_from('x')).is_err();
+        assert_that!(CartDirection::try_from('|')).is_err();
     }
 
     #[test]

@@ -343,6 +343,7 @@ fn parse_integer_array(s: &str) -> anyhow::Result<[usize; 4]> {
 
 #[cfg(test)]
 mod tests {
+    use asserting::prelude::*;
     use strum::IntoEnumIterator;
 
     use super::*;
@@ -496,9 +497,9 @@ mod tests {
 
     #[test]
     fn test_parse_integer_array_invalid() {
-        assert!(parse_integer_array("9 2 1").is_err());
-        assert!(parse_integer_array("9 2 1 2 5").is_err());
-        assert!(parse_integer_array("9 2 x 2").is_err());
+        assert_that!(parse_integer_array("9 2 1")).is_err();
+        assert_that!(parse_integer_array("9 2 1 2 5")).is_err();
+        assert_that!(parse_integer_array("9 2 x 2")).is_err();
     }
 
     #[test]
@@ -513,9 +514,9 @@ mod tests {
 
     #[test]
     fn test_sample_from_str_invalid() {
-        assert!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2").is_err());
-        assert!(Sample::from_str("[3, 2, 1, 1]\n9 2 1 2\nAfter:  [3, 2, 2, 1]").is_err());
-        assert!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2\n[3, 2, 2, 1]").is_err());
+        assert_that!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2")).is_err();
+        assert_that!(Sample::from_str("[3, 2, 1, 1]\n9 2 1 2\nAfter:  [3, 2, 2, 1]")).is_err();
+        assert_that!(Sample::from_str("Before: [3, 2, 1, 1]\n9 2 1 2\n[3, 2, 2, 1]")).is_err();
     }
 
     #[test]

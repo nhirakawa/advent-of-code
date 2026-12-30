@@ -41,6 +41,7 @@ version = "0.1.0"
 [workspace.lints.clippy]
 allow_attributes = "warn"
 allow_attributes_without_reason = "warn"
+assertions_on_result_states = "warn"
 assigning_clones = "warn"
 cast_lossless = "warn"
 cloned_instead_of_copied = "warn"
