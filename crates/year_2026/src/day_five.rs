@@ -28,6 +28,10 @@ struct State {
     path_length: u64,
 }
 
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "Passing by value is easier to read at the call site"
+)]
 fn bfs(operations: &[Operation], end_condition: EndCondition) -> anyhow::Result<u64> {
     let mut seen = vec![false; 10_000];
     let mut queue = VecDeque::new();
@@ -171,7 +175,7 @@ impl From<Radix> for u64 {
 struct Number(u64);
 
 impl Number {
-    fn apply(&self, operation: Operation) -> anyhow::Result<Number> {
+    fn apply(self, operation: Operation) -> anyhow::Result<Number> {
         match operation {
             Operation::Append(digit) => {
                 // TODO(optimization) - compute n * 10 + digit with checked_mul/checked_add instead of allocating digits
@@ -215,7 +219,7 @@ impl Number {
     }
 
     /// Returns the digits of the number in the given base, most significant first.
-    fn as_digits(&self, radix: Radix) -> Vec<u8> {
+    fn as_digits(self, radix: Radix) -> Vec<u8> {
         let radix = u64::from(radix);
         let mut digits: Vec<u8> =
             std::iter::successors(Some(self.0), |&n| (n >= radix).then_some(n / radix))
