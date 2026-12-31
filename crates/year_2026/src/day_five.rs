@@ -1,80 +1,68 @@
 use anyhow::{Context, anyhow, bail, ensure};
-use itertools::{Itertools, repeat_n};
-use log::info;
-use std::collections::HashMap;
+use itertools::Itertools;
+use std::collections::{HashSet, VecDeque};
 use std::fmt::{Display, Formatter};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
     let operations = parse(input)?;
-
-    let mut unique = HashMap::new();
-    let mut combinations = 0;
-
-    let len_1 = repeat_n(operations.iter(), 1).multi_cartesian_product();
-    let len_2 = repeat_n(operations.iter(), 2).multi_cartesian_product();
-    let len_3 = repeat_n(operations.iter(), 3).multi_cartesian_product();
-
-    let all_combinations = len_1.chain(len_2).chain(len_3);
-
-    for combination in all_combinations {
-        let combination = combination.iter().map(|o| **o).collect_vec();
-
-        let Some(number) = evaluate(&combination)
-            .with_context(|| format!("Could not evaluate {combination:?}"))?
-        else {
-            continue;
-        };
-
-        combinations += 1;
-
-        if unique.contains_key(&number) {
-            continue;
-        }
-
-        let joined = combination
-            .iter()
-            .map(|operation| operation.to_string())
-            .collect::<String>();
-        unique.insert(number, joined);
-    }
-
-    let operations = operations
-        .into_iter()
-        .map(|operation| operation.to_string())
-        .join(" ");
-
-    info!("Processed {combinations} combinations for {operations}");
-
-    let sorted_keys = unique.keys().sorted().copied().collect_vec();
-
-    // 13699 is too low
-    let mut sum = 0;
-
-    for key in sorted_keys {
-        let value = unique.remove(&key).expect("hash map must contain key");
-        info!("{key}: {value}");
-        sum += key;
-    }
-
+    let sum = bfs(&operations, EndCondition::InputLength)?;
     Ok(sum)
 }
 
-pub fn part_two(_input: &str) -> anyhow::Result<impl ToString> {
-    Err::<usize, _>(anyhow!("Not implemented"))
+pub fn part_two(input: &str) -> anyhow::Result<impl ToString> {
+    let operations = parse(input)?;
+    let sum = bfs(&operations, EndCondition::OutputLength)?;
+    Ok(sum)
 }
 
-fn evaluate(combination: &[Operation]) -> anyhow::Result<Option<u64>> {
-    if combination.is_empty() {
-        return Ok(None);
+enum EndCondition {
+    /// The number of operations allowed
+    InputLength,
+    /// The number of output digits allowed
+    OutputLength,
+}
+
+#[derive(Debug, Default)]
+struct State {
+    number: Number,
+    path: Vec<Operation>,
+}
+
+fn bfs(operations: &[Operation], end_condition: EndCondition) -> anyhow::Result<u64> {
+    let mut seen = HashSet::new();
+    let mut queue = VecDeque::new();
+    queue.push_back(State::default());
+
+    let mut sum = 0;
+
+    while let Some(State { number, path }) = queue.pop_front() {
+        if !seen.insert(number) {
+            continue;
+        }
+
+        sum += number.0;
+
+        if matches!(end_condition, EndCondition::InputLength) && path.len() == 3 {
+            // cannot continue
+            continue;
+        }
+
+        for operation in operations {
+            let next = number.apply(*operation)?;
+
+            if matches!(end_condition, EndCondition::OutputLength) && next.0 > 9999 {
+                continue;
+            }
+
+            let mut path = path.clone();
+            path.push(*operation);
+
+            let state = State { number: next, path };
+            queue.push_back(state);
+        }
     }
 
-    let mut number = Number(0);
-
-    for operation in combination {
-        number = number.apply(*operation)?
-    }
-
-    Ok(Some(number.0))
+    Ok(sum)
 }
 
 fn parse(input: &str) -> anyhow::Result<Vec<Operation>> {
@@ -172,6 +160,7 @@ impl From<Radix> for u64 {
     }
 }
 
+#[derive(Copy, Clone, Debug, Default, PartialEq, Eq, Hash)]
 struct Number(u64);
 
 impl Number {
@@ -370,10 +359,10 @@ mod tests {
     }
 
     #[test]
-    fn test_evaluate() -> anyhow::Result<()> {
-        let operations = [Operation::Append(9), Operation::Octal, Operation::Divide(2)];
-        let number = evaluate(&operations)?.unwrap();
-        assert_eq!(number, 5);
+    fn test_bfs() -> anyhow::Result<()> {
+        let operations = parse("[9] [*9] [/2] [1->9] [oct] [bksp]")?;
+        assert_eq!(bfs(&operations, EndCondition::InputLength)?, 4268);
+        assert_eq!(bfs(&operations, EndCondition::OutputLength)?, 35_332_647);
         Ok(())
     }
 }
