@@ -1,6 +1,6 @@
 use anyhow::{Context, anyhow, bail, ensure};
 use itertools::Itertools;
-use std::collections::{HashSet, VecDeque};
+use std::collections::VecDeque;
 use std::fmt::{Display, Formatter};
 
 pub fn part_one(input: &str) -> anyhow::Result<impl ToString> {
@@ -25,25 +25,27 @@ enum EndCondition {
 #[derive(Debug, Default)]
 struct State {
     number: Number,
-    path: Vec<Operation>,
+    path_length: u64,
 }
 
 fn bfs(operations: &[Operation], end_condition: EndCondition) -> anyhow::Result<u64> {
-    let mut seen = HashSet::new();
+    let mut seen = vec![false; 10_000];
     let mut queue = VecDeque::new();
-    queue.push_back(State::default());
+    let start = State::default();
+    seen[0] = true;
+    queue.push_back(start);
 
     let mut sum = 0;
 
-    while let Some(State { number, path }) = queue.pop_front() {
-        if !seen.insert(number) {
-            continue;
-        }
-
+    while let Some(State {
+        number,
+        path_length,
+    }) = queue.pop_front()
+    {
         sum += number.0;
 
-        if matches!(end_condition, EndCondition::InputLength) && path.len() == 3 {
-            // cannot continue
+        if matches!(end_condition, EndCondition::InputLength) && path_length == 3 {
+            // must terminate
             continue;
         }
 
@@ -54,11 +56,16 @@ fn bfs(operations: &[Operation], end_condition: EndCondition) -> anyhow::Result<
                 continue;
             }
 
-            let mut path = path.clone();
-            path.push(*operation);
+            let index = usize::try_from(next.0)?;
 
-            let state = State { number: next, path };
-            queue.push_back(state);
+            if !seen[index] {
+                seen[index] = true;
+                let state = State {
+                    number: next,
+                    path_length: path_length + 1,
+                };
+                queue.push_back(state);
+            }
         }
     }
 
@@ -167,6 +174,7 @@ impl Number {
     fn apply(&self, operation: Operation) -> anyhow::Result<Number> {
         match operation {
             Operation::Append(digit) => {
+                // TODO(optimization) - compute n * 10 + digit with checked_mul/checked_add instead of allocating digits
                 let mut digits = self.as_digits(Radix::Decimal);
                 digits.push(digit);
                 Self::from_digits(&digits)
@@ -174,6 +182,7 @@ impl Number {
             Operation::Multiply(digit) => Ok(Number(self.0 * u64::from(digit))),
             Operation::Divide(digit) => Ok(Number(self.0 / u64::from(digit))),
             Operation::Replace(from, to) => {
+                // TODO(optimization) - walk the digits with n % 10 and n / 10, rebuilding by place value, instead of allocating digits
                 let digits = self
                     .as_digits(Radix::Decimal)
                     .into_iter()
@@ -181,6 +190,7 @@ impl Number {
                     .collect_vec();
                 Self::from_digits(&digits)
             }
+            // TODO(optimization) - walk the octal digits with n % 8 and n / 8, rebuilding in decimal place values, instead of allocating digits
             Operation::Octal => Self::from_digits(&self.as_digits(Radix::Octal)),
             Operation::Backspace => Ok(Number(self.0 / 10)),
         }
